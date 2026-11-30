@@ -1,20 +1,20 @@
 {
   "schema_version": 3,
   "snapshot": {
-    "base_ref": "feature/apd/campaign-course-progress",
-    "base_sha": "46fc87d683f81e7882a1a68fe9d99039864d4b42",
-    "merge_base": "46fc87d683f81e7882a1a68fe9d99039864d4b42",
-    "head_sha": "05cf691e1aa6512c2c8832841d8001911cc41d5d",
-    "diff_sha256": "08e90a1d0c3093227cd8096e67a640c7be09bb9b536fd9512f168bcbba4374de",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/feature/apd/campaign-course-progress",
+    "base_sha": "e49f5dd7c8fb5e71fa5d1a1ace0ef16b221d0e39",
+    "merge_base": "e49f5dd7c8fb5e71fa5d1a1ace0ef16b221d0e39",
+    "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+    "diff_sha256": "7ecdb01f91bf5bceea7609ab6e7e04d3844c0f06e2ca0099dd8a430efc245d4d",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "review_snapshot": {
-    "base_ref": "feature/apd/campaign-course-progress",
-    "base_sha": "46fc87d683f81e7882a1a68fe9d99039864d4b42",
-    "merge_base": "46fc87d683f81e7882a1a68fe9d99039864d4b42",
-    "head_sha": "340f2fbdec38ba2387ea7140232a6769be9276d0",
-    "diff_sha256": "680bb8dbb99dd79befc28aa94884f40d54ca270ca679102a37c2cef982761b6a",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/feature/apd/campaign-course-progress",
+    "base_sha": "e49f5dd7c8fb5e71fa5d1a1ace0ef16b221d0e39",
+    "merge_base": "e49f5dd7c8fb5e71fa5d1a1ace0ef16b221d0e39",
+    "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+    "diff_sha256": "7ecdb01f91bf5bceea7609ab6e7e04d3844c0f06e2ca0099dd8a430efc245d4d",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "context": {
     "changes": [
@@ -60,82 +60,82 @@
       },
       {
         "status": "R098",
-        "path": "public/bundle/academic-program-dashboard-admin-campaign-create-Bj_0W1T7.js",
-        "previous_path": "public/bundle/academic-program-dashboard-admin-campaign-create-BT8tze8i.js"
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-create-DHJGLdGK.js",
+        "previous_path": "public/bundle/academic-program-dashboard-admin-campaign-create-D1kxHDqX.js"
       },
       {
         "status": "R099",
-        "path": "public/bundle/academic-program-dashboard-admin-campaign-edit-Dk-zrtj6.js",
-        "previous_path": "public/bundle/academic-program-dashboard-admin-campaign-edit-WXJw2WdH.js"
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-edit-Bqrlfh44.js",
+        "previous_path": "public/bundle/academic-program-dashboard-admin-campaign-edit-DRrLl0Hj.js"
       },
       {
         "status": "R097",
-        "path": "public/bundle/academic-program-dashboard-admin-campaign-index-C0pnjvPb.js",
-        "previous_path": "public/bundle/academic-program-dashboard-admin-campaign-index-DPL0zTK_.js"
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-index-DA8ewYzU.js",
+        "previous_path": "public/bundle/academic-program-dashboard-admin-campaign-index-Cr4zVNZE.js"
       },
       {
         "status": "R099",
-        "path": "public/bundle/bangun-negeri-registration-class-selection--kD7_gzO.js",
-        "previous_path": "public/bundle/bangun-negeri-registration-class-selection-CA7dArxE.js"
+        "path": "public/bundle/bangun-negeri-registration-class-selection-CYAnkesr.js",
+        "previous_path": "public/bundle/bangun-negeri-registration-class-selection-Bw5Lmk3R.js"
       },
       {
         "status": "R098",
-        "path": "public/bundle/campaigns-offering-BfWUQAIT.js",
-        "previous_path": "public/bundle/campaigns-offering-C55mkYv2.js"
-      },
-      {
-        "status": "D",
-        "path": "public/bundle/classroom-Cab8TRDI.css"
+        "path": "public/bundle/campaigns-offering-CrYzHYtq.js",
+        "previous_path": "public/bundle/campaigns-offering-CSgRppIz.js"
       },
       {
         "status": "A",
-        "path": "public/bundle/classroom-D8jR3VfJ.css"
-      },
-      {
-        "status": "R099",
-        "path": "public/bundle/email-platform-campaign-DBnODWEx.js",
-        "previous_path": "public/bundle/email-platform-campaign-BEknoCUA.js"
-      },
-      {
-        "status": "R099",
-        "path": "public/bundle/email-platform-drafts-2MCZqPEO.js",
-        "previous_path": "public/bundle/email-platform-drafts-B6h6Kfcy.js"
-      },
-      {
-        "status": "R099",
-        "path": "public/bundle/email-platform-edit-DTWDRPxs.js",
-        "previous_path": "public/bundle/email-platform-edit-DmAIvZ5y.js"
+        "path": "public/bundle/classroom-Du2BP0ee.css"
       },
       {
         "status": "D",
-        "path": "public/bundle/globals-CoiudTZN.css"
-      },
-      {
-        "status": "A",
-        "path": "public/bundle/globals-CsSaE-1C.css"
+        "path": "public/bundle/classroom-xq5ZYAHp.css"
       },
       {
         "status": "R099",
-        "path": "public/bundle/inertia-qtUZQnzY.js",
-        "previous_path": "public/bundle/inertia-CgA9Ykz4.js"
+        "path": "public/bundle/email-platform-campaign-CynYkbd8.js",
+        "previous_path": "public/bundle/email-platform-campaign-StiKpoO-.js"
+      },
+      {
+        "status": "R099",
+        "path": "public/bundle/email-platform-drafts-DoHL0VLw.js",
+        "previous_path": "public/bundle/email-platform-drafts-DEeE-bc0.js"
+      },
+      {
+        "status": "R099",
+        "path": "public/bundle/email-platform-edit-CvxC5Ef8.js",
+        "previous_path": "public/bundle/email-platform-edit-Yl6MydQD.js"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/globals-Cq8QI89w.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/globals-Da0PCtcL.css"
+      },
+      {
+        "status": "R099",
+        "path": "public/bundle/inertia-D4IJf2u7.js",
+        "previous_path": "public/bundle/inertia-DHyxA_Ij.js"
       },
       {
         "status": "R100",
-        "path": "public/bundle/mountReactPage-XyeH4t_o.js",
-        "previous_path": "public/bundle/mountReactPage-CGifzrm_.js"
-      },
-      {
-        "status": "D",
-        "path": "public/bundle/students-Dfp46rKb.js"
+        "path": "public/bundle/mountReactPage-U8FDLhSD.js",
+        "previous_path": "public/bundle/mountReactPage-B_WJ7fv9.js"
       },
       {
         "status": "A",
-        "path": "public/bundle/students-sVLLbW5v.js"
+        "path": "public/bundle/students-2M9M75kJ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/students-MaNyBdLx.js"
       },
       {
         "status": "R099",
-        "path": "public/bundle/users-roles-DgNuJ5wH.js",
-        "previous_path": "public/bundle/users-roles-CEaQntp8.js"
+        "path": "public/bundle/users-roles-B4PIbJ4j.js",
+        "previous_path": "public/bundle/users-roles-qBTN0xbv.js"
       },
       {
         "status": "M",
@@ -156,84 +156,106 @@
     "A student without a learning path shows No learning path yet."
   ],
   "harness": {
-    "name": "Claude Code",
-    "version": "2.1.331"
+    "name": "claude-code",
+    "version": "2.1.332"
   },
   "reviews": [
     {
       "role": "rules",
       "status": "completed",
-      "head_sha": "340f2fbdec38ba2387ea7140232a6769be9276d0",
-      "started_at": "2026-11-24T06:58:45Z",
+      "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+      "started_at": "2026-11-30T16:02:05+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-rules subagent, read pf6/diff.patch (9 source files, bundles skipped) and the action/gateways; 2 nits."
+      "evidence": "Claude Code pr-rules subagent launched after 2026-11-30T16:02:05+07:00 on the immutable snapshot (diff artifact excluding bundle); rules: 1 should-fix (6-R1), 1 nit (6-R2)"
     },
     {
       "role": "simplicity",
       "status": "completed",
-      "head_sha": "340f2fbdec38ba2387ea7140232a6769be9276d0",
-      "started_at": "2026-11-24T06:58:45Z",
+      "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+      "started_at": "2026-11-30T16:02:05+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-simplicity subagent, read pf6/diff.patch (9 source files, bundles skipped); 2 nits."
+      "evidence": "Claude Code pr-simplicity subagent launched after 2026-11-30T16:02:05+07:00 on the immutable snapshot (diff artifact excluding bundle); simplicity: 1 nit (6-S1, same as 6-R2)"
     }
   ],
   "findings": [
     {
-      "id": "P6-S1",
-      "severity": "nit",
-      "status": "fixed",
-      "location": "AcademicProgramDashboardStudentIndexAction.php:52,89",
-      "evidence": "getLearningPaths and getLearningPathOptions query the same learning paths twice per request; options can be derived from the loaded paths and getLearningPathOptions has no other caller.",
-      "commit": "05cf691e1aa6512c2c8832841d8001911cc41d5d",
-      "resolution": "Filter options are built from the learning paths already loaded; getLearningPathOptions removed."
+      "id": "6-R1",
+      "severity": "should-fix",
+      "status": "dismissed",
+      "location": "AcademicProgramDashboardStudentIndexAction.php:80-104,121-139",
+      "evidence": "Action assembles course progress (course ids per user, campaign window, pairing) itself; thin action rule",
+      "suggested_fix": "Move into a UseCases VM",
+      "resolution": "Author dismissed: APD uses a VM only for reused or authorized reads (StudentOnboardingFormVM, 2 callers, authorize); 24 of 49 APD actions read gateways directly, including this action before the PR; single caller and the rules live in CourseProgress/LearningPathProgress.",
+      "accepted_by": "krisnasantosa15"
     },
     {
-      "id": "P6-S2",
+      "id": "6-R2",
       "severity": "nit",
       "status": "dismissed",
-      "location": "AcademicProgramDashboardStudentIndexAction.php:31,108-110",
-      "evidence": "Campaign is looked up twice (findCampaignIdByProgramCode then findCampaignByProgramCode) only to read open/close dates; second result is ?Campaign used without null check (guarded by the earlier 404). Also reported by rules reviewer as R2.",
-      "accepted_by": "krisnasantosa15",
-      "resolution": "Author left it: a single lookup needs an ExistingCampaign VO (codebase convention for persisted VOs with id), out of scope for one small query."
+      "location": "AcademicProgramDashboardStudentIndexAction.php:31-35,136-138",
+      "evidence": "Campaign fetched twice; ?Campaign used without null check",
+      "suggested_fix": "Fetch once with abort(404)",
+      "resolution": "Resolved downstream: branch 8 fetches the campaign once at the top and reuses it."
     },
     {
-      "id": "P6-R1",
+      "id": "6-S1",
       "severity": "nit",
       "status": "dismissed",
-      "location": "AcademicProgramDashboardStudentIndexAction.php:52-111",
-      "evidence": "Action assembles the payload from three gateways; frontend-inertia.md:419 suggests a page factory when a page draws on several sources (written for the dashboard shell, so a preference).",
-      "accepted_by": "krisnasantosa15",
-      "resolution": "Author left it: page factory guidance targets the dashboard shell; other APD pages assemble props in the action."
+      "location": "AcademicProgramDashboardStudentIndexAction.php:31,118",
+      "evidence": "Same campaign loaded twice",
+      "suggested_fix": "Single findCampaignByProgramCode",
+      "resolution": "Duplicate of 6-R2; resolved downstream in branch 8."
     }
   ],
   "checks": [
     {
-      "name": "diff",
-      "status": "passed",
-      "command": "git diff --check 46fc87d683f..HEAD -- . ':!public'",
-      "head_sha": "05cf691e1aa6512c2c8832841d8001911cc41d5d",
-      "evidence": "no whitespace errors"
-    },
-    {
       "name": "psalm",
       "status": "passed",
-      "command": "deck ai:psalm AccessListGateway, StudentIndexAction, CampaignLearningPathGateway",
-      "head_sha": "05cf691e1aa6512c2c8832841d8001911cc41d5d",
-      "evidence": "exit 0, no issues"
+      "command": "deck ai:psalm <changed Dicoding PHP>",
+      "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+      "evidence": "0 errors"
     },
     {
-      "name": "tests",
+      "name": "eslint",
       "status": "passed",
-      "command": "deck ai:test --filter='AcademicProgramDashboardStudentIndexIntegrationTest|AcademicProgramDashboardCourseProgressGatewayTest' --testsuite=integration; deck ai:test --filter='CourseProgressTest' --testsuite=unit; npx vitest run student-list",
-      "head_sha": "05cf691e1aa6512c2c8832841d8001911cc41d5d",
-      "evidence": "integration 12 tests/24 assertions OK; unit 6/6 OK (unchanged code); vitest 24 passed; eslint clean"
+      "command": "npx eslint <changed ts/tsx>",
+      "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+      "evidence": "0 problems"
+    },
+    {
+      "name": "vitest",
+      "status": "passed",
+      "command": "npx vitest run src/modules/academic-program-dashboard/features/student-list",
+      "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+      "evidence": "27 passed"
+    },
+    {
+      "name": "tsc",
+      "status": "passed",
+      "command": "npx tsc --noEmit -p .",
+      "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+      "evidence": "0 errors in changed files (pre-existing errors elsewhere on master)"
     },
     {
       "name": "build",
       "status": "passed",
       "command": "cd frontend && npm run build",
-      "head_sha": "05cf691e1aa6512c2c8832841d8001911cc41d5d",
-      "evidence": "build exit 0; committed bundle reproduced with no working tree diff"
+      "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+      "evidence": "vite build succeeded; bundle committed in bc7807addcb"
+    },
+    {
+      "name": "tests",
+      "status": "passed",
+      "command": "deck ai:test --testsuite=integration --filter=AcademicProgramDashboardStudentIndexIntegrationTest",
+      "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+      "evidence": "integration: 7 tests, 20 assertions OK (PHPUnit deprecations only)"
+    },
+    {
+      "name": "diff",
+      "status": "passed",
+      "command": "git diff --check origin/feature/apd/campaign-course-progress...HEAD",
+      "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+      "evidence": "exit 0"
     }
   ],
   "risk": {
@@ -244,5 +266,11 @@
     "level": "medium",
     "review_route": "post-merge"
   },
-  "acknowledgement": null
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+    "report_sha256": "7ad00d1e04b8484292d198cd255d97a9eb096c5b8eee49debd55168248a26505",
+    "statement": "ack",
+    "timestamp": "2026-11-30T16:14:36+07:00"
+  }
 }

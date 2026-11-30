@@ -1,20 +1,20 @@
 {
   "schema_version": 3,
   "snapshot": {
-    "base_ref": "feature/apd/participant-learning-path-import-domain",
-    "base_sha": "864e0381db77219a5e36216f7c876a5eaaebc689",
-    "merge_base": "864e0381db77219a5e36216f7c876a5eaaebc689",
-    "head_sha": "9596b200e52b3a4f03f0557d41780f1c8eccf2c4",
-    "diff_sha256": "93a72ca3705549d3bba0f4de5644e6c8b80d04f9d6f59297f7c557303259dfbb",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/feature/apd/participant-learning-path-import-domain",
+    "base_sha": "fa98fd7ee72993b41ff81f142075e85bc98f6e34",
+    "merge_base": "fa98fd7ee72993b41ff81f142075e85bc98f6e34",
+    "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+    "diff_sha256": "e195ba161ba5dd540677f2bb2925054fe4dbb5e4db9bc1716a215ac42ba399ec",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "review_snapshot": {
-    "base_ref": "feature/apd/participant-learning-path-import-domain",
-    "base_sha": "864e0381db77219a5e36216f7c876a5eaaebc689",
-    "merge_base": "864e0381db77219a5e36216f7c876a5eaaebc689",
-    "head_sha": "9596b200e52b3a4f03f0557d41780f1c8eccf2c4",
-    "diff_sha256": "93a72ca3705549d3bba0f4de5644e6c8b80d04f9d6f59297f7c557303259dfbb",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/feature/apd/participant-learning-path-import-domain",
+    "base_sha": "fa98fd7ee72993b41ff81f142075e85bc98f6e34",
+    "merge_base": "fa98fd7ee72993b41ff81f142075e85bc98f6e34",
+    "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+    "diff_sha256": "e195ba161ba5dd540677f2bb2925054fe4dbb5e4db9bc1716a215ac42ba399ec",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "context": {
     "changes": [
@@ -36,16 +36,16 @@
       },
       {
         "status": "R099",
-        "path": "public/bundle/inertia-CgA9Ykz4.js",
-        "previous_path": "public/bundle/inertia-Dg0rv1EB.js"
-      },
-      {
-        "status": "A",
-        "path": "public/bundle/students-Dfp46rKb.js"
+        "path": "public/bundle/inertia-DHyxA_Ij.js",
+        "previous_path": "public/bundle/inertia-jv41Jmbv.js"
       },
       {
         "status": "D",
-        "path": "public/bundle/students-jsE6Rukp.js"
+        "path": "public/bundle/students-DDZI4ZRh.js"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/students-MaNyBdLx.js"
       },
       {
         "status": "M",
@@ -68,62 +68,76 @@
   ],
   "harness": {
     "name": "claude-code",
-    "version": "2.1.329"
+    "version": "2.1.332"
   },
   "reviews": [
     {
       "role": "rules",
       "status": "completed",
-      "head_sha": "9596b200e52b3a4f03f0557d41780f1c8eccf2c4",
-      "started_at": "2026-11-23T17:06:30+07:00",
+      "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+      "started_at": "2026-11-30T16:02:05+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-rules subagent (background run launched after 17:06:30); reviewed diff artifact for all 4 source files (public/ rebuild excluded) plus callers of updateParticipant; findings: none"
+      "evidence": "Claude Code pr-rules subagent launched after 2026-11-30T16:02:05+07:00 on the immutable snapshot (diff artifact excluding bundle); rules: no findings; checked layering, gateway mirrors getLearningPathIdsByProgramCode, updateParticipant learning_path_id, integration test new+registered students"
     },
     {
       "role": "simplicity",
       "status": "completed",
-      "head_sha": "9596b200e52b3a4f03f0557d41780f1c8eccf2c4",
-      "started_at": "2026-11-23T17:06:30+07:00",
+      "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+      "started_at": "2026-11-30T16:02:05+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-simplicity subagent (background run launched after 17:06:30); reviewed diff artifact for all 4 source files (public/ rebuild excluded); findings: none. Coverage note about the getEnrolledParticipantsByEmail stub checked by coordinator: only SupervisedStudentImportRepository calls it, participant import uses getEnrolledParticipants"
+      "evidence": "Claude Code pr-simplicity subagent launched after 2026-11-30T16:02:05+07:00 on the immutable snapshot (diff artifact excluding bundle); simplicity: no findings; single pluck replacing stub, one column write, rule stays in aggregate"
     }
   ],
   "findings": [],
   "checks": [
     {
-      "name": "diff",
-      "status": "passed",
-      "command": "git diff --check feature/apd/participant-learning-path-import-domain...HEAD",
-      "head_sha": "9596b200e52b3a4f03f0557d41780f1c8eccf2c4",
-      "evidence": "exit 0"
-    },
-    {
       "name": "psalm",
       "status": "passed",
-      "command": "deck ai:psalm <2 changed PHP files under Dicoding/>",
-      "head_sha": "9596b200e52b3a4f03f0557d41780f1c8eccf2c4",
-      "evidence": "exit 0, no issues"
-    },
-    {
-      "name": "tests",
-      "status": "passed",
-      "command": "deck ai:test --filter='AcademicProgramDashboardParticipantImportIntegrationTest' --testsuite=integration",
-      "head_sha": "9596b200e52b3a4f03f0557d41780f1c8eccf2c4",
-      "evidence": "5 tests, 24 assertions, OK"
+      "command": "deck ai:psalm <changed Dicoding PHP>",
+      "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+      "evidence": "0 errors"
     },
     {
       "name": "eslint",
       "status": "passed",
-      "command": "npx eslint participant-import-dialog.tsx",
-      "head_sha": "9596b200e52b3a4f03f0557d41780f1c8eccf2c4",
-      "evidence": "exit 0"
+      "command": "npx eslint <changed ts/tsx>",
+      "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+      "evidence": "0 problems"
+    },
+    {
+      "name": "vitest",
+      "status": "passed",
+      "command": "npx vitest run src/modules/academic-program-dashboard/features/student-list",
+      "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+      "evidence": "25 passed"
+    },
+    {
+      "name": "tsc",
+      "status": "passed",
+      "command": "npx tsc --noEmit -p .",
+      "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+      "evidence": "0 errors in changed files (pre-existing errors elsewhere on master)"
     },
     {
       "name": "build",
       "status": "passed",
-      "command": "npm run build",
-      "head_sha": "9596b200e52b3a4f03f0557d41780f1c8eccf2c4",
-      "evidence": "exit 0, rebuilt bundle identical to committed (clean worktree)"
+      "command": "cd frontend && npm run build",
+      "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+      "evidence": "vite build succeeded; bundle committed in b20e3213dbf"
+    },
+    {
+      "name": "tests",
+      "status": "passed",
+      "command": "deck ai:test --testsuite=integration --filter=AcademicProgramDashboardParticipantImportIntegrationTest",
+      "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+      "evidence": "integration: 5 tests, 24 assertions OK (PHPUnit deprecations only)"
+    },
+    {
+      "name": "diff",
+      "status": "passed",
+      "command": "git diff --check origin/feature/apd/participant-learning-path-import-domain...HEAD",
+      "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+      "evidence": "exit 0"
     }
   ],
   "risk": {
@@ -134,5 +148,11 @@
     "level": "low",
     "review_route": "post-merge"
   },
-  "acknowledgement": null
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "b20e3213dbf473eed09cd273b3beaad858450e83",
+    "report_sha256": "ba0ec38f4cdc456425cffd4a20116433ac07dcda0d8c8b2e152692c2b05496eb",
+    "statement": "ack",
+    "timestamp": "2026-11-30T16:14:36+07:00"
+  }
 }

@@ -75,10 +75,10 @@ flowchart TD
         lp3c["3c: PR #6558 Manual add LP domain (DRAFT)"]:::prDraft
         lp4c["4c: PR #6559 Manual add LP web (DRAFT)"]:::prDraft
         lp3d["3d: PR #6560 CSV import LP domain (DRAFT)"]:::prDraft
-        lp4d["4d: CSV import LP web (Pushed, belum PR)"]:::pushed
-        cp5["5: campaign-course-progress (Pushed, belum PR)"]:::pushed
-        cp6["6: campaign-course-progress-view (Pushed, belum PR)"]:::pushed
-        ps8["8: Card 04 progress-status-view (Pushed, belum PR)"]:::pushed
+        lp4d["4d: PR #6570 CSV import LP web (DRAFT)"]:::prDraft
+        cp5["5: PR #6571 course progress gateway (DRAFT)"]:::prDraft
+        cp6["6: PR #6572 course progress view (DRAFT)"]:::prDraft
+        ps8["8: PR #6573 Card 04 progress status view (DRAFT)"]:::prDraft
 
         lp2a["2a: PR #6501 LP update domain (MERGED)"]:::merged
         lp2c["2c: PR #6502 LP removal domain (MERGED)"]:::merged
@@ -139,14 +139,18 @@ flowchart TD
 
 PR draft baru: [#6568](https://github.com/dicoding-dev/dicoding/pull/6568) (2b, LP update web, base master, risk low) dan [#6569](https://github.com/dicoding-dev/dicoding/pull/6569) (2d, LP removal web, stack di atas #6568, risk medium). Preflight ulang setelah rebase: nit R1 (test backfill tanpa paket), S1 (props polos tombol Ubah), dan blank line diperbaiki; S2 (judul diturunkan dari `learningPathId`) ditunda. Report: `preflight-reports/2b2-report.json`, `2d2-report.json`.
 
-Branch sudah di-push tapi **belum ada PR** (stack di atas #6560, semuanya 265 commit di belakang master):
+PR draft baru (2026-11-30 sore, restack ke atas #6560 terbaru lalu preflight ulang, 2 reviewer per branch, report `preflight-reports/4d-, 5-, 6-, 8-report.json`):
 
-| # | Branch | Isi |
-| --- | --- | --- |
-| 4d | `participant-learning-path-import` | CSV import LP web |
-| 5 | `campaign-course-progress` | Baca course progress peserta campaign |
-| 6 | `campaign-course-progress-view` | Tampilan course progress |
-| 8 | `campaign-progress-status-view` | Card 04 progress status view |
+| # | PR | Branch | Base | Risk |
+| --- | --- | --- | --- | --- |
+| 4d | [#6570](https://github.com/dicoding-dev/dicoding/pull/6570) | `participant-learning-path-import` | #6560 | low |
+| 5 | [#6571](https://github.com/dicoding-dev/dicoding/pull/6571) | `campaign-course-progress` | #6570 | low |
+| 6 | [#6572](https://github.com/dicoding-dev/dicoding/pull/6572) | `campaign-course-progress-view` | #6571 | medium |
+| 8 | [#6573](https://github.com/dicoding-dev/dicoding/pull/6573) | `campaign-progress-status-view` | #6572 | medium |
+
+Keputusan finding: 6-R1 (action harus tipis, pindah ke VM) di-dismiss karena 24/49 action APD membaca gateway langsung dan VM hanya untuk read yang dipakai ulang atau butuh authorize (`StudentOnboardingFormVM`). 8-R2 (Carbon jadi string) di-dismiss sesuai convention VO APD (input `date_format`, simpan Carbon). 8-R3 dan 8-S2 di-dismiss. Backup tip lama: `backup/pre-restack-*`.
+
+Semua card sekarang punya PR.
 
 Belum dikerjakan: card [3] Auto-enrolled students get their campaign category from their registration category (Exploring).
 

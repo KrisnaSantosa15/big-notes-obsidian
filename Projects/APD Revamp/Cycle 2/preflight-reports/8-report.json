@@ -1,20 +1,20 @@
 {
   "schema_version": 3,
   "snapshot": {
-    "base_ref": "feature/apd/campaign-course-progress-view",
-    "base_sha": "05cf691e1aa6512c2c8832841d8001911cc41d5d",
-    "merge_base": "05cf691e1aa6512c2c8832841d8001911cc41d5d",
-    "head_sha": "515000fdbf4266c3984c2175f4d977f04ce61b0f",
-    "diff_sha256": "20b12b84449a7903c54e3b1cee5cea25fb22b05f6e3a0bbc28e71a2913f72a4a",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/feature/apd/campaign-course-progress-view",
+    "base_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+    "merge_base": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+    "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+    "diff_sha256": "d6527b93afead5f00093a06171a7472ed7cb83edc23242f1abad062cb571452b",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "review_snapshot": {
-    "base_ref": "feature/apd/campaign-course-progress-view",
-    "base_sha": "05cf691e1aa6512c2c8832841d8001911cc41d5d",
-    "merge_base": "05cf691e1aa6512c2c8832841d8001911cc41d5d",
-    "head_sha": "ac369ac1913872a8c9e46bc858f404160a1d82c9",
-    "diff_sha256": "d500142896462953116cab8d9983ef639cb2dc8e3c56cd40fccc9a0b3dcbd712",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/feature/apd/campaign-course-progress-view",
+    "base_sha": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+    "merge_base": "bc7807addcb84b3094526cd74fd1b7dd684b46fa",
+    "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+    "diff_sha256": "d6527b93afead5f00093a06171a7472ed7cb83edc23242f1abad062cb571452b",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "context": {
     "changes": [
@@ -60,16 +60,16 @@
       },
       {
         "status": "R099",
-        "path": "public/bundle/inertia-AOrWj0Uc.js",
-        "previous_path": "public/bundle/inertia-qtUZQnzY.js"
-      },
-      {
-        "status": "A",
-        "path": "public/bundle/students-CX39mUE8.js"
+        "path": "public/bundle/inertia-CWbzpNeu.js",
+        "previous_path": "public/bundle/inertia-D4IJf2u7.js"
       },
       {
         "status": "D",
-        "path": "public/bundle/students-sVLLbW5v.js"
+        "path": "public/bundle/students-2M9M75kJ.js"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/students-iejPMy2L.js"
       },
       {
         "status": "M",
@@ -91,102 +91,128 @@
     "The student progress dialog shows the status badge with the week, target and passed count."
   ],
   "harness": {
-    "name": "Claude Code",
-    "version": "2.1.331"
+    "name": "claude-code",
+    "version": "2.1.332"
   },
   "reviews": [
     {
       "role": "rules",
       "status": "completed",
-      "head_sha": "ac369ac1913872a8c9e46bc858f404160a1d82c9",
-      "started_at": "2026-11-24T09:19:44Z",
+      "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+      "started_at": "2026-11-30T16:02:05+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-rules subagent, read pf8/diff.patch (10 source files, bundle skipped), ValueObject, CourseProgress, Campaign, badge variants, frontend-inertia.md; 1 should-fix, 1 question."
+      "evidence": "Claude Code pr-rules subagent launched after 2026-11-30T16:02:05+07:00 on the immutable snapshot (diff artifact excluding bundle); rules: 2 nits (8-R1, 8-R2), 1 question (8-R3)"
     },
     {
       "role": "simplicity",
       "status": "completed",
-      "head_sha": "ac369ac1913872a8c9e46bc858f404160a1d82c9",
-      "started_at": "2026-11-24T09:19:44Z",
+      "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+      "started_at": "2026-11-30T16:02:05+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-simplicity subagent, read pf8/diff.patch, ValueObject base, grepped LearningPathProgress/ProgressStatus usages; 3 nits."
+      "evidence": "Claude Code pr-simplicity subagent launched after 2026-11-30T16:02:05+07:00 on the immutable snapshot (diff artifact excluding bundle); simplicity: 2 nits (8-S1 same as 8-R2, 8-S2)"
     }
   ],
   "findings": [
     {
-      "id": "P8-R1",
-      "severity": "should-fix",
-      "status": "fixed",
-      "location": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.helpers.ts:17",
-      "evidence": "progressStatuses is a data map in .helpers.ts; frontend-inertia.md puts data in {feature}.constants.ts with SCREAMING_SNAKE_CASE names.",
-      "resolution": "Moved the status map to student-list.constants.ts as PROGRESS_STATUSES.",
-      "commit": "1dc2d4caac189b6945eadf55984b006c73c462f5"
+      "id": "8-R1",
+      "severity": "nit",
+      "status": "dismissed",
+      "location": "AcademicProgramDashboardStudentIndexAction.php:105-112",
+      "evidence": "Action counts passed_count before building LearningPathProgress",
+      "suggested_fix": "Pass list<CourseProgress> into the VO",
+      "resolution": "Author decision from the earlier review: the VO takes target_weeks and passed_count so the action maps the courses once.",
+      "accepted_by": "krisnasantosa15"
     },
     {
-      "id": "P8-R2",
+      "id": "8-R2",
+      "severity": "nit",
+      "status": "dismissed",
+      "location": "AcademicProgramDashboardStudentIndexAction.php:108-110; LearningPathProgress.php:37-39,55-58",
+      "evidence": "Carbon to string then parsed back by the VO",
+      "suggested_fix": "Take Carbon in the VO",
+      "resolution": "Author dismissed: APD VO convention takes date_format strings and stores Carbon internally (Campaign, CourseProgress, session schedule VOs, Assignment, OnboardingCustomField).",
+      "accepted_by": "krisnasantosa15"
+    },
+    {
+      "id": "8-R3",
       "severity": "question",
       "status": "dismissed",
-      "location": "Dicoding/Web/Http/AcademicProgramDashboard/AcademicProgramDashboardStudentIndexAction.php:91",
-      "evidence": "Action builds the LearningPathProgress VO from gateway data; APD has no read-side UseCase and the action already reads gateways.",
-      "resolution": "No read-side UseCases exist; read actions build VOs from gateways (Users/Settings/AcademyEditAction::createUserInterest), and this action already does so for CourseProgress.",
+      "location": "LearningPathProgress.php:90-98",
+      "evidence": "toArray (snake_case) used only by tests; action maps via getters",
+      "suggested_fix": "None",
+      "resolution": "Author confirmed intended: toArray is abstract in Domain/Common/ValueObject; getter mapping matches CourseProgress in the same action.",
       "accepted_by": "krisnasantosa15"
     },
     {
-      "id": "P8-S1",
+      "id": "8-S1",
       "severity": "nit",
       "status": "dismissed",
-      "location": "Dicoding/Domain/AcademicProgramDashboard/ValueObjects/LearningPathProgress.php:80",
-      "evidence": "toArray() and the action's getter mapping list the same five fields.",
-      "resolution": "Kept toArray() (required by ValueObject) and getter mapping in the action, like CourseProgress in the same action.",
+      "location": "AcademicProgramDashboardStudentIndexAction.php:189-191",
+      "evidence": "Same as 8-R2",
+      "suggested_fix": "Same as 8-R2",
+      "resolution": "Duplicate of 8-R2; dismissed by the author for the same reason.",
       "accepted_by": "krisnasantosa15"
     },
     {
-      "id": "P8-S2",
+      "id": "8-S2",
       "severity": "nit",
-      "status": "fixed",
-      "location": "Dicoding/Domain/AcademicProgramDashboard/ValueObjects/LearningPathProgress.php:57",
-      "evidence": "courseCount duplicates learningPath.courses.length already sent in the same payload.",
-      "resolution": "Dropped courseCount; the column uses learningPath.courses.length.",
-      "commit": "07d22aba36cb9a27104dec7a50eb57adc46c7006"
-    },
-    {
-      "id": "P8-S3",
-      "severity": "nit",
-      "status": "fixed",
-      "location": "Dicoding/Web/Http/AcademicProgramDashboard/AcademicProgramDashboardStudentIndexAction.php:193",
-      "evidence": "presentLearningPath maps the same course/progress pairs twice.",
-      "resolution": "LearningPathProgress takes target_weeks and passed_count, so the action maps the courses once.",
-      "commit": "08ace49fe1aca9741937fc6659f8c58a191421dc"
+      "status": "dismissed",
+      "location": "AcademicProgramDashboardStudentIndexAction.php:191",
+      "evidence": "Asr now read per student row",
+      "suggested_fix": "Read once per request",
+      "resolution": "Author dismissed: no query involved; rows differ by milliseconds, only matters exactly at a week boundary second.",
+      "accepted_by": "krisnasantosa15"
     }
   ],
   "checks": [
     {
+      "name": "psalm",
+      "status": "passed",
+      "command": "deck ai:psalm <changed Dicoding PHP>",
+      "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+      "evidence": "0 errors"
+    },
+    {
+      "name": "eslint",
+      "status": "passed",
+      "command": "npx eslint <changed ts/tsx>",
+      "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+      "evidence": "0 problems"
+    },
+    {
+      "name": "vitest",
+      "status": "passed",
+      "command": "npx vitest run src/modules/academic-program-dashboard/features/student-list",
+      "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+      "evidence": "30 passed"
+    },
+    {
+      "name": "tsc",
+      "status": "passed",
+      "command": "npx tsc --noEmit -p .",
+      "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+      "evidence": "0 errors in changed files (pre-existing errors elsewhere on master)"
+    },
+    {
       "name": "build",
       "status": "passed",
       "command": "cd frontend && npm run build",
-      "head_sha": "515000fdbf4266c3984c2175f4d977f04ce61b0f",
-      "evidence": "build exit 0; committed bundle reproduced with no working tree diff"
-    },
-    {
-      "name": "diff",
-      "status": "passed",
-      "command": "git diff --check 05cf691e1aa..HEAD -- . ':!public'",
-      "head_sha": "515000fdbf4266c3984c2175f4d977f04ce61b0f",
-      "evidence": "no whitespace errors"
-    },
-    {
-      "name": "psalm",
-      "status": "passed",
-      "command": "deck ai:psalm LearningPathProgress, ProgressStatus, StudentIndexAction, LearningPathProgressTest, StudentIndexIntegrationTest",
-      "head_sha": "515000fdbf4266c3984c2175f4d977f04ce61b0f",
-      "evidence": "exit 0, no issues"
+      "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+      "evidence": "vite build succeeded; bundle committed in 415db15ad27"
     },
     {
       "name": "tests",
       "status": "passed",
-      "command": "deck ai:test --filter='LearningPathProgressTest|CourseProgressTest' --testsuite=unit; deck ai:test --filter='AcademicProgramDashboardStudentIndexIntegrationTest' --testsuite=integration; npx vitest run src/modules/academic-program-dashboard; npx eslint student-list",
-      "head_sha": "515000fdbf4266c3984c2175f4d977f04ce61b0f",
-      "evidence": "unit 8/8 (LearningPathProgressTest) and 14/14 with CourseProgressTest; integration 6 tests/18 assertions OK; vitest 100 passed; eslint clean"
+      "command": "deck ai:test --testsuite=unit --filter=(CourseProgressTest|LearningPathProgressTest); deck ai:test --testsuite=integration --filter=(CourseProgressGatewayTest|ParticipantImportIntegrationTest|StudentIndexIntegrationTest)",
+      "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+      "evidence": "unit: 14 tests OK; integration: 18 tests, 50 assertions OK (PHPUnit deprecations only)"
+    },
+    {
+      "name": "diff",
+      "status": "passed",
+      "command": "git diff --check origin/feature/apd/campaign-course-progress-view...HEAD",
+      "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+      "evidence": "exit 0"
     }
   ],
   "risk": {
@@ -197,5 +223,11 @@
     "level": "medium",
     "review_route": "post-merge"
   },
-  "acknowledgement": null
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "415db15ad27a65705241c4c66e8936b36d36b6e8",
+    "report_sha256": "263ba72707215732f943fbe8c19612c28a2be6d02cd04c18264511ad4bc95151",
+    "statement": "ack",
+    "timestamp": "2026-11-30T16:14:36+07:00"
+  }
 }
