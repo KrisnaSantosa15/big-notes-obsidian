@@ -82,8 +82,8 @@ flowchart TD
 
         lp2a["2a: PR #6501 LP update domain (MERGED)"]:::merged
         lp2c["2c: PR #6502 LP removal domain (MERGED)"]:::merged
-        lp2b["2b: LP update web (Pushed, belum PR)"]:::pushed
-        lp2d["2d: LP removal web (Pushed, belum PR)"]:::pushed
+        lp2b["2b: PR #6568 LP update web (DRAFT)"]:::prDraft
+        lp2d["2d: PR #6569 LP removal web (DRAFT)"]:::prDraft
     end
 
     subgraph sg_todo ["Belum Diimplementasi"]
@@ -134,6 +134,23 @@ flowchart TD
     classDef localDone fill:#a16207,stroke:#facc15,color:#ffffff
     classDef notStarted fill:#374151,stroke:#9ca3af,color:#f3f4f6
 ```
+
+### Sisa pekerjaan (2026-11-30 sore)
+
+PR draft baru: [#6568](https://github.com/dicoding-dev/dicoding/pull/6568) (2b, LP update web, base master, risk low) dan [#6569](https://github.com/dicoding-dev/dicoding/pull/6569) (2d, LP removal web, stack di atas #6568, risk medium). Preflight ulang setelah rebase: nit R1 (test backfill tanpa paket), S1 (props polos tombol Ubah), dan blank line diperbaiki; S2 (judul diturunkan dari `learningPathId`) ditunda. Report: `preflight-reports/2b2-report.json`, `2d2-report.json`.
+
+Branch sudah di-push tapi **belum ada PR** (stack di atas #6560, semuanya 265 commit di belakang master):
+
+| # | Branch | Isi |
+| --- | --- | --- |
+| 4d | `participant-learning-path-import` | CSV import LP web |
+| 5 | `campaign-course-progress` | Baca course progress peserta campaign |
+| 6 | `campaign-course-progress-view` | Tampilan course progress |
+| 8 | `campaign-progress-status-view` | Card 04 progress status view |
+
+Belum dikerjakan: card [3] Auto-enrolled students get their campaign category from their registration category (Exploring).
+
+Perlu tindakan: #6551 dan #6552 sempat konflik dengan master (perlu merge master saat ada review). Staging (`feature/apd/staging`) ditunda: tertinggal 1893 commit dari master, perlu keputusan reset vs merge dan scope PR.
 
 ### Perubahan assignee (2026-11-17)
 

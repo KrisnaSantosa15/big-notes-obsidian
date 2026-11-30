@@ -1,0 +1,170 @@
+{
+  "schema_version": 3,
+  "snapshot": {
+    "base_ref": "origin/feature/apd/campaign-learning-path-update",
+    "base_sha": "50f3c5da48e309e9b7cd8d2be8fcda53f252078f",
+    "merge_base": "50f3c5da48e309e9b7cd8d2be8fcda53f252078f",
+    "head_sha": "0abdb28018652619b9cafd47f16a5b5207e151e4",
+    "diff_sha256": "c7e135a9a12234b22595f2331cb788a1a4ef692681c2c1336764120ba14dfbd6",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
+  },
+  "review_snapshot": {
+    "base_ref": "origin/feature/apd/campaign-learning-path-update",
+    "base_sha": "46a7405bf01e2bee296a10e0b2afbf9a32341a8b",
+    "merge_base": "46a7405bf01e2bee296a10e0b2afbf9a32341a8b",
+    "head_sha": "c08238f94ae721207edcd931d476364546db6ce4",
+    "diff_sha256": "56f6cff8afa4da9067d682403d7c100b6e47857ef11f7cbd2edfb42f6d9bcd9a",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
+  },
+  "context": {
+    "changes": [
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/StorageGateways/AcademicProgramDashboard/AcademicProgramDashboardCampaignLearningPathGateway.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/UseCases/AcademicProgramDashboard/CampaignLearningPathRemovalSpecification.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Web/Http/AcademicProgramDashboard/Admin/CampaignEditAction.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/Web/Http/AcademicProgramDashboard/Admin/CampaignLearningPathDestroyAction.php"
+      },
+      {
+        "status": "M",
+        "path": "app/routes.php"
+      },
+      {
+        "status": "A",
+        "path": "app/tests/IntegrationTests/Specifications/AcademicProgramDashboard/CampaignLearningPathRemovalIntegrationTest.php"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/pages/academic-program-dashboard/admin/campaign-edit/campaign-edit.types.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/pages/academic-program-dashboard/admin/campaign-edit/components/learning-path-list/learning-path-list.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/pages/academic-program-dashboard/admin/campaign-edit/components/learning-path-list/learning-path-list.tsx"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-edit-CXnQdcYV.js"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-edit-JDRLLOHk.js"
+      },
+      {
+        "status": "M",
+        "path": "public/vite-manifest.json"
+      }
+    ],
+    "required_checks": [
+      "build",
+      "diff",
+      "psalm",
+      "tests"
+    ]
+  },
+  "purpose": "Infra and web for removing an APD campaign learning path: gateway delete (courses via FK cascade), removal use case, thin destroy action and DELETE route, destroy_url per learning path, red Hapus button with confirmation dialog on the campaign edit page. Includes the merged PR 2c domain. Rebased on 2026-11-30 on top of the rebased update branch; the remove confirmation now uses the shared Modal inside learning-path-list.",
+  "acceptance_criteria": [
+    "Only admins can remove a campaign learning path",
+    "The learning path must belong to the campaign, otherwise not found",
+    "A learning path that already has students cannot be removed",
+    "Removing deletes the learning path with its courses and logs CampaignLearningPathWasRemoved"
+  ],
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.332"
+  },
+  "reviews": [
+    {
+      "role": "rules",
+      "status": "completed",
+      "head_sha": "c08238f94ae721207edcd931d476364546db6ce4",
+      "started_at": "2026-11-30T14:29:08+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Claude Code pr-rules subagent launched after 2026-11-30T14:29:08+07:00; reviewed the 9 non-bundle paths from the diff artifact plus removal aggregate/repository, update siblings, migrations, lang/id/exception.php, shared Modal; findings: 1 nit (2d2-R1)"
+    },
+    {
+      "role": "simplicity",
+      "status": "completed",
+      "head_sha": "c08238f94ae721207edcd931d476364546db6ce4",
+      "started_at": "2026-11-30T14:29:08+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Claude Code pr-simplicity subagent launched after 2026-11-30T14:29:08+07:00; reviewed the 9 non-bundle paths plus removal repository, migrations (cascade/restrict), update siblings, shared Modal; findings: none"
+    }
+  ],
+  "findings": [
+    {
+      "id": "2d2-R1",
+      "severity": "nit",
+      "status": "fixed",
+      "location": "learning-path-list.test.ts:186-187",
+      "evidence": "New remove test has no blank line before it, unlike other tests",
+      "suggested_fix": "Add a blank line",
+      "commit": "0abdb28018652619b9cafd47f16a5b5207e151e4",
+      "resolution": "Added the blank line before the removal test. Fixed by the pr-fixer subagent (claude-opus-5-5, Claude Code) in one bounded pass on 2026-11-30; coordinator checked the repair diff addresses the finding."
+    }
+  ],
+  "checks": [
+    {
+      "name": "build",
+      "status": "passed",
+      "command": "cd frontend && npm run build",
+      "head_sha": "0abdb28018652619b9cafd47f16a5b5207e151e4",
+      "evidence": "vite build succeeded after merging the update branch; bundle committed in 12826c8"
+    },
+    {
+      "name": "diff",
+      "status": "passed",
+      "command": "git diff --check origin/feature/apd/campaign-learning-path-update...HEAD",
+      "head_sha": "0abdb28018652619b9cafd47f16a5b5207e151e4",
+      "evidence": "exit 0"
+    },
+    {
+      "name": "frontend-lint",
+      "status": "passed",
+      "command": "npx vitest run campaign-edit/components; npx eslint campaign-edit; npx tsc --noEmit -p frontend",
+      "head_sha": "0abdb28018652619b9cafd47f16a5b5207e151e4",
+      "evidence": "vitest 13/13 passed; eslint clean; tsc only the pre-existing campaign-edit.test.ts(9,95) error"
+    },
+    {
+      "name": "psalm",
+      "status": "passed",
+      "command": "deck ai:psalm <changed non-test PHP files, migrations excluded>",
+      "head_sha": "0abdb28018652619b9cafd47f16a5b5207e151e4",
+      "evidence": "0 errors"
+    },
+    {
+      "name": "tests",
+      "status": "passed",
+      "command": "deck ai:test --testsuite=unit --filter='CampaignLearningPath(Creation|Update|Removal)Test|ParticipantEnrollmentTest' && deck ai:test --testsuite=integration --filter='CampaignLearningPath(Creation|Update|Removal)IntegrationTest|ParticipantEnrollmentIntegrationTest'",
+      "head_sha": "0abdb28018652619b9cafd47f16a5b5207e151e4",
+      "evidence": "unit: 39 tests, 154 assertions OK; integration: 12 tests, 54 assertions OK (PHPUnit deprecations only)"
+    }
+  ],
+  "risk": {
+    "source": "human",
+    "author": "krisnasantosa15",
+    "written_at": "2026-11-24T11:13:40+07:00",
+    "assessment": "tambah fitur hapus campaign learning paths beserta course didalamnya",
+    "level": "medium",
+    "review_route": "post-merge"
+  },
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "0abdb28018652619b9cafd47f16a5b5207e151e4",
+    "report_sha256": "a4e71a4e0cffb7f48164c5941c9636d345d2dfe87752af2cacf06834912e267d",
+    "statement": "ack",
+    "timestamp": "2026-11-30T15:41:09+07:00"
+  }
+}

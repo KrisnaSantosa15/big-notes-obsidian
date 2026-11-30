@@ -1,0 +1,329 @@
+{
+  "schema_version": 3,
+  "snapshot": {
+    "base_ref": "origin/master",
+    "base_sha": "49b24ec47aaf82e34a341a4b30a6e25ce9b1344b",
+    "merge_base": "95f1b6abca133287ac79fb77129ec536509e0b2a",
+    "head_sha": "50f3c5da48e309e9b7cd8d2be8fcda53f252078f",
+    "diff_sha256": "d48a5989d760f6c595470ed19fdd88389c342e84d8a0a8f41b802c4b0e962c70",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
+  },
+  "review_snapshot": {
+    "base_ref": "origin/master",
+    "base_sha": "95f1b6abca133287ac79fb77129ec536509e0b2a",
+    "merge_base": "95f1b6abca133287ac79fb77129ec536509e0b2a",
+    "head_sha": "46a7405bf01e2bee296a10e0b2afbf9a32341a8b",
+    "diff_sha256": "d275abd2adc9c09e0fec9406d5890fc139b31f782b2cdb0c2adcbbc848ed4f4b",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
+  },
+  "context": {
+    "changes": [
+      {
+        "status": "M",
+        "path": "Dicoding/Domain/AcademicProgramDashboard/Aggregates/ContributorCreation.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Domain/AcademicProgramDashboard/Aggregates/ParticipantCreation.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Domain/AcademicProgramDashboard/Aggregates/ParticipantEnrollment.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Domain/AcademicProgramDashboard/Aggregates/ParticipantImport.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Domain/AcademicProgramDashboard/ValueObjects/Participant.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/Repositories/AcademicProgramDashboard/CampaignLearningPathCreationRepository.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/Repositories/AcademicProgramDashboard/CampaignLearningPathUpdateRepository.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/Repositories/AcademicProgramDashboard/ParticipantEnrollmentRepository.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/StorageGateways/AcademicProgramDashboard/AcademicProgramDashboardCampaignLearningPathGateway.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/StorageGateways/Academies/AcademicProgramDashboardAccessListGateway.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/UseCases/AcademicProgramDashboard/CampaignLearningPathUpdateSpecification.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Web/Http/AcademicProgramDashboard/Admin/CampaignEditAction.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/Web/Http/AcademicProgramDashboard/Admin/CampaignLearningPathUpdateAction.php"
+      },
+      {
+        "status": "A",
+        "path": "app/database/migrations/2026_11_23_100002_add_learning_path_id_to_academic_program_dashboard_access_lists.php"
+      },
+      {
+        "status": "M",
+        "path": "app/routes.php"
+      },
+      {
+        "status": "M",
+        "path": "app/tests/IntegrationTests/Specifications/AcademicProgramDashboard/CampaignLearningPathCreationIntegrationTest.php"
+      },
+      {
+        "status": "A",
+        "path": "app/tests/IntegrationTests/Specifications/AcademicProgramDashboard/CampaignLearningPathUpdateIntegrationTest.php"
+      },
+      {
+        "status": "M",
+        "path": "app/tests/IntegrationTests/Specifications/AcademicProgramDashboard/ParticipantEnrollmentIntegrationTest.php"
+      },
+      {
+        "status": "M",
+        "path": "app/tests/UnitTests/Domain/AcademicProgramDashboard/Aggregates/CampaignLearningPathCreationTest.php"
+      },
+      {
+        "status": "M",
+        "path": "app/tests/UnitTests/Domain/AcademicProgramDashboard/Aggregates/CampaignLearningPathUpdateTest.php"
+      },
+      {
+        "status": "M",
+        "path": "app/tests/UnitTests/Domain/AcademicProgramDashboard/Aggregates/ParticipantEnrollmentTest.php"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/pages/academic-program-dashboard/admin/campaign-edit/campaign-edit.types.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/pages/academic-program-dashboard/admin/campaign-edit/components/learning-path-form/learning-path-form.hooks.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/pages/academic-program-dashboard/admin/campaign-edit/components/learning-path-form/learning-path-form.tsx"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/pages/academic-program-dashboard/admin/campaign-edit/components/learning-path-list/learning-path-list.helpers.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/pages/academic-program-dashboard/admin/campaign-edit/components/learning-path-list/learning-path-list.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/pages/academic-program-dashboard/admin/campaign-edit/components/learning-path-list/learning-path-list.tsx"
+      },
+      {
+        "status": "R098",
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-create-DKWNGs_V.js",
+        "previous_path": "public/bundle/academic-program-dashboard-admin-campaign-create-BgDAqocL.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-edit-BDIxafGU.js"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-edit-CXnQdcYV.js"
+      },
+      {
+        "status": "R097",
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-index-rukUJd_q.js",
+        "previous_path": "public/bundle/academic-program-dashboard-admin-campaign-index-DDBbUG7f.js"
+      },
+      {
+        "status": "R099",
+        "path": "public/bundle/bangun-negeri-registration-class-selection-CLldYa4Y.js",
+        "previous_path": "public/bundle/bangun-negeri-registration-class-selection-C-PckP-J.js"
+      },
+      {
+        "status": "R098",
+        "path": "public/bundle/campaigns-offering-56D58ZZw.js",
+        "previous_path": "public/bundle/campaigns-offering-D7J4RVzr.js"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/classroom-B75EIjeY.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-B_ZNZhlz.css"
+      },
+      {
+        "status": "R099",
+        "path": "public/bundle/email-platform-campaign-D0xjXZOS.js",
+        "previous_path": "public/bundle/email-platform-campaign-D4RK8dRc.js"
+      },
+      {
+        "status": "R099",
+        "path": "public/bundle/email-platform-drafts-Deb6ko3t.js",
+        "previous_path": "public/bundle/email-platform-drafts-DoFJ9YAY.js"
+      },
+      {
+        "status": "R099",
+        "path": "public/bundle/email-platform-edit-E9fk8NeL.js",
+        "previous_path": "public/bundle/email-platform-edit-Bl0pI4ah.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/globals-BdapOQTP.css"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/globals-H7t0ps8d.css"
+      },
+      {
+        "status": "R100",
+        "path": "public/bundle/mountReactPage-DxzWg2xZ.js",
+        "previous_path": "public/bundle/mountReactPage-B_39KAYk.js"
+      },
+      {
+        "status": "R099",
+        "path": "public/bundle/users-roles-CjznrcJ4.js",
+        "previous_path": "public/bundle/users-roles-DwWqNQHw.js"
+      },
+      {
+        "status": "M",
+        "path": "public/vite-manifest.json"
+      }
+    ],
+    "required_checks": [
+      "build",
+      "diff",
+      "psalm",
+      "tests"
+    ]
+  },
+  "purpose": "Infra and web for updating an APD campaign learning path: gateway storage and rule queries, repository save with scholarship package student backfill, update use case, thin action and route, edit dialog on the campaign edit page (shared create/edit dialog, campaign period tooltip, used packages hidden, courses grouped by week). Includes the merged PR 2a domain. Rebased onto master on 2026-11-30: carries the 7 auto-enroll storage commits (#6500/#6557) because the base is master, and the edit UI was ported to components/learning-path-form and components/learning-path-list (shared Modal and DataTable).",
+  "acceptance_criteria": [
+    "Admin can edit name, scholarship package and courses with target weeks of a campaign learning path",
+    "Aggregate enforces admin only, unique name in campaign, package not used by another learning path, package locked once students exist, target weeks inside the campaign period",
+    "Failed validation reopens the matching dialog with old input",
+    "Filling a package assigns the learning path to package students that have none yet"
+  ],
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.332"
+  },
+  "reviews": [
+    {
+      "role": "rules",
+      "status": "completed",
+      "head_sha": "46a7405bf01e2bee296a10e0b2afbf9a32341a8b",
+      "started_at": "2026-11-30T14:29:08+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Claude Code pr-rules subagent launched after 2026-11-30T14:29:08+07:00; reviewed all 27 non-bundle paths from the diff artifact plus StoreAction, CreationSpecification, UpdateRepository, Participant VO, learning_paths migration, lang exception files; findings: 1 nit (2b2-R1)"
+    },
+    {
+      "role": "simplicity",
+      "status": "completed",
+      "head_sha": "46a7405bf01e2bee296a10e0b2afbf9a32341a8b",
+      "started_at": "2026-11-30T14:29:08+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Claude Code pr-simplicity subagent launched after 2026-11-30T14:29:08+07:00; reviewed all 27 non-bundle paths from the diff artifact plus UpdateRepository and CreationSpecification; findings: 2 nits (2b2-S1, 2b2-S2)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "2b2-R1",
+      "severity": "nit",
+      "status": "fixed",
+      "location": "CampaignLearningPathUpdateRepository.php L52, CampaignLearningPathCreationRepository.php L102",
+      "evidence": "No test saves with a null scholarship package and asserts the backfill is skipped",
+      "suggested_fix": "Add a null-package save case expecting assignLearningPathToScholarshipPackageStudents shouldNotBeCalled",
+      "commit": "10b66fa40025f7a6f1558543da74ca9b892cf839",
+      "resolution": "Added a null-package save test to CampaignLearningPathCreationTest and CampaignLearningPathUpdateTest expecting no backfill. Fixed by the pr-fixer subagent (claude-opus-5-5, Claude Code) in one bounded pass on 2026-11-30; coordinator checked the repair diff addresses the finding."
+    },
+    {
+      "id": "2b2-S1",
+      "severity": "nit",
+      "status": "fixed",
+      "location": "learning-path-list.tsx actions column",
+      "evidence": "isOldInputOf(row.original.id) called twice per row; nested formProps type only forwards 4 props",
+      "suggested_fix": "Let LearningPathEditButton compute isOld once and take plain props",
+      "commit": "01e155db05d947c828b840968212e1c61294a476",
+      "resolution": "LearningPathEditButton takes plain props and computes the old-input check once; nested formProps type removed. Fixed by the pr-fixer subagent (claude-opus-5-5, Claude Code) in one bounded pass on 2026-11-30; coordinator checked the repair diff addresses the finding."
+    },
+    {
+      "id": "2b2-S2",
+      "severity": "nit",
+      "status": "deferred",
+      "location": "learning-path-form.tsx props title and learningPathId",
+      "evidence": "title and learningPathId both encode create vs edit",
+      "suggested_fix": "Optional: derive title from learningPathId",
+      "resolution": "Author accepted deferral: explicit title keeps the form unaware of create/edit modes.",
+      "acceptance": {
+        "source": "human",
+        "author": "krisnasantosa15",
+        "accepted_at": "2026-11-30T15:10:49+07:00",
+        "reply": "oke setuju"
+      },
+      "accepted_by": "krisnasantosa15 (reply \"oke setuju\" at 2026-11-30T15:10:49+07:00)"
+    }
+  ],
+  "checks": [
+    {
+      "name": "build",
+      "status": "passed",
+      "command": "cd frontend && npm run build",
+      "head_sha": "50f3c5da48e309e9b7cd8d2be8fcda53f252078f",
+      "evidence": "vite build succeeded; bundle committed in 50f3c5d"
+    },
+    {
+      "name": "diff",
+      "status": "passed",
+      "command": "git diff --check origin/master...HEAD",
+      "head_sha": "50f3c5da48e309e9b7cd8d2be8fcda53f252078f",
+      "evidence": "exit 0"
+    },
+    {
+      "name": "frontend-lint",
+      "status": "passed",
+      "command": "npx vitest run campaign-edit/components; npx eslint campaign-edit; npx tsc --noEmit -p frontend",
+      "head_sha": "50f3c5da48e309e9b7cd8d2be8fcda53f252078f",
+      "evidence": "vitest 12/12 passed; eslint clean; tsc only the pre-existing campaign-edit.test.ts(9,95) error"
+    },
+    {
+      "name": "psalm",
+      "status": "passed",
+      "command": "deck ai:psalm <14 changed non-test PHP files + 2 changed unit tests>",
+      "head_sha": "50f3c5da48e309e9b7cd8d2be8fcda53f252078f",
+      "evidence": "0 errors. The migration 2026_11_23_100002 reports UndefinedMagicMethod Schema::table when passed explicitly (pre-existing on the branch, unchanged by the fix pass; the pre-push Psalm hook passed on push)"
+    },
+    {
+      "name": "tests",
+      "status": "passed",
+      "command": "deck ai:test --testsuite=unit --filter='CampaignLearningPath(Creation|Update)Test|ParticipantEnrollmentTest' && deck ai:test --testsuite=integration --filter='CampaignLearningPath(Creation|Update)IntegrationTest|ParticipantEnrollmentIntegrationTest'",
+      "head_sha": "50f3c5da48e309e9b7cd8d2be8fcda53f252078f",
+      "evidence": "unit: 33 tests, 131 assertions OK; integration: 9 tests, 43 assertions OK (PHPUnit deprecations only)"
+    }
+  ],
+  "risk": {
+    "source": "human",
+    "author": "krisnasantosa15",
+    "written_at": "2026-11-24T10:36:47+07:00",
+    "assessment": "namabh UI untuk edit campaign learning path dan perbaiki UI table biar lebih terbaca",
+    "level": "low",
+    "review_route": "post-merge"
+  },
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "50f3c5da48e309e9b7cd8d2be8fcda53f252078f",
+    "report_sha256": "cb03235eb7a1153e956f0579a2d3889b42a8d144c098d27889e805c4ab79723c",
+    "statement": "ack",
+    "timestamp": "2026-11-30T15:35:55+07:00"
+  }
+}
