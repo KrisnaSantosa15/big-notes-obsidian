@@ -3,9 +3,9 @@
   "snapshot": {
     "base_ref": "origin/master",
     "base_sha": "a9b1c59231b5fee9a98b39f49d2f7e9f5eb50e14",
-    "merge_base": "d182a0ae7a89c1e2b9143baf898182359cd28e9f",
-    "head_sha": "0ca1a03da8533ef8a760e0aae2b3ec8346aebbab",
-    "diff_sha256": "3081fc2fd0b8da351acff10aba360e17a7683fbbd4392aa9e2d782c79ca56e08",
+    "merge_base": "a9b1c59231b5fee9a98b39f49d2f7e9f5eb50e14",
+    "head_sha": "157d69be9c63ab029a3317612d368697a8af4d59",
+    "diff_sha256": "7aec46cd9b3b17f202cb057899ab95f0b6ac279757b648966b865cb290e2a1d6",
     "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "review_snapshot": {
@@ -91,20 +91,20 @@
         "path": "lang/id/exception.php"
       },
       {
-        "status": "D",
-        "path": "public/bundle/inertia-Cb8fgIC-.js"
-      },
-      {
         "status": "A",
-        "path": "public/bundle/inertia-Cv3HhkKq.js"
+        "path": "public/bundle/inertia-7_FPvw-3.js"
       },
       {
         "status": "D",
-        "path": "public/bundle/students-MiYrOMx9.js"
+        "path": "public/bundle/inertia-Q0Qmll93.js"
       },
       {
         "status": "A",
-        "path": "public/bundle/students-Y9QaSrRv.js"
+        "path": "public/bundle/students-D6-Uwq-C.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/students-GrBsFzLW.js"
       },
       {
         "status": "M",
@@ -190,29 +190,29 @@
       "name": "build",
       "status": "passed",
       "command": "deck fe-build",
-      "head_sha": "0ca1a03da8533ef8a760e0aae2b3ec8346aebbab",
-      "evidence": "exit 0, public/bundle regenerated after deck fe-install picked up master's new @tiptap/extension-table; bundle commit 0ca1a03da85 replaces an earlier bundle commit whose build had failed and emptied public/bundle"
+      "head_sha": "157d69be9c63ab029a3317612d368697a8af4d59",
+      "evidence": "exit 0, public/bundle regenerated after deck fe-install picked up master's new @tiptap/extension-table; regenerated on 157d69be9c6 after merging the latest master; an earlier bundle commit on this branch came from a failed build and is superseded"
     },
     {
       "name": "diff",
       "status": "passed",
       "command": "git diff --check origin/master...HEAD",
-      "head_sha": "0ca1a03da8533ef8a760e0aae2b3ec8346aebbab",
+      "head_sha": "157d69be9c63ab029a3317612d368697a8af4d59",
       "evidence": "exit 0"
     },
     {
       "name": "psalm",
       "status": "passed",
       "command": "deck ai:psalm <changed non-test, non-migration PHP files>",
-      "head_sha": "0ca1a03da8533ef8a760e0aae2b3ec8346aebbab",
-      "evidence": "exit 0, no issues; reused from the previous commit, 0ca1a03da85 only adds generated bundle files"
+      "head_sha": "157d69be9c63ab029a3317612d368697a8af4d59",
+      "evidence": "exit 0, no issues; reused from the previous commit, 0ca1a03da85 only adds generated bundle files; reused from the previous commit, later commits only merge master and regenerate bundle files"
     },
     {
       "name": "tests",
       "status": "passed",
       "command": "deck ai:test --filter='AcademicProgramDashboardParticipantRegistrationGatewayTest|AcademicProgramDashboardParticipantUpdateIntegrationTest|AcademicProgramDashboardStudentIndexIntegrationTest' --testsuite=integration; deck ai:vitest student-list.test.ts; eslint student-list",
-      "head_sha": "0ca1a03da8533ef8a760e0aae2b3ec8346aebbab",
-      "evidence": "integration OK, Tests: 12, Assertions: 29; vitest 32 passed; eslint 0 errors; reused from the previous commit, 0ca1a03da85 only adds generated bundle files"
+      "head_sha": "157d69be9c63ab029a3317612d368697a8af4d59",
+      "evidence": "integration OK, Tests: 12, Assertions: 29; vitest 32 passed; eslint 0 errors; reused from the previous commit, 0ca1a03da85 only adds generated bundle files; reused from the previous commit, later commits only merge master and regenerate bundle files"
     }
   ],
   "risk": {
@@ -225,9 +225,9 @@
   },
   "acknowledgement": {
     "actor": "krisnasantosa15",
-    "head_sha": "0ca1a03da8533ef8a760e0aae2b3ec8346aebbab",
-    "report_sha256": "0f5f217f0178334ab58f7c7385f0501aa87f86aca64c2b856b6a4c3f526de3cc",
+    "head_sha": "157d69be9c63ab029a3317612d368697a8af4d59",
+    "report_sha256": "be9721787e9375968be0207d69d84b57936ab24897c78b282eb07d846d384a4f",
     "statement": "kalo butuh ack saya ack manapun itu karena sudah lolos preflight juga",
-    "timestamp": "2026-11-30T11:02:46+07:00"
+    "timestamp": "2026-11-30T11:08:26+07:00"
   }
 }

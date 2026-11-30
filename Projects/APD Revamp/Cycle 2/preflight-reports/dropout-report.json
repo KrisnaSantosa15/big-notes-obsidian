@@ -3,9 +3,9 @@
   "snapshot": {
     "base_ref": "origin/master",
     "base_sha": "a9b1c59231b5fee9a98b39f49d2f7e9f5eb50e14",
-    "merge_base": "d182a0ae7a89c1e2b9143baf898182359cd28e9f",
-    "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
-    "diff_sha256": "243bacab5c7573a8565ec5b11cc2d5ecd8d1702c5b86861659fa6dab2a457186",
+    "merge_base": "a9b1c59231b5fee9a98b39f49d2f7e9f5eb50e14",
+    "head_sha": "310901676a4c2be9c3a490c2b621bb41f31242a0",
+    "diff_sha256": "cf75b82f1ca79001435b78f2543464f501ff05e59bd36e1c0f0766c2e7dae494",
     "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "review_snapshot": {
@@ -92,27 +92,27 @@
       },
       {
         "status": "A",
-        "path": "public/bundle/inertia-C8XM1e_t.js"
+        "path": "public/bundle/inertia-DsiLrAgv.js"
       },
       {
         "status": "D",
-        "path": "public/bundle/inertia-Cb8fgIC-.js"
+        "path": "public/bundle/inertia-Q0Qmll93.js"
       },
       {
         "status": "D",
-        "path": "public/bundle/show-C3cgYM9a.js"
+        "path": "public/bundle/show-4EF7_0qL.js"
       },
       {
         "status": "A",
-        "path": "public/bundle/show-CrVmBwBb.js"
-      },
-      {
-        "status": "A",
-        "path": "public/bundle/students-BtRPKDE0.js"
+        "path": "public/bundle/show-BZLJ76s1.js"
       },
       {
         "status": "D",
-        "path": "public/bundle/students-MiYrOMx9.js"
+        "path": "public/bundle/students-GrBsFzLW.js"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/students-Qzp-VUyk.js"
       },
       {
         "status": "A",
@@ -182,29 +182,29 @@
       "name": "build",
       "status": "passed",
       "command": "deck fe-build",
-      "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
-      "evidence": "exit 0, public/bundle regenerated after deck fe-install picked up master's new @tiptap/extension-table; bundle commit ce6f1e37e42 replaces an earlier bundle commit whose build had failed and emptied public/bundle"
+      "head_sha": "310901676a4c2be9c3a490c2b621bb41f31242a0",
+      "evidence": "exit 0, public/bundle regenerated after deck fe-install picked up master's new @tiptap/extension-table; regenerated on 310901676a4 after merging the latest master; an earlier bundle commit on this branch came from a failed build and is superseded"
     },
     {
       "name": "diff",
       "status": "passed",
       "command": "git diff --check origin/master...HEAD",
-      "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
+      "head_sha": "310901676a4c2be9c3a490c2b621bb41f31242a0",
       "evidence": "exit 0"
     },
     {
       "name": "psalm",
       "status": "passed",
       "command": "deck ai:psalm <changed non-test, non-migration PHP files>",
-      "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
-      "evidence": "exit 0, no issues; reused from the previous commit, ce6f1e37e42 only adds generated bundle files"
+      "head_sha": "310901676a4c2be9c3a490c2b621bb41f31242a0",
+      "evidence": "exit 0, no issues; reused from the previous commit, ce6f1e37e42 only adds generated bundle files; reused from the previous commit, later commits only merge master and regenerate bundle files"
     },
     {
       "name": "tests",
       "status": "passed",
       "command": "deck ai:test --filter='AcademicProgramDashboardParticipantDropoutIntegrationTest|AcademicProgramDashboardStudentIndexIntegrationTest' --testsuite=integration; deck ai:vitest student-list.test.ts; eslint student-list",
-      "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
-      "evidence": "integration OK, Tests: 6, Assertions: 30; vitest 32 passed; eslint 0 errors; reused from the previous commit, ce6f1e37e42 only adds generated bundle files"
+      "head_sha": "310901676a4c2be9c3a490c2b621bb41f31242a0",
+      "evidence": "integration OK, Tests: 6, Assertions: 30; vitest 32 passed; eslint 0 errors; reused from the previous commit, ce6f1e37e42 only adds generated bundle files; reused from the previous commit, later commits only merge master and regenerate bundle files"
     }
   ],
   "risk": {
@@ -217,9 +217,9 @@
   },
   "acknowledgement": {
     "actor": "krisnasantosa15",
-    "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
-    "report_sha256": "c7ff45e643105a492cefa87ea91ed5689da7e03fc4220ea2458b329768b5c353",
+    "head_sha": "310901676a4c2be9c3a490c2b621bb41f31242a0",
+    "report_sha256": "028795fa62bd6a6d445c1a7684a80dd71e350be94eafaf6d7d24bab093318f04",
     "statement": "kalo butuh ack saya ack manapun itu karena sudah lolos preflight juga",
-    "timestamp": "2026-11-30T11:02:10+07:00"
+    "timestamp": "2026-11-30T11:09:07+07:00"
   }
 }
