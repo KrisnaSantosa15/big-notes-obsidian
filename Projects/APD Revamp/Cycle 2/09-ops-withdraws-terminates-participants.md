@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10545178127
 sp: "4"
-status: "PR #6535 (domain) open, tunggu review; branch web participant-dropout sudah di-push (rebase ke master 2026-11-30), PR setelah #6535 merged"
+status: "PR #6535 (domain) merged 2026-11-30; PR #6552 (web) open 2026-11-30"
 pr:
   - 6535
 depends-on: []
@@ -91,3 +91,5 @@ Sumber keputusan awal ada di [[Projects/APD Revamp/Cycle 2/02-ops-edits-particip
 - Search multi-email (input chips, beberapa kata kunci dipisah koma dan tetap `LIKE`), dijadikan card terpisah.
 - Nonaktifkan tombol Edit untuk peserta yang sudah dropout, setelah PR edit (`feature/apd/participant-edit`) merge.
 - Hapus backup: `backup/participant-exit-domain-pre-*` dan dua stash backup rename.
+
+- **PR Web ([#6552](https://github.com/dicoding-dev/dicoding/pull/6552)) open (2026-11-30):** `feature/apd/participant-dropout`, base master, HEAD `eb071c7401a`, risk medium (`post-merge`): "allow ops to dropout campaign participants with reason". Karena #6535 sudah merged, preflight diulang dengan base master (review lama terikat ke base domain). R-1 (sama dengan D1) di-dismiss sesuai K-W8; S-1 (gabung DROPOUT_BADGES ke DROPOUT_OPTIONS) dibiarkan sebagai nit terbuka. Report: `preflight-reports/dropout-report.json`.

@@ -24,8 +24,8 @@ Report asli disalin ke `preflight-reports/` di folder ini, karena salinan di `/t
 | 4c | `feature/apd/participant-learning-path-creation` | 3c | `65057e7eb60` | medium | 0 | Valid, menunggu ack |
 | 3d | `feature/apd/participant-learning-path-import-domain` | 4c | `864e0381db7` | low | 2 ditutup | Valid, menunggu ack |
 | 4d | `feature/apd/participant-learning-path-import` | 3d | `9596b200e52` | low | 0 | Valid, menunggu ack |
-| 2a | `feature/apd/campaign-learning-path-update-domain` | `origin/master` | `10493816b0e` | medium | 0 | Preflight baru 2026-11-30 (base master), ack, PR [#6501](https://github.com/dicoding-dev/dicoding/pull/6501) open (ready) |
-| 2c | `feature/apd/campaign-learning-path-removal-domain` | `origin/master` | `9cb33f61817` | medium | 1 ditutup | Preflight baru 2026-11-30 (base master), ack, PR [#6502](https://github.com/dicoding-dev/dicoding/pull/6502) open (ready) |
+| 2a | `feature/apd/campaign-learning-path-update-domain` | `origin/master` | `10493816b0e` | medium | 0 | Preflight baru 2026-11-30 (base master), ack, PR [#6501](https://github.com/dicoding-dev/dicoding/pull/6501) **merged 2026-11-30** |
+| 2c | `feature/apd/campaign-learning-path-removal-domain` | `origin/master` | `9cb33f61817` | medium | 1 ditutup | Preflight baru 2026-11-30 (base master), ack, PR [#6502](https://github.com/dicoding-dev/dicoding/pull/6502) **merged 2026-11-30** |
 | 2b | `feature/apd/campaign-learning-path-update` | 4a (+ merge 2a) | `9c6520748ff` | low | 2 diperbaiki | Valid, menunggu ack |
 | 2d | `feature/apd/campaign-learning-path-removal` | 2b (+ merge 2c) | `152700c4a2b` | medium | 1 ditutup | Valid, menunggu ack |
 | 5 | `feature/apd/campaign-course-progress` | 4d | `46fc87d683f` | low | 1 ditutup | Valid, menunggu ack |

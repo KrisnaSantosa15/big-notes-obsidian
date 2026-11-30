@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257784
 sp: "5"
-status: "1a, 1b merged; 3a/2a/2c open (#6500/#6501/#6502, preflight baru 2026-11-30); 4a-6 di-push tanpa PR, perlu preflight baru; 2b/2d perlu porting UI. PR 7 (G7) belum dikerjakan"
+status: "1a, 1b, 2a (#6501), 2c (#6502) merged 2026-11-30; 3a (#6500) open; 4a-6 di-push tanpa PR, perlu preflight baru; 2b/2d perlu porting UI. PR 7 (G7) belum dikerjakan"
 pr: []
 depends-on: []
 index: "[[Projects/APD Revamp/Cycle 2/index]]"

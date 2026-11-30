@@ -1,0 +1,225 @@
+{
+  "schema_version": 3,
+  "snapshot": {
+    "base_ref": "origin/master",
+    "base_sha": "a9b1c59231b5fee9a98b39f49d2f7e9f5eb50e14",
+    "merge_base": "d182a0ae7a89c1e2b9143baf898182359cd28e9f",
+    "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
+    "diff_sha256": "243bacab5c7573a8565ec5b11cc2d5ecd8d1702c5b86861659fa6dab2a457186",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
+  },
+  "review_snapshot": {
+    "base_ref": "origin/master",
+    "base_sha": "a9b1c59231b5fee9a98b39f49d2f7e9f5eb50e14",
+    "merge_base": "d182a0ae7a89c1e2b9143baf898182359cd28e9f",
+    "head_sha": "eb071c7401a78204f327f62ceff310651f7e02fa",
+    "diff_sha256": "165dddaacc4480df5bab318f1599cd17f0795b15cf1273bc38f3ab742cf1256b",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
+  },
+  "context": {
+    "changes": [
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/StorageGateways/Academies/AcademicProgramDashboardAccessListGateway.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/StorageGateways/Academies/Enrollments/MultiCourseTokensGateway.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/UseCases/AcademicProgramDashboard/ParticipantDropoutSpecification.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/Web/Http/AcademicProgramDashboard/AcademicProgramDashboardParticipantDropoutAction.php"
+      },
+      {
+        "status": "A",
+        "path": "app/database/migrations/2026_11_25_100000_alter_academic_program_dashboard_access_lists_add_dropout_type.php"
+      },
+      {
+        "status": "M",
+        "path": "app/routes/academic_program_dashboard.php"
+      },
+      {
+        "status": "A",
+        "path": "app/tests/IntegrationTests/Web/AcademicProgramDashboard/AcademicProgramDashboardParticipantDropoutIntegrationTest.php"
+      },
+      {
+        "status": "M",
+        "path": "app/tests/IntegrationTests/Web/AcademicProgramDashboard/AcademicProgramDashboardStudentIndexIntegrationTest.php"
+      },
+      {
+        "status": "A",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/components/participant-dropout-dialog/index.ts"
+      },
+      {
+        "status": "A",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/components/participant-dropout-dialog/participant-dropout-dialog.tsx"
+      },
+      {
+        "status": "A",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.constants.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.helpers.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.hooks.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.tsx"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.types.ts"
+      },
+      {
+        "status": "M",
+        "path": "lang/en/exception.php"
+      },
+      {
+        "status": "M",
+        "path": "lang/id/exception.php"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/inertia-C8XM1e_t.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/inertia-Cb8fgIC-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-C3cgYM9a.js"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/show-CrVmBwBb.js"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/students-BtRPKDE0.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/students-MiYrOMx9.js"
+      },
+      {
+        "status": "A",
+        "path": "public/bundle/user-minus-Chgi-mRS.js"
+      },
+      {
+        "status": "M",
+        "path": "public/vite-manifest.json"
+      }
+    ],
+    "required_checks": [
+      "build",
+      "diff",
+      "psalm",
+      "tests"
+    ]
+  },
+  "purpose": "Infra and web for Ops withdrawing or terminating campaign students in bulk (card 09): dropout type and reason columns on access lists, gateway that ends program token access and stores the dropout, action and route, and student selection plus a dropout dialog on the admin students page.",
+  "acceptance_criteria": [
+    "Admin can choose several students and drop them out with one type (Withdrawn or Terminated) and one reason",
+    "Dropped out students lose program access through their MCT tokens and keep showing in the list with their dropout type",
+    "Reason rules stay in the dropout aggregate; the request only checks presence",
+    "A dropout already in progress for the campaign is rejected with a message"
+  ],
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.332"
+  },
+  "reviews": [
+    {
+      "role": "rules",
+      "status": "completed",
+      "head_sha": "eb071c7401a78204f327f62ceff310651f7e02fa",
+      "started_at": "2026-11-30T10:52:10+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Claude Code pr-rules subagent; read the full dropout2.diff and paths, UseCase::lock/run, MultiCourseTokenDropout aggregate and repository, ParticipantDropout aggregate guards, sibling ParticipantStoreAction, route group, lang keys, architecture.md and frontend-inertia.md; findings: R-1 (should-fix)"
+    },
+    {
+      "role": "simplicity",
+      "status": "completed",
+      "head_sha": "eb071c7401a78204f327f62ceff310651f7e02fa",
+      "started_at": "2026-11-30T10:52:10+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Claude Code pr-simplicity subagent; read the full dropout2.diff and compared with ParticipantDropout aggregate, MultiCourseTokenDropout repository/specification, MultiCourseTokensGateway, sibling lock actions and the create dialog; findings: S-1 (nit)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R-1",
+      "severity": "should-fix",
+      "status": "dismissed",
+      "location": "Dicoding/UseCases/AcademicProgramDashboard/ParticipantDropoutSpecification.php dropoutProgramTokens",
+      "evidence": "When no chosen student has an MCT token for the program, MultiCourseTokenDropout::preValidation throws MULTI_COURSE_TOKEN.DROPOUT.TOKENS_EMPTY and the transaction rolls back the access-list dropout",
+      "resolution": "Kept by author decision K-W8 (card 09 notes): every APD participant has an MCT token, so a batch with no tokens is a data error and is rejected with TOKENS_EMPTY and rolled back on purpose. The same finding (D1) on the stacked snapshot was dismissed by the author earlier today.",
+      "accepted_by": "krisnasantosa15"
+    },
+    {
+      "id": "S-1",
+      "severity": "nit",
+      "status": "open",
+      "location": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.constants.ts DROPOUT_OPTIONS and DROPOUT_BADGES",
+      "evidence": "Two maps keyed by the same dropout type; folding the badge into DROPOUT_OPTIONS would leave one table"
+    }
+  ],
+  "checks": [
+    {
+      "name": "build",
+      "status": "passed",
+      "command": "deck fe-build",
+      "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
+      "evidence": "exit 0, public/bundle regenerated after deck fe-install picked up master's new @tiptap/extension-table; bundle commit ce6f1e37e42 replaces an earlier bundle commit whose build had failed and emptied public/bundle"
+    },
+    {
+      "name": "diff",
+      "status": "passed",
+      "command": "git diff --check origin/master...HEAD",
+      "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
+      "evidence": "exit 0"
+    },
+    {
+      "name": "psalm",
+      "status": "passed",
+      "command": "deck ai:psalm <changed non-test, non-migration PHP files>",
+      "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
+      "evidence": "exit 0, no issues; reused from the previous commit, ce6f1e37e42 only adds generated bundle files"
+    },
+    {
+      "name": "tests",
+      "status": "passed",
+      "command": "deck ai:test --filter='AcademicProgramDashboardParticipantDropoutIntegrationTest|AcademicProgramDashboardStudentIndexIntegrationTest' --testsuite=integration; deck ai:vitest student-list.test.ts; eslint student-list",
+      "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
+      "evidence": "integration OK, Tests: 6, Assertions: 30; vitest 32 passed; eslint 0 errors; reused from the previous commit, ce6f1e37e42 only adds generated bundle files"
+    }
+  ],
+  "risk": {
+    "source": "human",
+    "author": "krisnasantosa15",
+    "written_at": "2026-11-30T10:52:03+07:00",
+    "assessment": "allow ops to dropout campaign participants with reason",
+    "level": "medium",
+    "review_route": "post-merge"
+  },
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "ce6f1e37e4237ca502bd5fc8566d3f18c269e125",
+    "report_sha256": "c7ff45e643105a492cefa87ea91ed5689da7e03fc4220ea2458b329768b5c353",
+    "statement": "kalo butuh ack saya ack manapun itu karena sudah lolos preflight juga",
+    "timestamp": "2026-11-30T11:02:10+07:00"
+  }
+}
