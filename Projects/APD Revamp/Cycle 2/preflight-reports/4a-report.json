@@ -1,20 +1,20 @@
 {
   "schema_version": 3,
   "snapshot": {
-    "base_ref": "feature/apd/participant-learning-path-auto-enroll",
-    "base_sha": "f8c0cefe769d8ebbb9e310ee4bd894be3b9589ea",
-    "merge_base": "f8c0cefe769d8ebbb9e310ee4bd894be3b9589ea",
-    "head_sha": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
-    "diff_sha256": "e5500d95c835dd362bc86019e2a29d900a1f8fafbdbf73a79fddf90ba529bb65",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/feature/apd/participant-learning-path-auto-enroll",
+    "base_sha": "9cd76f0f73a5ed6685bad9d0256aac5e3eece1be",
+    "merge_base": "9cd76f0f73a5ed6685bad9d0256aac5e3eece1be",
+    "head_sha": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+    "diff_sha256": "e324c263a96c58d7dff96c7f4720e22d18ed98064abd7e2290be68cbd722aaa1",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "review_snapshot": {
-    "base_ref": "feature/apd/participant-learning-path-auto-enroll",
-    "base_sha": "f8c0cefe769d8ebbb9e310ee4bd894be3b9589ea",
-    "merge_base": "f8c0cefe769d8ebbb9e310ee4bd894be3b9589ea",
-    "head_sha": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
-    "diff_sha256": "e5500d95c835dd362bc86019e2a29d900a1f8fafbdbf73a79fddf90ba529bb65",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/feature/apd/participant-learning-path-auto-enroll",
+    "base_sha": "9cd76f0f73a5ed6685bad9d0256aac5e3eece1be",
+    "merge_base": "9cd76f0f73a5ed6685bad9d0256aac5e3eece1be",
+    "head_sha": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+    "diff_sha256": "e324c263a96c58d7dff96c7f4720e22d18ed98064abd7e2290be68cbd722aaa1",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "context": {
     "changes": [
@@ -63,43 +63,34 @@
   ],
   "harness": {
     "name": "claude-code",
-    "version": "2.1.329"
+    "version": "2.1.332"
   },
   "reviews": [
     {
       "role": "rules",
       "status": "completed",
-      "head_sha": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
-      "started_at": "2026-11-23T16:29:17+07:00",
+      "head_sha": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+      "started_at": "2026-11-30T11:22:00+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-rules subagent (background run launched 16:29:17 or later); reviewed full diff artifact, all 7 changed files; findings: 2 questions"
+      "evidence": "Claude Code pr-rules subagent, one run covering snapshots 4a/3c/4c/3d; read all of s4a.diff plus the packet, checked context in the working tree (no git access); findings: R4a-1 (question)"
     },
     {
       "role": "simplicity",
       "status": "completed",
-      "head_sha": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
-      "started_at": "2026-11-23T16:29:17+07:00",
+      "head_sha": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+      "started_at": "2026-11-30T11:22:00+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-simplicity subagent (background run launched 16:29:17 or later); reviewed full diff artifact, all 7 changed files; findings: none"
+      "evidence": "Claude Code pr-simplicity subagent, one run covering snapshots 4a/3c/4c/3d; read all of s4a.diff against the acceptance criteria; findings: none"
     }
   ],
   "findings": [
     {
-      "id": "4a-Q1",
+      "id": "R4a-1",
       "severity": "question",
       "status": "dismissed",
-      "location": "CampaignLearningPathCreationRepository.php:39-45",
-      "evidence": "Repository save decides the backfill (only when the learning path has a scholarship package) and updates access list rows",
-      "resolution": "Matches codebase convention: RequestBookingRepository::saveBookingRequest saves the booking then branches on hasVoucher()/hasPackageId() to write other tables with the new id; PlagiarismAppealStatusUpdateRepository::save branches on isAccepted() to update reports and suspensions. No other aggregate is loaded or created. Dismissal accepted by author krisnasantosa15 on 2026-11-23.",
-      "accepted_by": "krisnasantosa15"
-    },
-    {
-      "id": "4a-Q2",
-      "severity": "question",
-      "status": "dismissed",
-      "location": "CampaignLearningPathCreationIntegrationTest.php:172-174",
-      "evidence": "Test inserts rows for user ids 6 and 7; unclear whether they are seeded",
-      "resolution": "dicoding_test.users has ids 5, 6 and 7. Dismissal accepted by author krisnasantosa15 on 2026-11-23.",
+      "location": "CampaignLearningPathCreationRepository::save and AcademicProgramDashboardCampaignLearningPathGateway::assignLearningPathToScholarshipPackageStudents",
+      "evidence": "The learning path repository bulk-updates access list rows for students of the scholarship package",
+      "resolution": "Same question as 4a-Q1 in the 2026-11-23 preflight on the same code, dismissed by the author then: matches RequestBookingRepository::saveBookingRequest and PlagiarismAppealStatusUpdateRepository::save, which branch on the aggregate and write related tables; no other aggregate is loaded or created.",
       "accepted_by": "krisnasantosa15"
     }
   ],
@@ -107,23 +98,23 @@
     {
       "name": "diff",
       "status": "passed",
-      "command": "git diff --check feature/apd/participant-learning-path-auto-enroll...HEAD",
-      "head_sha": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
+      "command": "git diff --check <base>...HEAD",
+      "head_sha": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
       "evidence": "exit 0"
     },
     {
       "name": "psalm",
       "status": "passed",
-      "command": "deck ai:psalm <3 changed PHP files under Dicoding/>",
-      "head_sha": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
-      "evidence": "exit 0, no issues. The migration is outside psalm.xml projectFiles (only Dicoding/ and DicodingUtils/); a forced run reports Schema facade UndefinedMagicMethod, the same as every existing migration"
+      "command": "deck ai:psalm <changed non-test, non-migration PHP files>",
+      "head_sha": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+      "evidence": "exit 0, no issues"
     },
     {
       "name": "tests",
       "status": "passed",
-      "command": "deck ai:test --filter='CampaignLearningPathCreationTest' --testsuite=unit; deck ai:test --filter='ParticipantEnrollmentIntegrationTest|CampaignLearningPathCreationIntegrationTest' --testsuite=integration",
-      "head_sha": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
-      "evidence": "unit exit 0, 11 tests 37 assertions; integration exit 0, 5 tests 25 assertions"
+      "command": "deck ai:test --filter=CampaignLearningPathCreationTest --testsuite=unit; deck ai:test --filter=\"CampaignLearningPathCreationIntegrationTest|ParticipantEnrollmentIntegrationTest\" --testsuite=integration",
+      "head_sha": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+      "evidence": "unit OK, Tests: 10, Assertions: 35; integration OK, Tests: 5, Assertions: 25"
     }
   ],
   "risk": {
@@ -132,8 +123,13 @@
     "written_at": "2026-11-23T16:29:17+07:00",
     "assessment": "nambah kolom lerning path id dan ketika bikin lp dengan paket beasiswa yang sudah ada pesertanya langsung backfill biar langsung termapping",
     "level": "medium",
-    "review_route": "post-merge",
-    "updated_at": "2026-11-23T16:30:53+07:00"
+    "review_route": "post-merge"
   },
-  "acknowledgement": null
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+    "report_sha256": "eb67014ce5e3bd32d3e36b731dbed8e3c29cea4d52ae7310746494e16a026fdf",
+    "statement": "kalo butuh ack saya ack manapun itu karena sudah lolos preflight juga",
+    "timestamp": "2026-11-30T11:25:41+07:00"
+  }
 }

@@ -2,25 +2,29 @@
   "schema_version": 3,
   "snapshot": {
     "base_ref": "feature/apd/participant-learning-path-creation",
-    "base_sha": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
-    "merge_base": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
-    "head_sha": "864e0381db77219a5e36216f7c876a5eaaebc689",
-    "diff_sha256": "3e402a1330220ef05d2db8b23a8a8ea60a7194bc918e2eeefe9163a2f593b31f",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
+    "merge_base": "25e750854d5ac73c2ca91e31e542bfb490062448",
+    "head_sha": "fa98fd7ee72993b41ff81f142075e85bc98f6e34",
+    "diff_sha256": "77622ed72182502c416918c5802485df5051bb9c48a89e4d98785b91d852adcc",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "review_snapshot": {
     "base_ref": "feature/apd/participant-learning-path-creation",
-    "base_sha": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
-    "merge_base": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
-    "head_sha": "864e0381db77219a5e36216f7c876a5eaaebc689",
-    "diff_sha256": "3e402a1330220ef05d2db8b23a8a8ea60a7194bc918e2eeefe9163a2f593b31f",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
+    "merge_base": "25e750854d5ac73c2ca91e31e542bfb490062448",
+    "head_sha": "5885d47bac33ca2409658f807f04e9f453ab8ae5",
+    "diff_sha256": "f0318d24d235838d12a0e2c784a5cb7addce29e53b58771f751f63a1a3269bff",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "context": {
     "changes": [
       {
         "status": "M",
         "path": "Dicoding/Domain/AcademicProgramDashboard/Aggregates/ParticipantImport.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Domain/AcademicProgramDashboard/Aggregates/ParticipantUpdate.php"
       },
       {
         "status": "M",
@@ -40,10 +44,6 @@
       },
       {
         "status": "M",
-        "path": "Dicoding/Infrastructure/Services/Academies/AcademicProgramDashboardParticipantCsvReader.php"
-      },
-      {
-        "status": "M",
         "path": "Dicoding/Infrastructure/StorageGateways/AcademicProgramDashboard/AcademicProgramDashboardCampaignLearningPathGateway.php"
       },
       {
@@ -56,11 +56,15 @@
       },
       {
         "status": "M",
-        "path": "Dicoding/Web/Http/AcademicProgramDashboard/AcademicProgramDashboardParticipantCsvUpload.php"
+        "path": "Dicoding/Web/Http/AcademicProgramDashboard/AcademicProgramDashboardParticipantImportAction.php"
       },
       {
         "status": "M",
         "path": "app/tests/UnitTests/Domain/AcademicProgramDashboard/Aggregates/ParticipantImportTest.php"
+      },
+      {
+        "status": "M",
+        "path": "app/tests/UnitTests/Domain/AcademicProgramDashboard/Aggregates/ParticipantUpdateTest.php"
       },
       {
         "status": "M",
@@ -69,14 +73,6 @@
       {
         "status": "M",
         "path": "app/tests/UnitTests/Domain/AcademicProgramDashboard/Aggregates/SupervisedStudentImportTest.php"
-      },
-      {
-        "status": "M",
-        "path": "app/tests/UnitTests/Infrastructure/Services/Academies/AcademicProgramDashboardParticipantCsvReaderTest.php"
-      },
-      {
-        "status": "M",
-        "path": "app/tests/UnitTests/Web/AcademicProgramDashboard/AcademicProgramDashboardParticipantCsvUploadTest.php"
       },
       {
         "status": "M",
@@ -104,67 +100,58 @@
   ],
   "harness": {
     "name": "claude-code",
-    "version": "2.1.329"
+    "version": "2.1.332"
   },
   "reviews": [
     {
       "role": "rules",
       "status": "completed",
-      "head_sha": "864e0381db77219a5e36216f7c876a5eaaebc689",
-      "started_at": "2026-11-23T16:49:20+07:00",
+      "head_sha": "5885d47bac33ca2409658f807f04e9f453ab8ae5",
+      "started_at": "2026-11-30T11:22:00+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-rules subagent (background run launched after 16:49:20); reviewed full diff artifact, all 17 changed files; findings: 1 question"
+      "evidence": "Claude Code pr-rules subagent, one run covering snapshots 4a/3c/4c/3d; read all of s3d.diff plus the packet, checked context in the working tree (no git access); findings: R3d-1 (question)"
     },
     {
       "role": "simplicity",
       "status": "completed",
-      "head_sha": "864e0381db77219a5e36216f7c876a5eaaebc689",
-      "started_at": "2026-11-23T16:49:20+07:00",
+      "head_sha": "5885d47bac33ca2409658f807f04e9f453ab8ae5",
+      "started_at": "2026-11-30T11:22:00+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-simplicity subagent (background run launched after 16:49:20); reviewed full diff artifact, all 17 changed files; findings: 1 nit"
+      "evidence": "Claude Code pr-simplicity subagent, one run covering snapshots 4a/3c/4c/3d; read all of s3d.diff against the acceptance criteria; findings: none"
     }
   ],
   "findings": [
     {
-      "id": "3d-R1",
+      "id": "R3d-1",
       "severity": "question",
-      "status": "dismissed",
-      "location": "AcademicProgramDashboardAccessListGateway::updateParticipant; ParticipantImport::update",
-      "evidence": "update() carries learningPathId and raises ParticipantWasUpdated with learning_path_id, but updateParticipant() does not write learning_path_id in this snapshot",
-      "resolution": "Answered from evidence: stacked PR 4d commit 0a675fccfe8 adds learning_path_id to updateParticipant with an integration test for a registered student; in this snapshot the lookup stub returns [] so no learning path can be assigned. Dismissal accepted by author krisnasantosa15 on 2026-11-23 (\"tutup R1\").",
-      "accepted_by": "krisnasantosa15"
-    },
-    {
-      "id": "3d-KY1",
-      "severity": "nit",
-      "status": "dismissed",
-      "location": "AcademicProgramDashboardCampaignLearningPathGateway::getLearningPathNamesByProgramCode (stub) next to getLearningPathIdsByProgramCode",
-      "evidence": "Once PR 4d fills the stub, two methods share the same learning_paths -> campaigns -> partner_programs join",
-      "resolution": "Kept as two gateway methods per codebase convention: gateways return the exact shape each caller needs (category uses getCategoryIdsByProgramCode and getCategoriesByProgramCode with the same join; no repository calls array_keys on a gateway result). Dismissed by author krisnasantosa15 on 2026-11-23 (\"tutup KY-1\").",
-      "accepted_by": "krisnasantosa15"
+      "status": "fixed",
+      "location": "Dicoding/Domain/AcademicProgramDashboard/Aggregates/ParticipantUpdate.php and ParticipantUpdateTest",
+      "evidence": "ParticipantUpdate from #6534 is in the base and still called the renamed withCategoryAndProgramUserId and built EnrolledParticipant without a learning path",
+      "resolution": "Fixed by the coordinator (no fixer agent needed for one caller): ParticipantUpdate keeps the participant's learning path through withCategoryProgramUserIdAndLearningPath, and the four test fixtures pass learningPathId: null; psalm over all APD layers and 72 APD unit tests pass",
+      "commit": "fa98fd7ee72993b41ff81f142075e85bc98f6e34"
     }
   ],
   "checks": [
     {
       "name": "diff",
       "status": "passed",
-      "command": "git diff --check feature/apd/participant-learning-path-creation...HEAD",
-      "head_sha": "864e0381db77219a5e36216f7c876a5eaaebc689",
+      "command": "git diff --check <base>...HEAD",
+      "head_sha": "fa98fd7ee72993b41ff81f142075e85bc98f6e34",
       "evidence": "exit 0"
     },
     {
       "name": "psalm",
       "status": "passed",
-      "command": "deck ai:psalm <10 changed PHP files under Dicoding/>",
-      "head_sha": "864e0381db77219a5e36216f7c876a5eaaebc689",
+      "command": "deck ai:psalm over all APD Domain/UseCases/Infrastructure/Web paths",
+      "head_sha": "fa98fd7ee72993b41ff81f142075e85bc98f6e34",
       "evidence": "exit 0, no issues"
     },
     {
       "name": "tests",
       "status": "passed",
-      "command": "deck ai:test --filter='ParticipantImportTest|SupervisedStudentCreationTest|SupervisedStudentImportTest|AcademicProgramDashboardParticipantCsvReaderTest|AcademicProgramDashboardParticipantCsvUploadTest' --testsuite=unit; deck ai:test --filter='AcademicProgramDashboardParticipantImportIntegrationTest' --testsuite=integration",
-      "head_sha": "864e0381db77219a5e36216f7c876a5eaaebc689",
-      "evidence": "unit exit 0, 54 tests 180 assertions; integration exit 0, 5 tests 24 assertions"
+      "command": "deck ai:test --filter=\"ParticipantUpdateTest|ParticipantImportTest|SupervisedStudentCreationTest|SupervisedStudentImportTest|ParticipantCreationTest\" --testsuite=unit; deck ai:test --filter=\"AcademicProgramDashboardParticipantImportIntegrationTest|ParticipantImport\" --testsuite=integration",
+      "head_sha": "fa98fd7ee72993b41ff81f142075e85bc98f6e34",
+      "evidence": "unit OK, Tests: 72, Assertions: 294; integration OK, Tests: 5, Assertions: 24"
     }
   ],
   "risk": {
@@ -173,8 +160,13 @@
     "written_at": "2026-11-23T16:49:20+07:00",
     "assessment": "nambah learning path ketika import dengan aturan jika kolom di db masih kosong akan update, jika sudah ada maka ditolak",
     "level": "low",
-    "review_route": "post-merge",
-    "updated_at": "2026-11-23T16:51:19+07:00"
+    "review_route": "post-merge"
   },
-  "acknowledgement": null
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "fa98fd7ee72993b41ff81f142075e85bc98f6e34",
+    "report_sha256": "a9aaabce17de3f4a6bebf9072c4620d4bbe6bed036cb4ea8a714ff6640727920",
+    "statement": "kalo butuh ack saya ack manapun itu karena sudah lolos preflight juga",
+    "timestamp": "2026-11-30T11:25:43+07:00"
+  }
 }

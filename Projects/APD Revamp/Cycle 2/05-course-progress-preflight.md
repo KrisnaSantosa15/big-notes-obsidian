@@ -19,10 +19,10 @@ Report asli disalin ke `preflight-reports/` di folder ini, karena salinan di `/t
 | 1a | `feature/apd/campaign-learning-path-domain` | `origin/master` | `00f8c2785b9` | medium | 1 diperbaiki | Ack 2026-11-24, PR [#6494](https://github.com/dicoding-dev/dicoding/pull/6494) |
 | 1b | `feature/apd/campaign-learning-path-creation` | 1a | `8ba5aa4986a` | medium | 6 diperbaiki, 1 ditutup | Merged 2026-11-30, PR [#6495](https://github.com/dicoding-dev/dicoding/pull/6495) |
 | 3a | `feature/apd/participant-learning-path-auto-enroll` | `origin/master` | `2ffaee52b9c` | low | 0 | Preflight baru 2026-11-30 (base master), ack, PR [#6500](https://github.com/dicoding-dev/dicoding/pull/6500) open (ready) |
-| 4a + backfill | `feature/apd/participant-learning-path-auto-enroll-storage` | 3a | `d8cd70bbbbd` | medium | 2 ditutup | Valid, menunggu ack |
-| 3c | `feature/apd/participant-learning-path-creation-domain` | 4a | `f5a2fff749c` | low | 0 | Valid, menunggu ack |
-| 4c | `feature/apd/participant-learning-path-creation` | 3c | `65057e7eb60` | medium | 0 | Valid, menunggu ack |
-| 3d | `feature/apd/participant-learning-path-import-domain` | 4c | `864e0381db7` | low | 2 ditutup | Valid, menunggu ack |
+| 4a + backfill | `feature/apd/participant-learning-path-auto-enroll-storage` | 3a (#6500) | `a5e79f34a17` | medium | 1 ditutup (R4a-1 = 4a-Q1) | Preflight baru 2026-11-30, ack, draft PR [#6557](https://github.com/dicoding-dev/dicoding/pull/6557) |
+| 3c | `feature/apd/participant-learning-path-creation-domain` | 4a | `3710dab5220` | low | 0 | Preflight baru 2026-11-30, ack, draft PR [#6558](https://github.com/dicoding-dev/dicoding/pull/6558) |
+| 4c | `feature/apd/participant-learning-path-creation` | 3c | `25e750854d5` | medium | 0 | Preflight baru 2026-11-30, ack, draft PR [#6559](https://github.com/dicoding-dev/dicoding/pull/6559) |
+| 3d | `feature/apd/participant-learning-path-import-domain` | 4c | `fa98fd7ee72` | low | 1 diperbaiki (R3d-1, ParticipantUpdate dari #6534) | Preflight baru 2026-11-30, ack, draft PR [#6560](https://github.com/dicoding-dev/dicoding/pull/6560) |
 | 4d | `feature/apd/participant-learning-path-import` | 3d | `9596b200e52` | low | 0 | Valid, menunggu ack |
 | 2a | `feature/apd/campaign-learning-path-update-domain` | `origin/master` | `10493816b0e` | medium | 0 | Preflight baru 2026-11-30 (base master), ack, PR [#6501](https://github.com/dicoding-dev/dicoding/pull/6501) **merged 2026-11-30** |
 | 2c | `feature/apd/campaign-learning-path-removal-domain` | `origin/master` | `9cb33f61817` | medium | 1 ditutup | Preflight baru 2026-11-30 (base master), ack, PR [#6502](https://github.com/dicoding-dev/dicoding/pull/6502) **merged 2026-11-30** |

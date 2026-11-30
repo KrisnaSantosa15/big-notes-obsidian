@@ -2,19 +2,19 @@
   "schema_version": 3,
   "snapshot": {
     "base_ref": "feature/apd/participant-learning-path-auto-enroll-storage",
-    "base_sha": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
-    "merge_base": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
-    "head_sha": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
-    "diff_sha256": "45b2d698ab0a41eabbe9e185603c4274ff71273ae2f4a421eee4ebb0d7a81d3c",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_sha": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+    "merge_base": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+    "head_sha": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
+    "diff_sha256": "1bc90e28b0dba764c04b985250180ec79bbb5d9ddc01bf8aa3fbf9e37c10d1aa",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "review_snapshot": {
     "base_ref": "feature/apd/participant-learning-path-auto-enroll-storage",
-    "base_sha": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
-    "merge_base": "d8cd70bbbbdd29e768a6c95b4fae30d6d0376fa5",
-    "head_sha": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
-    "diff_sha256": "45b2d698ab0a41eabbe9e185603c4274ff71273ae2f4a421eee4ebb0d7a81d3c",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_sha": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+    "merge_base": "a5e79f34a171b857668e9eae4f8398c0255e9e3b",
+    "head_sha": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
+    "diff_sha256": "1bc90e28b0dba764c04b985250180ec79bbb5d9ddc01bf8aa3fbf9e37c10d1aa",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "context": {
     "changes": [
@@ -63,24 +63,24 @@
   ],
   "harness": {
     "name": "claude-code",
-    "version": "2.1.329"
+    "version": "2.1.332"
   },
   "reviews": [
     {
       "role": "rules",
       "status": "completed",
-      "head_sha": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
-      "started_at": "2026-11-23T16:41:31+07:00",
+      "head_sha": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
+      "started_at": "2026-11-30T11:22:00+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-rules subagent (background run launched 16:41:31 or later); reviewed full diff artifact, all 7 changed files; findings: none"
+      "evidence": "Claude Code pr-rules subagent, one run covering snapshots 4a/3c/4c/3d; read all of s3c.diff plus the packet, checked context in the working tree (no git access); findings: none"
     },
     {
       "role": "simplicity",
       "status": "completed",
-      "head_sha": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
-      "started_at": "2026-11-23T16:41:31+07:00",
+      "head_sha": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
+      "started_at": "2026-11-30T11:22:00+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-simplicity subagent (background run launched 16:41:31 or later); reviewed full diff artifact, all 7 changed files; findings: none"
+      "evidence": "Claude Code pr-simplicity subagent, one run covering snapshots 4a/3c/4c/3d; read all of s3c.diff against the acceptance criteria; findings: none"
     }
   ],
   "findings": [],
@@ -88,23 +88,23 @@
     {
       "name": "diff",
       "status": "passed",
-      "command": "git diff --check feature/apd/participant-learning-path-auto-enroll-storage...HEAD",
-      "head_sha": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
+      "command": "git diff --check <base>...HEAD",
+      "head_sha": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
       "evidence": "exit 0"
     },
     {
       "name": "psalm",
       "status": "passed",
-      "command": "deck ai:psalm <4 changed PHP files under Dicoding/>",
-      "head_sha": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
+      "command": "deck ai:psalm <changed non-test, non-migration PHP files>",
+      "head_sha": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
       "evidence": "exit 0, no issues"
     },
     {
       "name": "tests",
       "status": "passed",
-      "command": "deck ai:test --filter='ParticipantCreationTest' --testsuite=unit; deck ai:test --filter='AcademicProgramDashboardParticipantStoreIntegrationTest' --testsuite=integration",
-      "head_sha": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
-      "evidence": "unit exit 0, 13 tests 49 assertions; integration exit 0, 5 tests 18 assertions"
+      "command": "deck ai:test --filter=ParticipantCreationTest --testsuite=unit",
+      "head_sha": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
+      "evidence": "OK, Tests: 13, Assertions: 49"
     }
   ],
   "risk": {
@@ -115,5 +115,11 @@
     "level": "low",
     "review_route": "post-merge"
   },
-  "acknowledgement": null
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
+    "report_sha256": "cf68d92553a37d417a09ff9ab0f5120e255e395536fc5090d5780358407dd21b",
+    "statement": "kalo butuh ack saya ack manapun itu karena sudah lolos preflight juga",
+    "timestamp": "2026-11-30T11:25:42+07:00"
+  }
 }

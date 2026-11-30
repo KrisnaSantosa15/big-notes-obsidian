@@ -2,19 +2,19 @@
   "schema_version": 3,
   "snapshot": {
     "base_ref": "feature/apd/participant-learning-path-creation-domain",
-    "base_sha": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
-    "merge_base": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
-    "head_sha": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
-    "diff_sha256": "582c2777fbe8b3d27fd56d1a2ae0362b662bcb810db22970f5f1d564c0185db9",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_sha": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
+    "merge_base": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
+    "head_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
+    "diff_sha256": "8a8085814b31cf77354b8bc3790b89fb321051f74aee3717299f133231bfff32",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "review_snapshot": {
     "base_ref": "feature/apd/participant-learning-path-creation-domain",
-    "base_sha": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
-    "merge_base": "f5a2fff749c18f2fb2b28200003ab34c688ed1cc",
-    "head_sha": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
-    "diff_sha256": "582c2777fbe8b3d27fd56d1a2ae0362b662bcb810db22970f5f1d564c0185db9",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_sha": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
+    "merge_base": "3710dab5220711bce3cb54c4f559de4bd2fe304e",
+    "head_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
+    "diff_sha256": "8a8085814b31cf77354b8bc3790b89fb321051f74aee3717299f133231bfff32",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
   },
   "context": {
     "changes": [
@@ -64,16 +64,16 @@
       },
       {
         "status": "R099",
-        "path": "public/bundle/inertia-Dg0rv1EB.js",
-        "previous_path": "public/bundle/inertia-Dj0nqgox.js"
-      },
-      {
-        "status": "D",
-        "path": "public/bundle/students-D9GZIj6h.js"
+        "path": "public/bundle/inertia-jv41Jmbv.js",
+        "previous_path": "public/bundle/inertia-Cb8fgIC-.js"
       },
       {
         "status": "A",
-        "path": "public/bundle/students-jsE6Rukp.js"
+        "path": "public/bundle/students-DDZI4ZRh.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/students-MiYrOMx9.js"
       },
       {
         "status": "M",
@@ -97,55 +97,55 @@
   ],
   "harness": {
     "name": "claude-code",
-    "version": "2.1.329"
+    "version": "2.1.332"
   },
   "reviews": [
     {
       "role": "rules",
       "status": "completed",
-      "head_sha": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
-      "started_at": "2026-11-23T16:44:34+07:00",
+      "head_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
+      "started_at": "2026-11-30T11:22:00+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-rules subagent (background run launched 16:44:34 or later); reviewed full source diff artifact (generated bundle excluded), all 11 changed source files; findings: none"
+      "evidence": "Claude Code pr-rules subagent, one run covering snapshots 4a/3c/4c/3d; read all of s4c.diff plus the packet, checked context in the working tree (no git access); findings: none"
     },
     {
       "role": "simplicity",
       "status": "completed",
-      "head_sha": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
-      "started_at": "2026-11-23T16:44:34+07:00",
+      "head_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
+      "started_at": "2026-11-30T11:22:00+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-simplicity subagent (background run launched 16:44:34 or later); reviewed full source diff artifact (generated bundle excluded), all 11 changed source files; findings: none"
+      "evidence": "Claude Code pr-simplicity subagent, one run covering snapshots 4a/3c/4c/3d; read all of s4c.diff against the acceptance criteria; findings: none"
     }
   ],
   "findings": [],
   "checks": [
     {
+      "name": "build",
+      "status": "passed",
+      "command": "deck fe-build",
+      "head_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
+      "evidence": "exit 0, public/bundle regenerated (638 files), bundle committed in 25e750854d5"
+    },
+    {
       "name": "diff",
       "status": "passed",
-      "command": "git diff --check feature/apd/participant-learning-path-creation-domain...HEAD -- . ':!public'",
-      "head_sha": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
+      "command": "git diff --check <base>...HEAD",
+      "head_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
       "evidence": "exit 0"
     },
     {
       "name": "psalm",
       "status": "passed",
-      "command": "deck ai:psalm <3 changed PHP files under Dicoding/>",
-      "head_sha": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
+      "command": "deck ai:psalm <changed non-test, non-migration PHP files>; plus deck ai:psalm over all APD Domain/UseCases/Infrastructure/Web paths",
+      "head_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
       "evidence": "exit 0, no issues"
     },
     {
       "name": "tests",
       "status": "passed",
-      "command": "deck ai:test --filter='AcademicProgramDashboardParticipantStoreIntegrationTest|AcademicProgramDashboardStudentIndexIntegrationTest' --testsuite=integration; npx vitest run src/modules/academic-program-dashboard/features/student-list; npx eslint <changed student-list files>",
-      "head_sha": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
-      "evidence": "integration exit 0, 10 tests 34 assertions; vitest exit 0, 22 tests; eslint exit 0"
-    },
-    {
-      "name": "build",
-      "status": "passed",
-      "command": "cd frontend && npm run build",
-      "head_sha": "65057e7eb6051e623f5e2ebf1e3e1d8e842b4fce",
-      "evidence": "exit 0; rebuilt bundle identical to committed bundle (clean git status)"
+      "command": "deck ai:test --filter=\"AcademicProgramDashboardParticipantStoreIntegrationTest|AcademicProgramDashboardStudentIndexIntegrationTest\" --testsuite=integration; deck ai:vitest student-list.test.ts; eslint on changed frontend files",
+      "head_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
+      "evidence": "integration OK, Tests: 11, Assertions: 36; vitest 25 passed; eslint 0 errors"
     }
   ],
   "risk": {
@@ -156,5 +156,11 @@
     "level": "medium",
     "review_route": "post-merge"
   },
-  "acknowledgement": null
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "25e750854d5ac73c2ca91e31e542bfb490062448",
+    "report_sha256": "9500e4f69eeefc0dc7e3ceb3a0bbeeae6fdf1c12b1ab641ab9928d892c330214",
+    "statement": "kalo butuh ack saya ack manapun itu karena sudah lolos preflight juga",
+    "timestamp": "2026-11-30T11:25:42+07:00"
+  }
 }

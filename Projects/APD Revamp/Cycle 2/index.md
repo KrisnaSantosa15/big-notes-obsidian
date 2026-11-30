@@ -69,10 +69,10 @@ flowchart TD
         lp1a["1a: PR #6494 LP create domain (MERGED)"]:::merged
         lp1b["1b: PR #6495 LP create web (MERGED)"]:::merged
         lp3a["3a: PR #6500 Auto-enroll LP domain (OPEN)"]:::prOpen
-        lp4a["4a: auto-enroll-storage + backfill (Pushed, belum PR)"]:::pushed
-        lp3c["3c: manual add LP domain (Pushed, belum PR)"]:::pushed
-        lp4c["4c: manual add LP web (Pushed, belum PR)"]:::pushed
-        lp3d["3d: CSV import LP domain (Pushed, belum PR)"]:::pushed
+        lp4a["4a: PR #6557 Auto-enroll LP storage + backfill (DRAFT)"]:::prDraft
+        lp3c["3c: PR #6558 Manual add LP domain (DRAFT)"]:::prDraft
+        lp4c["4c: PR #6559 Manual add LP web (DRAFT)"]:::prDraft
+        lp3d["3d: PR #6560 CSV import LP domain (DRAFT)"]:::prDraft
         lp4d["4d: CSV import LP web (Pushed, belum PR)"]:::pushed
         cp5["5: campaign-course-progress (Pushed, belum PR)"]:::pushed
         cp6["6: campaign-course-progress-view (Pushed, belum PR)"]:::pushed
