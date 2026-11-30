@@ -1,0 +1,2765 @@
+{
+  "schema_version": 3,
+  "snapshot": {
+    "base_ref": "origin/master",
+    "base_sha": "d182a0ae7a89c1e2b9143baf898182359cd28e9f",
+    "merge_base": "d182a0ae7a89c1e2b9143baf898182359cd28e9f",
+    "head_sha": "526253ccd6e2a171f375168c0c6f8546fc7b22aa",
+    "diff_sha256": "2aa8cc336792c01be6944acc8a098f8c6e0569e8a038e21c95c841c65b8bb729",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
+  },
+  "review_snapshot": {
+    "base_ref": "origin/master",
+    "base_sha": "21b3b09a744a3737da3ae0ffd7e36e33c69cdc02",
+    "merge_base": "d64ed55199ee40e45bffbd14f3dac9e4156d6d09",
+    "head_sha": "16f337ad65629c6c0ab5cb37416664ecce8226d1",
+    "diff_sha256": "fa735e7649f214dd5840ce66f9bfdae7daa4312a56cf77bf599433f87e058583",
+    "policy_sha256": "261cc1a51668dfd76b36c15fcec3f7fd849d59784bd08a4746dc0f256ad3b638"
+  },
+  "context": {
+    "changes": [
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/StorageGateways/AcademicProgramDashboard/AcademicProgramDashboardParticipantRegistrationGateway.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/UseCases/AcademicProgramDashboard/ParticipantUpdateSpecification.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/Web/Http/AcademicProgramDashboard/AcademicProgramDashboardParticipantUpdateAction.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Web/Http/AcademicProgramDashboard/AcademicProgramDashboardStudentIndexAction.php"
+      },
+      {
+        "status": "M",
+        "path": "app/routes/academic_program_dashboard.php"
+      },
+      {
+        "status": "A",
+        "path": "app/tests/IntegrationTests/Infrastructure/StorageGateways/AcademicProgramDashboardParticipantRegistrationGatewayTest.php"
+      },
+      {
+        "status": "A",
+        "path": "app/tests/IntegrationTests/Web/AcademicProgramDashboard/AcademicProgramDashboardParticipantUpdateIntegrationTest.php"
+      },
+      {
+        "status": "M",
+        "path": "app/tests/IntegrationTests/Web/AcademicProgramDashboard/AcademicProgramDashboardStudentIndexIntegrationTest.php"
+      },
+      {
+        "status": "A",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/components/participant-edit-dialog/index.ts"
+      },
+      {
+        "status": "A",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/components/participant-edit-dialog/participant-edit-dialog.tsx"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.helpers.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.hooks.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.tsx"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/features/student-list/student-list.types.ts"
+      },
+      {
+        "status": "M",
+        "path": "frontend/src/modules/academic-program-dashboard/normalizers/student.ts"
+      },
+      {
+        "status": "M",
+        "path": "lang/en/exception.php"
+      },
+      {
+        "status": "M",
+        "path": "lang/id/exception.php"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/CSPContext-B3zNlAvH.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/CodeRunnerFroala-UrbfsmvG.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/CompositeItem-CODO9Txu.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/CompositeList-BJi1vOrm.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/CompositeRoot-BhsFv70h.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/Dashboard-CycI2cWW.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/DialogDescription-CEupvgTJ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/DialogRoot-DTycZPw0.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/DialogTitle-gp80grVE.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/DialogTrigger-NB12aJfv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/DialogViewport-BsA4Nc-r.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/FloatingPortalLite-GsORXx2j.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/FormComponentController-BY9lErz4.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/FormContext-CEqsdc5x.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/ItemIndicator-DL-6_a4J.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/PointsExpirationPopover-BpUwhLpl.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/PopoverTitle-DGP_O2Xo.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/RecommendationFormController-TKjJAkJe.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/RetrieveLetterController-BO0LjraD.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/Select2Field-D-C7GRa-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/Str-BMpXfHKl.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/TabsList-CKe4NwsE.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/ToolbarRootContext-0NzdK6gc.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/UploadControllers-pVthZbFy.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/_commonjsHelpers-CE1G-McA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/_group_id_-ohqaFs3R.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/_page_-DdVXPf1b.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/about-ZQFjSe1f.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/about-style-B6sHey1f.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-create-D1kxHDqX.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-edit-DRrLl0Hj.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-edit-onboarding-FjgamiEw.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academic-program-dashboard-admin-campaign-index-Cr4zVNZE.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academies-DkngaP9U.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-W5Pmi9o8.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-list-CplZODUj.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-show-5iZS6Cse.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-show-style-BR8cZ0BE.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-style-CHjnd_Gx.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-submission-edit-CO5y15Uf.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-submission-edit-style-C0R9xA6v.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-submission-review-BYSTHZrT.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-submission-review-feedback-create-DVsAs3Dh.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-submission-review-feedback-create-style-JLqpu5TD.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-submission-review-style-BrFQfXLn.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-submission-show-CmthWokP.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-submission-show-style--3ovJ9qr.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-submission-show-v3-CJsPTvCc.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/academy-submission-show-v3-style-D4u_YeQn.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/accordion-BPqw5HmU.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/admin-shell-dVhw22xt.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/aicamp-K1zApd7A.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/alert-DW8Gu7fR.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/alert-dialog-kY2kHPVI.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/announcement-BMjmhPY7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/announcement-form-CZom8BgU.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/announcements-i8Hg1gSp.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/app-shell-DAycHZmZ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/arrow-left-Daz8vwSM.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/arrow-right-C8fcoKHF.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/arrow-up-WhQtLl7h.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/arrow-up-right-rQ5zfzb0.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/article-body-CSDy24SA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/article-body-xSuE5JEP.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/artwork-panel-BB_dzt57.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/asset-DM_Fisu-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/auth-alert-B0-lwta4.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/autosize-CFIQ-UpL.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/avatar-BidADzzA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/axiosInstance-Dm9QuodA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/badge-CqpT62Z9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-CYpQXLQm.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-about-program-style-VzAVuK3w.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-faq-CZRoYTcp.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-faq-style-CAZKDMeA.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-hero-D7gj6AOF.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-hero-style-0Q4HB_rg.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-how-to-register-Bnx4mGbD.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-how-to-register-style-Bqd3440L.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-navbar-DdCo6x6Q.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-navbar-style-CXp4og9C.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-playground-C8CFV5mP.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-playground-style-MmQDK0ze.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-program-steps-BCS2zRDE.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-program-steps-style-AWUbkiBQ.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-registration-BwGuDsJx.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-registration-style-Da60VFjh.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-timeline-CSNfrWSX.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-home-timeline-style-DXaZx90C.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-registration-class-selection-Bw5Lmk3R.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-registration-class-selection-style-DLFV6YlY.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-registration-educational-data-BKyBmLIx.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-registration-educational-data-style-Cfdc2sjs.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-registration-promo-style-Bahbkz8n.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-registration-style-griU58c_.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bangun-negeri-style-BDE2ENIs.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/block-diff-CfrEtuhv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/book-open-BJAVRMMB.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/boot-jISjxnQs.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bootcamp-asah-promotion-card-D9L1SGNE.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/bootcamp-asah-promotion-card-style-Bx0kfrkx.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/breadcrumb-BxOR7uhR.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/breadcrumbs-CQOQ0InB.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/button-bpYcOU3n.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/calendar-C5UdZXnU.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/calendar-clock-PckJRfPx.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/calendar-days-DjBg2IIv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaign-form.schema-CPQVyoCr.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaign-modal-kkOGrLYy.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaign-modal-style-dT4aUf3p.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaign-promotion-banner-TUqPyHyM.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaign-promotion-banner-style-dYToF2hR.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaign-promotions-CZOdjqh4.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-aicamp-C-85dhlR.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-aicamp-administration-DP_l--_t.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-aicamp-offering-style-BHSGRhdS.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-aicamp-referral-leaderboard-style-CU692CVl.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-aicamp-style-Dy7dsgPW.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-asah-C9dTqsfr.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-asah-offering-countdown-BXe48IZY.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-asah-referral-CSsB9LJh.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-asah-referral-leaderboard-style-ETTBDx38.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-asah-referral-style-BJxie6Zb.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-asah-style-DU0aAkZ6.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-bangkit-LW_pI-f0.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-bangkit-style-B-ORG8Ti.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-codingcamp_progressive-AuKbE9se.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-codingcamp_progressive-referral-leaderboard-style-Dyov_p-2.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-codingcamp_progressive-welcome-YSWcSsmL.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-campaign-card-style-sFnqpScd.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-cohort-form-validation-DUVDZBKA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-copy-button-DdKiCq5g.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-copy-button-style-DwTzTH_F.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-countdown-DBoFG7MZ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-create-account-style-IH40WYTS.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-heading-step-style-HRDnCUGr.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-linkedin-share-button-gVXU5QHW.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-quota-visual-BzVsbffs.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-sidebar-N9MYjJ2Q.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-sidebar-style-DiiYSRO3.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-components-welcome-page-style-cMVsMRWo.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-digdayabi-D59gNRqc.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-digdayabi-style-DUv6JCyg.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-elevate-D_DgbSFi.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-elevate-announcement-DQqyftO7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-elevate-progress-EvF9ELZA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-elevate-style-Dhv0k9EF.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-ibm-CXkelLqJ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-ibm-style-DyR39d_1.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-ibm-upload-file-IMLb_s2M.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-mastercard-D_Z19C-1.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-mastercard-preview-CREErjVl.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-mastercard-referral-leaderboard-style-CgQmQpVx.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-mastercard-style-CcUBZEow.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-offering-CSgRppIz.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-offering-admin-ZjU47HW7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-offering-components-offering-import-form-Dj43FZ5b.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-offering-components-offering-result-CSSWZPmC.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-offering-components-offering-result-card-CvFE0ZF9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-pijak-BMjUvHsG.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-pijak-administration-DpS1M876.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-pijak-flash-C5KjqzaP.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-pijak-flash-ibm-classes-B2ORFAMO.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-pijak-leaderboard-style-UzfRTiVy.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-pijak-style-66XLnxCq.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-quota-count-mGi_-lWi.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-quota-count-style-D42qdwcl.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-registrant-toaster-DaBzj70C.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-registrant-toaster-style-MAjlmTKb.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-style-CVo-EKm_.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-tempa-DFQiKZm6.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-tempa-affiliate-B1YIKMHM.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-tempa-affiliate-style-CHyutzpC.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-tempa-quota-count-DpXuDkf-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-tempa-registrant-toaster-DaBzj70C.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-tempa-registrant-toaster-style-B3gOTwPF.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/campaigns-tempa-style-CuEmqkUO.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/card-BttBgH_y.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/carousel-BH1IvESV.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/certificate-show-DGi1y-u-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/certificate-show-style-_mYWAJgF.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/check-Cj2ANxfl.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/checkbox-BUxGMqbw.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/checkout-BRA682L9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/checkout-style-CHv9Haef.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/chevron-down-C97tAbyK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/chevron-left-CS3XAz7v.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/chevron-right-BXY96F8L.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/chevron-up-DQCxLepg.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/chevrons-right-BgOE-X6Q.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/chunk-VN_zRcDU.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/circle-alert-DVgMKbvC.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/circle-oeBKNnIp.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/clamp-DyuOe9kr.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-corridor-CWceysc-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-corridor-dbn-style-CcVgPEJL.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-corridor-style-C89rX0Dp.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-lean-layout-DH5addJ7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-navigation-EU5Dsb85.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-subscription-renewal-reminder-CxIAp5Wz.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-subscription-renewal-reminder-style-DNgdp1Oy.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-tts-durations-DlyNm7s7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-tts-player-BkO0b51g.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-tts-player-style-D7CaoHfZ.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-xp-widget-style-BPRmWnmt.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/classroom-xq5ZYAHp.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/client-Dg5g_dhU.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/clipboard-DZSPyqtK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/clock-CIfyxMcY.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/code-DcZKQkmT.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/code-xml-CuBl7oGh.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/combobox-field-CFvXjJP3.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/combobox-sG1SUEWY.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/common-BEl9EuCp.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/commons-DINQNDpn.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/congratulations-video-style-CPLOT2Xs.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/contributors-Dx8dmRze.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/controller-BrhpfA5J.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/copy-COnHzyfv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/copyToClipboard-DgICRAmH.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/corridor-BTqzzCOe.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/count-up-DwViQw03.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/course-card-BWtSr8jS.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/course-island-BV0YekMK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/course-level-DRJEyoD_.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/courses-C4DEbFLz.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/create-XADvsl2U.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/create-s5WZQ4J9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/createLucideIcon-DpnLs0x-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/csrf-BcEZgf83.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/csrf-C8-OisPT.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/currency-DRs5Nu-K.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/daily-add-ons-checkout-Bi23-ZDf.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/daily-add-ons-style-DRMENaxU.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/daily-checkin-B8oDSStD.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/daily-checkin-admin-style-BblVU1PI.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/daily-checkin-style-CKk62sXW.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/dashboard-gM11QJ0U.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/data-table-B6AqXlPp.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/dayjs.min-C4d6aUrx.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/dbs-registration-BKufilj_.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/dbs-registration-style-BdaXPkMO.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/ddc-D-ZOsk0_.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/ddc-referral-CCgAtp42.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/ddc-style-CfrbzeK1.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/debounce-DQ2KU5RA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/debounce-DoWuUUQx.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/debounce-VJj5i4V_.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/devcert-HIaQFoH8.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/devcert-inplatform-recording-C342CM6C.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/devcert-inplatform-recording-style-5a-S3Ry_.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/devcert-parts-exam-style-BqzWGio5.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/devcert-style-Bdm79MOf.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/dialog-0tc9tLoP.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/dialog-card-vTnoho4W.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/discussion-embedded-DX1-oCOK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/discussion-embedded-discussion-style-3tO_xzSc.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/discussion-embedded-style-Byset5Ay.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/discussion-show-CLC641f-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/discussion-show-style-KRx7fCat.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/download-DH9nLC17.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/drawer-CvzLsYC_.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/dropdown-menu-BMBtQVpe.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/edit-7xDd-dpp.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/edit-CkdjZ6jM.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/ellipsis-vertical-C1qfjS8-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/email-platform-campaign-StiKpoO-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/email-platform-drafts-DEeE-bc0.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/email-platform-edit-Yl6MydQD.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/email-platform-edit-_5r4RNlc.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/emailform-BB5dM8v8.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/emailform-style-BnXHAI_s.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/embla-carousel-react.esm-C3Y8HZXu.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/enterprise-C53cfvRV.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/errors-WUdJYCqE.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/event-waitinglist-to-registrants-sc5Bs0Mp.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/event-waitinglist-to-registrants-style-BNohkah_.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/events-CRYwC3WM.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/events-ClIyKnfs.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/exam-question-B3goh3fg.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/exam-question-create-FC4YPUCh.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/exam-question-create-style-DSdMSIf2.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/exam-questions-copy-B6_9IMm6.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/exam-questions-copy-styles-style-h_aKI9MB.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/explain-with-ai-style-BQ0UUnmM.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/external-kVvcHYR4.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/eye-CqhZq4-r.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/eye-off-C4k3X6oz.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/eyebrow-DTNHhxha.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/facilitator-dashboard-BsgXGVhy.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/facilitator-dashboard-style-OYWNL3xp.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/failed-rows-Br7_nk51.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/feature-card-DZTJ9Bn0.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/fetcher-BZUzLh9z.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/fetcher-DJItNBAB.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/file-check-BDCWHdUF.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/file-spreadsheet-QflTYnmJ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/file-text-B_jUq6zu.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/flash-BNzS1kuq.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/flash-sale-announcement-bar-DfnfBS-U.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/flash-sale-announcement-bar-style-Dx-DGWl-.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/form-field-B_J81M-z.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/format-c3YaaP-c.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/ga4-f5yj2hjK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/getCssDimensions-Dd_gxql6.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/getElementTransform-D0Pwkn2J.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/getHighlightReason-Cbul7ITW.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/getPseudoElementBounds-B-9-hVKY.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/globals-Da0PCtcL.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/globe-BxkKSzQi.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/groups-BM7c_xyj.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/header-Bb-wmFSK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/heartbeat-Bq8EfX9M.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/home-dwau-MF4.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/house-Bp3QtsDL.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/icon-tile-Bwe1SRnS.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/id-5I7BJGh6.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/id-CgqcXpLT.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/image-upload-Bfy86h8r.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/imageZoom-BtnmVrSm.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/impact-achievements-BAka51dG.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/impact-achievements-style-FKw0EFx4.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/impact-reel-B2Ug-9AS.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/impact-zhytxeGr.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-2EE5WlIh.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-5hYhrhKg.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-6FgUJrce.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-B6EoH8v3.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-BESj-V4F.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-B_vCO5hc.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-BhbAzDsb.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-Bxtzzzb9.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-C7lUswpz.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-CD_DQbh3.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-CQDsPVl1.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-CSCxaEYs.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-CXfCdOIu.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-CbRFyuJy.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-Cfzqiw5u.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-Ck40HQbj.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-CxrkW_dR.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-D-7YBkEw.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-D3D76GBy.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-DITx1o_d.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-DKoOhWn3.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-DeO7mR68.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-Vcq4gwWv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-YfDN9-cF.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-o_6NoL1Z.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/index-x-v-i38v.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/inertia-Cb8fgIC-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/info-DJz9sg7E.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/information-tooltip-DYsbX39O.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/input-YT7or9P9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/input-group-DJBEa3j7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/interactive-glossary-CZTyo6l8.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/interactive-glossary-style-CjJPpfCW.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/interactive-glossary-usage-tracker-Cnmavl70.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/isElementDisabled-CwHw_lZC.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/jquery.matchHeight-DRPxcETm.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/jsx-runtime-D_zvdyIk.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/label-CIH1EFdM.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/layout-grid-CgYG_vXv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/leaderboard-BULvP3vh.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/leaderboard-ml6CAo68.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learning-note-creation-BFBD6Rq3.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learning-note-creation-style-BhI6lNo4.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learning-path-cover-CY5dWvfF.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learning-path-detail-BVFn_Dft.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learning-path-detail-dialog-BC9y7dgz.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learning-path-show-DNbOi3Sq.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learning-path-show-style-9zM02p7f.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learning-progress-p4Y9yq_Q.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learning-time-tracker-BLoJBYh1.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learning-time-tracker-flush-CeWSOdrl.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learningpaths-6KSGvW6O.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/learningpaths-DCc5T7CT.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/lecturers-BKDR_EPK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/legal-DCgzoqZv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/link-BG5CGgrs.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/list-BsgdgCJt.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/list-C6v3AjrL.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/list-checks-JpP2N090.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/loader-circle-DgAviYyx.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/loaders-DXsrlg1h.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/lock-D6BtlKMN.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/lock-open-CXUcPn8k.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/login-BKRw0UqR.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/login-BoqsWfnS.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/machine-learning-project-check-BnoIookT.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/machine-learning-project-check-style-IN0lshYv.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/map-pin-DItDGmz9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/markdown-BKPDxvhU.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/markdown-renderer-CrYoATyA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/marketing-spsO8edn.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/megaphone-BUkkM-So.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-booking-rejection-BbvEodJ1.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-dashboard-profile-B8j4dqOj.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-dashboard-profile-BrOfHaJ2.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-dashboard-profile-style-O8nI5APB.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-detail-mentor-DS4DkkF0.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-detail-mentor-gftNSHQW.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-detail-mentor-style-s8luT6H8.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-feedback-for-mentee-DlY_1vMg.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-feedback-for-mentee-style-8QY58FXi.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-feedback-for-mentor-CDxnAazg.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-feedbacks-BVNh0Ctp.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-feedbacks-style-BUvfUShP.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-mentors-create-Bil_Ip5x.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-package-creation-qDarpwV_.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-package-creation-styles-style-BgT3IKRe.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-package-update-CmaRx4LF.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-package-update-styles-style-C0pkskr4.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-scripts-dashboard-modal-C8f6dw_Z.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-scripts-dashboard-settings-0QDQXzqh.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-style-DmaLmAUf.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mentoring-top-navigation-style-DRDnxxHW.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/message-circle-D_HGgchV.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/message-square-DPFJTkmk.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/messages-square-CEwkkgzI.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/meta-item-qWK2xiF8.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mfa-email-verification-B57wRpl0.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mfa-otp-input-C5mGnsd7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mfa-otp-input-style-BCn9zBiq.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mfa-style-CpZby1Sb.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/minimize-2-CbEhp_Ij.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/minus-D9l5yoWB.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/modal-CmWe9oaO.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/modal-context-WpWxPQOb.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/module-rearrangement-JxQ5pnCG.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/module-rearrangement-style-B1z95gi-.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/modulecreation-D0lgjhjz.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/moment-BymcAuMG.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/monitor-B9RJckHn.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/mountReactPage-B_WJ7fv9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/multi-course-tokens-create-HBaakpO2.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/multi-course-tokens-dropout-CuywS1Ua.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/multi-course-tokens-dropout-styles-style-DANht9Ms.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/multi-course-tokens-export-CsduLjUc.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/multi-course-tokens-file-uploader-DoZl2-85.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/navigation-menu-DAws0q4Z.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/newdashboards-DO8ipmFo.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/note-body-DogExX0k.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/off-canvas-CLj5Hq1L.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/offering-import-form-CAFV1jew.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/offering-result-DGyqEm5-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/offering-result-card-Cr85NL_J.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/onboarding-ChZGMgLI.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/order-rewards-CuWzJpXK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/page-divider-BKbmeeTY.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/page-grid-rHyAD2Pb.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/page-header-DNqpbF2k.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/page-header-Drnvl3qK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/page-tag-B0HRUud8.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/pagination-Cbz3EBHa.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/papaparse.min-CDUG1ppC.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/partner-logo-marquee-twmsg2US.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/partner-programs-style-Cv0znNi2.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/partner-wall-kviXNaK5.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/party-popper-CETQyws0.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/pause-ICdiqQaQ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/pencil-C6grQ-zT.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/pencil-line-BgBiNgrO.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/pijak-modal-BDF7bwzy.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/pijak-modal-style-CS8ktJ0E.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/pijak-promotion-card-Dy9GT5JZ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/pijak-promotion-card-style-NgaGzhZi.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/play-CeGNOtjw.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/plus-mfIkFHGR.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/points-expiration-modal-CQ-mPQZ-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/points-expiration-modal-style-Ddxbfsu8.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/popover-ogsbncAZ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/portal-container-BL4ZEEpV.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/posthog-PwkKupza.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/preload-helper-PPVm8Dsz.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/presentation-70wrJTp3.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/privacy-DDvBKX3G.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/program-sidebar-DQqGZ47g.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/promo-mark-mhzVn8wp.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/purchases-BE841lkT.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/purify.es-DKgZpLtg.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/query-lCc5gt04.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/radio-group-CTCNetEl.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/rating-COmGWcwc.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/referral--3Q-PvyX.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/refresh-cw-5rlnqfxg.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/registration--v_juyEp.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/registration-ChGfw7by.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/registration-copy-referral-C3tHg8Py.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/registration-copy-referral-HnYMefQv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/reschedule-BO2mwNdB.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/reward-show-Bi0E1Prn.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/rich-text-DRawH4cC.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/rotate-ccw-Dz3rITBL.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/sabak-widget-C1W1rko9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/sabak-widget-style-RDdyQO0w.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/safePolygon-DaLTx49W.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/schedule-form-habcBbOj.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/schedule-import-BE3c3S-v.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/schedule-slots-DT9UIY47.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/schedules-DZB_ZDW8.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/schemas-77uA-pcU.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/scholarship-institutions-style-B_igwGg2.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/scrollable-EemmbDTk.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/search-island-Dp5ndKZv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/search-naO13m9j.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/section-reveal-DZMsuGBr.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/select-C7Pn_aqH.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/select-field-BGoHyOPy.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/send-BG7JrtZi.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/separator--RAhtI67.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/serializeObject-C7rmssBZ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/serializeValue-B8e3iXO-.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/session-type-wBTBQlXO.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/settings-1hLRv3hB.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/shepherd-y0Mhr_7x.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-AnC3FwgW.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-C3cgYM9a.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-CBTFfDT9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-CItGoyTY.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-Ci6uBfMA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-Clogal2s.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-DY6Pv_XP.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-DkPqI5RK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-Dm7wPu6Q.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/show-jhq95-gA.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/showdown-Q4cQHq1r.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/sidebar-sky-DsMSjUGG.riv"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/simplifiedFroala-CeBAtaQ3.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/skeleton-Doy-pTCa.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/snap-carousel-controls-BOzCrQM7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/sonner-CBG4Lgwh.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/spark-leaderboard-BdEW5IoW.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/sparkle-BmiMzXEM.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/spinner-BFY4c79S.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/star-BRVKbH77.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/stat-card-BXeFqAIo.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/store-B73q6SRo.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/stories-CjVZhpjJ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/stories-IkYfT1sa.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/streak-leaderboard--XrrX-Ch.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/student-chatbot-DZHkVtDt.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/student-chatbot-style-BCMEUA3k.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/student-home-dashboard-style-B4IyWq9X.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/students-MiYrOMx9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/submission-DCI8G91s.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/submission-guidance-BAjKYJyZ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-ljHW3VsJ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-pricing-style-Cg8mWV1a.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-pricing-w5LHujCE.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-promocode-create-Dd7CV7RZ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-promocode-create-style-CNu2jeZg.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-promocode-index-DAI3tzc6.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-promocode-index-style-HW2Xvx-m.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-promocode-schedule-edit-CNhiCsFX.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-promocode-schedule-edit-style-CiElsuEu.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-purchases-RGvtbZJ4.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-purchases-style-DUuTULfT.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-referral-D0ly7ntC.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-referral-dashboard-Bb8PeDx8.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-referral-dashboard-style-DqcI_AFX.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-referral-dashboard-widget-FpLE9nrB.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-referral-dashboard-widget-style-GG9D6RSf.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-referral-style-Ch_oASMq.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-referrals-admin-style-BbpVtJfG.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-referrals-admin-zyOFg7uk.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/subscription-sImAxPnd.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/support-B3goh3fg.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/switcher-tabs-DG4kuvsK.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/tab-group-BHK-wmux.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/table-Bt13lOE1.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/tabs-CsWaMmmv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/termsofuse-xocv59FW.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/testimonies-PQxQQWcy.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/testimonies-style-C0Z600EB.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/textarea-CyM2JCkZ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/theme-switcher--Mi6laxm.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/time-picker-D2VLruxX.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/timer-1WCZNJaA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/toNumber-DNuimB2u.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/toggle-input-on-checkbox-B7xq9tO7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/toggle-input-on-radio-Tqo2GtWQ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/tom-select.complete-C-Kzwtq8.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/tooltip-Dkn3lIuD.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/tou-style-CID9lvTK.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/trash-2-NpjhsuZG.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/trophy-BnZ23eKS.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/tts-request-modal-B50vPLdN.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/tts-request-modal-style-RPs4_T0U.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/types-BhzC4s4F.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/typography-CyAmUFKa.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/upload-B-3BR47r.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/url-B-AwPPfo.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-account-email-search-BYh31aWX.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-auth-form-post-DrHOeE65.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-classroom-query-client-B6LRk3pq.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-classroom-query-client-DrnHDVyE.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-csv-import-CTcuJsLj.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-debounced-value-vgVI8dGq.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-enrollment-guard-C_mMOqI1.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-media-query-BePcngtm.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-pause-offscreen-D-KvnaNP.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-snap-carousel-DK9IBDWH.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/use-truncated-text-CVWrLcvH.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useAriaLabelledBy-CoiH6iTl.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useCompositeItem-CMEytf30.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useControlled-DAyBi_DI.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useFloatingRootContext-D0kkk9k7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useFocus-ab8QGf0g.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useGetData-CdQOAFpk.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useMutateData-CJbqbO6c.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useMutation-CPxCCZ1L.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useOpenInteractionType-CsAaAEIF.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/usePopupHandleStore-DBuFSEU7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useQuery-BWmuyuz2.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useRender-CUoSUZzJ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useTriggerFocusGuards-C3FP1i9g.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/useValueChanged-NvWRJWAw.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/user-plus-C0D4C7tN.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/userEmailSelect-BaWxmenA.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/users-Ds3zcb_7.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/users-roles-components-add-user-role-modal-CCsUkGIs.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/users-roles-qBTN0xbv.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/usersettings-CN4t_Ygl.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/usersettings-style-DbxwtYiK.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/utils-CL_KDBqk.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/v3dashboard-zveCqPC9.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/v7-DKvuureH.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/video-hUIJv5Sr.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/view-feedbacks-Bm880Sh2.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/view-feedbacks-style-DpHV1RFW.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/write-mode-document-CASb8JXJ.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/x-Cop807fd.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/xp-earned-toast-C0k74lmI.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/xp-earned-toast-style-DfxD_oUB.css"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/youtube-qFjbWMQy.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/zap-y8IrqwbF.js"
+      },
+      {
+        "status": "D",
+        "path": "public/bundle/zod-DkalluQ_.js"
+      }
+    ],
+    "required_checks": [
+      "build",
+      "diff",
+      "psalm",
+      "tests"
+    ]
+  },
+  "purpose": "Infra and web for Ops editing an APD campaign participant (card 02): registration data gateway on scholarship registrations, participant update specification, PUT route and action, and an edit dialog on the admin students page that loads the edited participant lazily.",
+  "acceptance_criteria": [
+    "Admin can change a student's category, program user id and free-text registration fields (school name, study major, student identity number) from the students table",
+    "The edit dialog loads the current category, program user id and registration data of that student",
+    "Invalid or duplicate input is rejected with the domain error messages and the campaign is locked while a participant is edited",
+    "Learning path is not editable in this PR"
+  ],
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.332"
+  },
+  "reviews": [
+    {
+      "role": "rules",
+      "status": "completed",
+      "head_sha": "16f337ad65629c6c0ab5cb37416664ecce8226d1",
+      "started_at": "2026-11-30T10:22:56+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Claude Code pr-rules subagent; read all of edit.diff (17 non-bundle paths) against root CLAUDE.md, frontend-inertia.md and app/routes/academic_program_dashboard.php; domain classes at head not opened (no shell); findings: E1 (nit), E2 (nit)"
+    },
+    {
+      "role": "simplicity",
+      "status": "completed",
+      "head_sha": "16f337ad65629c6c0ab5cb37416664ecce8226d1",
+      "started_at": "2026-11-30T10:22:56+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Claude Code pr-simplicity subagent; read all of edit.diff plus purpose and acceptance criteria; compared the action with sibling Store/Import actions; findings: S-E1 (nit), S-E2 (question)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "E1",
+      "severity": "nit",
+      "status": "fixed",
+      "location": "student-list/components/participant-edit-dialog/participant-edit-dialog.tsx",
+      "evidence": "The dialog branched on raw data (programUserId === null, registration === null, field in registration), while frontend-inertia.md says the hook owns derived flags",
+      "resolution": "Fixed by the coordinator after the pr-fixer pass was interrupted by another session switching the shared worktree branch: useStudentList now returns isEditLoading, editProgramUserId, isEditProgramUserIdEditable and editRegistrationFields (built by the editRegistrationFields helper); the dialog only renders them",
+      "commit": "3b313cff42ad60b9a1e253ff867c6e1abc5285e1"
+    },
+    {
+      "id": "E2",
+      "severity": "nit",
+      "status": "fixed",
+      "location": "frontend/src/modules/academic-program-dashboard/normalizers/student.ts editedParticipantFormValues",
+      "evidence": "Feature-only form-value mapper added to the module normalizers folder",
+      "resolution": "Fixed by the Claude Code pr-fixer subagent (claude-opus-5-5) in its single pass: moved editedParticipantFormValues to student-list.helpers.ts",
+      "commit": "7eed4443f79d4755be9bb19cdb3476228e50b0e4"
+    },
+    {
+      "id": "S-E1",
+      "severity": "nit",
+      "status": "fixed",
+      "location": "student-list.hooks.ts onEditClose and student-list.tsx onOpenChange",
+      "evidence": "Wrapper hook export only called setIsEditOpen(false)",
+      "resolution": "Fixed by the Claude Code pr-fixer subagent (claude-opus-5-5) in its single pass: the dialog receives setIsEditOpen directly and onEditClose is gone",
+      "commit": "77cbb18ff32b470737898c47182c1f93f99e0ac6"
+    },
+    {
+      "id": "S-E2",
+      "severity": "question",
+      "status": "dismissed",
+      "location": "AcademicProgramDashboardStudentIndexAction registration return type, student-list.types.ts, editedParticipantFormValues value ?? ''",
+      "evidence": "Reviewer asked whether registration values can ever be null",
+      "resolution": "Answered from code: ParticipantRegistration::__construct and toArray() declare array<field, string|null> and getField() returns ?string, so null values are part of the domain contract; the string|null types and the ?? '' mapping stay. Kept as is with the author's agreement.",
+      "accepted_by": "krisnasantosa15"
+    }
+  ],
+  "checks": [
+    {
+      "name": "build",
+      "status": "passed",
+      "command": "deck fe-build",
+      "head_sha": "526253ccd6e2a171f375168c0c6f8546fc7b22aa",
+      "evidence": "exit 0; bundle committed in 526253ccd6e"
+    },
+    {
+      "name": "diff",
+      "status": "passed",
+      "command": "git diff --check origin/master...HEAD",
+      "head_sha": "526253ccd6e2a171f375168c0c6f8546fc7b22aa",
+      "evidence": "exit 0"
+    },
+    {
+      "name": "psalm",
+      "status": "passed",
+      "command": "deck ai:psalm <changed non-test, non-migration PHP files>",
+      "head_sha": "526253ccd6e2a171f375168c0c6f8546fc7b22aa",
+      "evidence": "exit 0, no issues"
+    },
+    {
+      "name": "tests",
+      "status": "passed",
+      "command": "deck ai:test --filter='AcademicProgramDashboardParticipantRegistrationGatewayTest|AcademicProgramDashboardParticipantUpdateIntegrationTest|AcademicProgramDashboardStudentIndexIntegrationTest' --testsuite=integration; deck ai:vitest student-list.test.ts; eslint student-list",
+      "head_sha": "526253ccd6e2a171f375168c0c6f8546fc7b22aa",
+      "evidence": "integration OK, Tests: 12, Assertions: 29; vitest 32 passed; eslint 0 errors"
+    }
+  ],
+  "risk": {
+    "source": "human",
+    "author": "krisnasantosa15",
+    "written_at": "2026-11-30T10:22:55+07:00",
+    "assessment": "allow ops to edit campaign participants",
+    "level": "medium",
+    "review_route": "post-merge"
+  },
+  "acknowledgement": {
+    "actor": "krisnasantosa15",
+    "head_sha": "526253ccd6e2a171f375168c0c6f8546fc7b22aa",
+    "report_sha256": "40de9cfcfe4dec1e2670586316fe6bf63d4cd4ffbd45c2d28fe8ed3050976219",
+    "statement": "kalo butuh ack saya ack manapun itu karena sudah lolos preflight juga",
+    "timestamp": "2026-11-30T10:50:17+07:00"
+  }
+}

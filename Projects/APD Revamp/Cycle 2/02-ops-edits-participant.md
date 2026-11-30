@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257711
 sp: "4"
-status: "PR #6534 (domain) merged 2026-11-30; branch web participant-edit sudah di-push (rebase), PR menunggu risk Krisna"
+status: "PR #6534 (domain) merged 2026-11-30; PR #6551 (web) open 2026-11-30"
 pr:
   - 6534
 depends-on: []
@@ -434,3 +434,5 @@ Catatan teknis uji: `fetch` dengan `redirect: 'follow'` pada PUT membuat error f
 ## Card Withdraw/Terminated (dipindah)
 
 Catatan implementasi, keputusan teknis (`K-W1`–`K-W9`), dan hasil preflight untuk branch `feature/apd/participant-dropout-domain` serta `feature/apd/participant-dropout` telah dipindahkan ke note terpisah: [[Projects/APD Revamp/Cycle 2/09-ops-withdraws-terminates-participants]] ([09-ops-withdraws-terminates-participants](09-ops-withdraws-terminates-participants.md)).
+
+- **PR Web ([#6551](https://github.com/dicoding-dev/dicoding/pull/6551)) open (2026-11-30):** `feature/apd/participant-edit`, base master, HEAD `526253ccd6e` (master di-merge, bukan rebase), risk medium (`post-merge`): "allow ops to edit campaign participants". Temuan E1, E2, S-E1 fixed; S-E2 dijawab (VO `ParticipantRegistration` memang `string|null`). Report: `preflight-reports/edit-report.json`.
