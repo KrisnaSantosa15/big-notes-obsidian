@@ -29,7 +29,7 @@ Dokumen ini index. Detail tiap card ada di folder ini, satu file per card. Cycle
 | [Email autocomplete in the add-participant form](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257720) | 1 | Selesai. PR [#6450](https://github.com/dicoding-dev/dicoding/pull/6450) merged (2026-11-25), card di Confirmation | [01-email-autocomplete](01-email-autocomplete.md) |
 | [Ops edits a campaign participant](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257711) | 4 | In progress. PR [#6534](https://github.com/dicoding-dev/dicoding/pull/6534) (domain) merged 2026-11-30; PR web [#6551](https://github.com/dicoding-dev/dicoding/pull/6551) open 2026-11-30 (base master, risk medium). Withdraw/Terminated dipisah ke [09](09-ops-withdraws-terminates-participants.md) | [02-ops-edits-participant](02-ops-edits-participant.md) |
 | [Ops withdraws or terminates campaign participants in bulk](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10545178127) | 4 | In progress. Dipisah dari [02](02-ops-edits-participant.md). PR [#6535](https://github.com/dicoding-dev/dicoding/pull/6535) (domain) merged 2026-11-30; PR web [#6552](https://github.com/dicoding-dev/dicoding/pull/6552) open 2026-11-30 (base master, risk medium) | [09-ops-withdraws-terminates-participants](09-ops-withdraws-terminates-participants.md) |
-| [Map Facilitators to the groups they accompany](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10411894512) | 2 | In Review. PR [#6457](https://github.com/dicoding-dev/dicoding/pull/6457) dan [#6458](https://github.com/dicoding-dev/dicoding/pull/6458) merged (2026-11-30). Mapping lanjutan oleh Alfian | [03-map-facilitators](03-map-facilitators.md) |
+| [Map Facilitators to the groups they accompany](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10411894512) | 2 | Confirmation (dipindah 2026-11-30). PR [#6457](https://github.com/dicoding-dev/dicoding/pull/6457) dan [#6458](https://github.com/dicoding-dev/dicoding/pull/6458) merged (2026-11-30). Mapping lanjutan oleh Alfian | [03-map-facilitators](03-map-facilitators.md) |
 | [Ops manages Students' progress status](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257815) | 2 | Selesai. Kalkulasi otomatis. Kolom status dan course "x/y lulus" di daftar peserta admin. AC card perlu ditulis ulang | [04-progress-status](04-progress-status.md) |
 | [Course progress is calculated automatically from Dicoding learning data](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257784) | 5 (ditetapkan Krisna) | Selesai. Setup learning path dan course, `learning_path_id` peserta, pemetaan auto-enroll termasuk TODO kategori [6], NEED RENEW, dan freeze. Estimasi Claude 5,5 (lihat [bagian 5](05-course-progress.md)). Dikerjakan paling awal | [05-course-progress](05-course-progress.md) |
 | [Facilitator see the progress of their supervised Students](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257765) | 2 (draft) | Di-hold sampai semua dependensi selesai (P16-P19). SP belum diisi di judul card | [08-facilitator-progress](08-facilitator-progress.md) |
@@ -44,6 +44,8 @@ SP di judul card Basecamp sudah disamakan dengan tabel ini (2026-11-18), kecuali
 Legenda warna: **Hijau** = Merged ke `master` · **Biru** = PR Open (Ready) · **Ungu** = PR Draft / Hand-off · **Oranye** = Branch sudah di-push, belum PR · **Kuning** = Lokal saja · **Abu-abu** = Belum diimplementasi.
 
 Buka versi interaktif (fullscreen / zoom bebas): [[Cycle 2 Stack Map.canvas]]
+
+**Rebase 2b/2d (2026-11-30):** `campaign-learning-path-update` dan `campaign-learning-path-removal` di-rebase ke master terbaru lalu di-push (belum PR). UI di-porting ke `components/learning-path-form` + `components/learning-path-list` (Modal + DataTable bersama): tombol Ubah per baris, paket yang dipakai learning path lain disembunyikan, tooltip periode campaign, kelas dikelompokkan per minggu, tombol Hapus dengan konfirmasi Modal. Branch 2b membawa salinan 7 commit storage (#6500/#6557) dari remote, jadi base PR-nya master. Commit tooltip frontend dibuang karena master sudah punya `51e0a0d`. Backup branch lama: `backup/apd-rebase-1130/*`. Psalm, 31 unit, 12 integration, dan 13 vitest lolos. 8 test onboarding di `campaign-edit.test.ts` sudah gagal juga di master.
 
 ```mermaid
 flowchart TD
@@ -80,8 +82,8 @@ flowchart TD
 
         lp2a["2a: PR #6501 LP update domain (MERGED)"]:::merged
         lp2c["2c: PR #6502 LP removal domain (MERGED)"]:::merged
-        lp2b["2b: LP update web (Lokal, perlu porting UI)"]:::localDone
-        lp2d["2d: LP removal web (Lokal, perlu porting UI)"]:::localDone
+        lp2b["2b: LP update web (Pushed, belum PR)"]:::pushed
+        lp2d["2d: LP removal web (Pushed, belum PR)"]:::pushed
     end
 
     subgraph sg_todo ["Belum Diimplementasi"]
@@ -115,7 +117,7 @@ flowchart TD
 
     lp1b --> lp2a
     lp1b --> lp2c
-    lp4a --> lp2b
+    master --> lp2b
     lp2a -.-> lp2b
     lp2b --> lp2d
     lp2c -.-> lp2d
