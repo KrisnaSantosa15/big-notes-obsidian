@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257815
 sp: "2"
-status: PR 8 selesai preflight, menunggu ack
+status: "PR 8 (campaign-progress-status-view) di-push tanpa PR, di ujung stack 05; perlu preflight baru (riwayat di-rebase 2026-11-30)"
 pr:
   - branch feature/apd/campaign-progress-status-view (PR 8, belum di-push)
 depends-on:

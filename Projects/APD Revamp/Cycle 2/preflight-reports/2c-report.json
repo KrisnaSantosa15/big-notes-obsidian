@@ -1,20 +1,20 @@
 {
   "schema_version": 3,
   "snapshot": {
-    "base_ref": "feature/apd/campaign-learning-path-creation",
-    "base_sha": "8ba5aa4986a125c9edc3cca3dca8506da9419f68",
-    "merge_base": "8ba5aa4986a125c9edc3cca3dca8506da9419f68",
-    "head_sha": "4df7169fc0fc9d1d27fdb6f9c6520925048e0ae7",
-    "diff_sha256": "3a429e298ebe199233d183c392c25bd6c13ffffb1d8075740b59a2c2708822cd",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/master",
+    "base_sha": "17cbba6c537ff5547521b983c22791b849b80d0a",
+    "merge_base": "17cbba6c537ff5547521b983c22791b849b80d0a",
+    "head_sha": "9cb33f618175a9d7fe9844644d72edf482e3dd87",
+    "diff_sha256": "3a18309adb5507ca452374cc039c2482c409609a08f88d1dfa478ca4ed42b6ee",
+    "policy_sha256": "ead232d9a585c1f09f58d4a66f233897f2ba6aa359c4573f0c813f6c86a2a696"
   },
   "review_snapshot": {
-    "base_ref": "feature/apd/campaign-learning-path-creation",
-    "base_sha": "8ba5aa4986a125c9edc3cca3dca8506da9419f68",
-    "merge_base": "8ba5aa4986a125c9edc3cca3dca8506da9419f68",
-    "head_sha": "4df7169fc0fc9d1d27fdb6f9c6520925048e0ae7",
-    "diff_sha256": "3a429e298ebe199233d183c392c25bd6c13ffffb1d8075740b59a2c2708822cd",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/master",
+    "base_sha": "17cbba6c537ff5547521b983c22791b849b80d0a",
+    "merge_base": "17cbba6c537ff5547521b983c22791b849b80d0a",
+    "head_sha": "9cb33f618175a9d7fe9844644d72edf482e3dd87",
+    "diff_sha256": "3a18309adb5507ca452374cc039c2482c409609a08f88d1dfa478ca4ed42b6ee",
+    "policy_sha256": "ead232d9a585c1f09f58d4a66f233897f2ba6aa359c4573f0c813f6c86a2a696"
   },
   "context": {
     "changes": [
@@ -61,34 +61,34 @@
   ],
   "harness": {
     "name": "claude-code",
-    "version": "2.1.329"
+    "version": "2.1.332"
   },
   "reviews": [
     {
       "role": "rules",
       "status": "completed",
-      "head_sha": "4df7169fc0fc9d1d27fdb6f9c6520925048e0ae7",
-      "started_at": "2026-11-24T09:16:20+07:00",
+      "head_sha": "9cb33f618175a9d7fe9844644d72edf482e3dd87",
+      "started_at": "2026-11-30T10:07:55+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-rules subagent (background run launched after 09:16:20); reviewed diff artifact for all 7 changed paths plus SupervisedStudentRemoval aggregate/repository and other APD repositories; findings: none"
+      "evidence": "Claude Code pr-rules subagent (background run launched 2026-11-30T10:07:55+07:00); reviewed full diff artifact covering all 7 changed paths; surrounding unchanged code read from the working tree because the agent toolset had no shell for git show; findings: none"
     },
     {
       "role": "simplicity",
       "status": "completed",
-      "head_sha": "4df7169fc0fc9d1d27fdb6f9c6520925048e0ae7",
-      "started_at": "2026-11-24T09:16:20+07:00",
+      "head_sha": "9cb33f618175a9d7fe9844644d72edf482e3dd87",
+      "started_at": "2026-11-30T10:07:55+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-simplicity subagent (background run launched after 09:16:20); reviewed diff artifact for all 7 changed paths plus sibling APD aggregates; findings: 1 nit (2c-KY1)"
+      "evidence": "Claude Code pr-simplicity subagent (background run launched 2026-11-30T10:07:55+07:00); reviewed full diff artifact covering all 7 changed paths; surrounding unchanged code read from the working tree because the agent toolset had no shell for git show; findings: 1 question (2c-S1)"
     }
   ],
   "findings": [
     {
-      "id": "2c-KY1",
-      "severity": "nit",
+      "id": "2c-S1",
+      "severity": "question",
       "status": "dismissed",
       "location": "AcademicProgramDashboardCampaignLearningPathGateway::findLearningPath used by CampaignLearningPathRemovalRepository::createAggregate",
-      "evidence": "Removal only null-checks findLearningPath; the returned scholarship_package_id is unused there and the unit test builds an object nobody reads",
-      "resolution": "Kept: findLearningPath and hasStudents are byte-identical to PR 2a, whose CampaignLearningPathUpdateRepository reads scholarship_package_id (line 33). One gateway method for the rule 'learning path belongs to the campaign' is simpler than a second near-identical bool query, and keeps the 2a/2c merge clean. Dismissed by author krisnasantosa15 on 2026-11-24 (\"oke biarkan saja\").",
+      "evidence": "Removal only null-checks findLearningPath; the scholarship_package_id payload serves PR 2a",
+      "resolution": "Same finding as 2c-KY1 in the 2026-11-24 preflight on identical code, already dismissed by the author: Kept: findLearningPath and hasStudents are byte-identical to PR 2a, whose CampaignLearningPathUpdateRepository reads scholarship_package_id (line 33). One gateway method for the rule 'learning path belongs to the campaign' is simpler than a second near-identical bool query, and keeps the 2a/2c merge clean. Dismissed by author krisnasantosa15 on 2026-11-24 (\"oke biarkan saja\").",
       "accepted_by": "krisnasantosa15"
     }
   ],
@@ -96,23 +96,23 @@
     {
       "name": "diff",
       "status": "passed",
-      "command": "git diff --check feature/apd/campaign-learning-path-creation...HEAD",
-      "head_sha": "4df7169fc0fc9d1d27fdb6f9c6520925048e0ae7",
+      "command": "git diff --check origin/master...HEAD",
+      "head_sha": "9cb33f618175a9d7fe9844644d72edf482e3dd87",
       "evidence": "exit 0"
     },
     {
       "name": "psalm",
       "status": "passed",
-      "command": "deck ai:psalm <7 changed PHP files>",
-      "head_sha": "4df7169fc0fc9d1d27fdb6f9c6520925048e0ae7",
+      "command": "deck ai:psalm <changed non-test PHP files>",
+      "head_sha": "9cb33f618175a9d7fe9844644d72edf482e3dd87",
       "evidence": "exit 0, no issues"
     },
     {
       "name": "tests",
       "status": "passed",
       "command": "deck ai:test --filter='CampaignLearningPathRemovalTest' --testsuite=unit",
-      "head_sha": "4df7169fc0fc9d1d27fdb6f9c6520925048e0ae7",
-      "evidence": "6 tests, 23 assertions, OK (PHPUnit deprecation notices only)"
+      "head_sha": "9cb33f618175a9d7fe9844644d72edf482e3dd87",
+      "evidence": "exit 0, Tests: 6, Assertions: 23"
     }
   ],
   "risk": {
@@ -125,9 +125,9 @@
   },
   "acknowledgement": {
     "actor": "krisnasantosa15",
-    "head_sha": "4df7169fc0fc9d1d27fdb6f9c6520925048e0ae7",
-    "report_sha256": "367d20934cae9db1a36a8aa8291100718059e388d459e3d00dbf386cf50218dd",
-    "statement": "Ya, ack ketiganya",
-    "timestamp": "2026-11-24T09:59:04Z"
+    "head_sha": "9cb33f618175a9d7fe9844644d72edf482e3dd87",
+    "report_sha256": "fdb6fde69d187391e697db67e5f850695508fe414d98af6fda1d7bd319b996fe",
+    "statement": "kalo butuh ack saya ack manapun itu karena sudah lolos preflight juga",
+    "timestamp": "2026-11-30T03:10:18Z"
   }
 }

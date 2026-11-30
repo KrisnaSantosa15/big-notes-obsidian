@@ -1,6 +1,6 @@
 ---
 date: 2026-11-17
-updated: 2026-11-27
+updated: 2026-11-30
 type: plan
 tags: [plan, brainstorm, estimation, dicoding, apd]
 related-projects: ["[[Projects/Dicoding Platform]]"]
@@ -27,9 +27,9 @@ Dokumen ini index. Detail tiap card ada di folder ini, satu file per card. Cycle
 | Card | SP | Status brainstorm | Detail |
 | --- | --- | --- | --- |
 | [Email autocomplete in the add-participant form](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257720) | 1 | Selesai. PR [#6450](https://github.com/dicoding-dev/dicoding/pull/6450) merged (2026-11-25), card di Confirmation | [01-email-autocomplete](01-email-autocomplete.md) |
-| [Ops edits a campaign participant](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257711) | 4 | In progress. PR [#6534](https://github.com/dicoding-dev/dicoding/pull/6534) (domain) open; PR web lokal (menunggu merge domain & ack). Withdraw/Terminated dipisah ke [09](09-ops-withdraws-terminates-participants.md) | [02-ops-edits-participant](02-ops-edits-participant.md) |
-| [Ops withdraws or terminates campaign participants in bulk](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10545178127) | 4 | In progress. Dipisah dari [02](02-ops-edits-participant.md). PR [#6535](https://github.com/dicoding-dev/dicoding/pull/6535) (domain) open; PR web lokal (menunggu ack) | [09-ops-withdraws-terminates-participants](09-ops-withdraws-terminates-participants.md) |
-| [Map Facilitators to the groups they accompany](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10411894512) | 2 | In Review. PR [#6457](https://github.com/dicoding-dev/dicoding/pull/6457) merged, lanjutan PR [#6458](https://github.com/dicoding-dev/dicoding/pull/6458) akan dikerjakan Alfian | [03-map-facilitators](03-map-facilitators.md) |
+| [Ops edits a campaign participant](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257711) | 4 | In progress. PR [#6534](https://github.com/dicoding-dev/dicoding/pull/6534) (domain) merged 2026-11-30; branch web `participant-edit` sudah di-push, PR menunggu risk Krisna. Withdraw/Terminated dipisah ke [09](09-ops-withdraws-terminates-participants.md) | [02-ops-edits-participant](02-ops-edits-participant.md) |
+| [Ops withdraws or terminates campaign participants in bulk](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10545178127) | 4 | In progress. Dipisah dari [02](02-ops-edits-participant.md). PR [#6535](https://github.com/dicoding-dev/dicoding/pull/6535) (domain) open, tunggu review; branch web `participant-dropout` sudah di-push | [09-ops-withdraws-terminates-participants](09-ops-withdraws-terminates-participants.md) |
+| [Map Facilitators to the groups they accompany](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10411894512) | 2 | In Review. PR [#6457](https://github.com/dicoding-dev/dicoding/pull/6457) dan [#6458](https://github.com/dicoding-dev/dicoding/pull/6458) merged (2026-11-30). Mapping lanjutan oleh Alfian | [03-map-facilitators](03-map-facilitators.md) |
 | [Ops manages Students' progress status](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257815) | 2 | Selesai. Kalkulasi otomatis. Kolom status dan course "x/y lulus" di daftar peserta admin. AC card perlu ditulis ulang | [04-progress-status](04-progress-status.md) |
 | [Course progress is calculated automatically from Dicoding learning data](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257784) | 5 (ditetapkan Krisna) | Selesai. Setup learning path dan course, `learning_path_id` peserta, pemetaan auto-enroll termasuk TODO kategori [6], NEED RENEW, dan freeze. Estimasi Claude 5,5 (lihat [bagian 5](05-course-progress.md)). Dikerjakan paling awal | [05-course-progress](05-course-progress.md) |
 | [Facilitator see the progress of their supervised Students](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257765) | 2 (draft) | Di-hold sampai semua dependensi selesai (P16-P19). SP belum diisi di judul card | [08-facilitator-progress](08-facilitator-progress.md) |
@@ -39,9 +39,9 @@ Dokumen ini index. Detail tiap card ada di folder ini, satu file per card. Cycle
 
 SP di judul card Basecamp sudah disamakan dengan tabel ini (2026-11-18), kecuali card Fasilitator yang belum diisi.
 
-## Peta Stack & Status Card (2026-11-27)
+## Peta Stack & Status Card (2026-11-30)
 
-Legenda warna: **Hijau** = Merged ke `master` · **Biru** = PR Open (Ready) · **Ungu** = PR Draft / Hand-off · **Kuning** = Implemented lokal & lolos preflight (belum PR) · **Abu-abu** = Belum diimplementasi.
+Legenda warna: **Hijau** = Merged ke `master` · **Biru** = PR Open (Ready) · **Ungu** = PR Draft / Hand-off · **Oranye** = Branch sudah di-push, belum PR · **Kuning** = Lokal saja · **Abu-abu** = Belum diimplementasi.
 
 Buka versi interaktif (fullscreen / zoom bebas): [[Cycle 2 Stack Map.canvas]]
 
@@ -52,36 +52,36 @@ flowchart TD
     subgraph sg_done ["01. Email Autocomplete & 03. Map Facilitators"]
         pr6450["01: PR #6450 Email autocomplete (MERGED)"]:::merged
         pr6457["03: PR #6457 Facilitator roster (MERGED)"]:::merged
-        pr6458["03: PR #6458 Facilitator web (OPEN Conflict - Alfian)"]:::prDraft
+        pr6458["03: PR #6458 Facilitator web (MERGED)"]:::merged
     end
 
     subgraph sg_edit ["02. Ops Edits Participant (In progress)"]
-        editDom["PR #6534 participant-edit-domain (OPEN Ready)"]:::prOpen
-        editWeb["participant-edit (Lokal preflight)"]:::localDone
+        editDom["PR #6534 participant-edit-domain (MERGED)"]:::merged
+        editWeb["participant-edit (Pushed, belum PR)"]:::pushed
     end
 
     subgraph sg_dropout ["09. Ops Withdraws / Terminates Bulk (In progress)"]
-        dropDom["PR #6535 participant-dropout-domain (OPEN Ready)"]:::prOpen
-        dropWeb["participant-dropout (Lokal preflight)"]:::localDone
+        dropDom["PR #6535 participant-dropout-domain (OPEN)"]:::prOpen
+        dropWeb["participant-dropout (Pushed, belum PR)"]:::pushed
     end
 
     subgraph sg_cp ["05. Course Progress & 04. Progress Status (In progress)"]
         lp1a["1a: PR #6494 LP create domain (MERGED)"]:::merged
-        lp1b["1b: PR #6495 LP create web (OPEN Ready)"]:::prOpen
-        lp3a["3a: PR #6500 Auto-enroll LP domain (DRAFT)"]:::prDraft
-        lp4a["4a: auto-enroll-storage + backfill (Lokal preflight)"]:::localDone
-        lp3c["3c: manual add LP domain (Lokal preflight)"]:::localDone
-        lp4c["4c: manual add LP web (Lokal preflight)"]:::localDone
-        lp3d["3d: CSV import LP domain (Lokal preflight)"]:::localDone
-        lp4d["4d: CSV import LP web (Lokal preflight)"]:::localDone
-        cp5["5: campaign-course-progress (Lokal preflight)"]:::localDone
-        cp6["6: campaign-course-progress-view (Lokal preflight)"]:::localDone
-        ps8["8: Card 04 progress-status-view (Lokal preflight)"]:::localDone
+        lp1b["1b: PR #6495 LP create web (MERGED)"]:::merged
+        lp3a["3a: PR #6500 Auto-enroll LP domain (OPEN)"]:::prOpen
+        lp4a["4a: auto-enroll-storage + backfill (Pushed, belum PR)"]:::pushed
+        lp3c["3c: manual add LP domain (Pushed, belum PR)"]:::pushed
+        lp4c["4c: manual add LP web (Pushed, belum PR)"]:::pushed
+        lp3d["3d: CSV import LP domain (Pushed, belum PR)"]:::pushed
+        lp4d["4d: CSV import LP web (Pushed, belum PR)"]:::pushed
+        cp5["5: campaign-course-progress (Pushed, belum PR)"]:::pushed
+        cp6["6: campaign-course-progress-view (Pushed, belum PR)"]:::pushed
+        ps8["8: Card 04 progress-status-view (Pushed, belum PR)"]:::pushed
 
-        lp2a["2a: PR #6501 LP update domain (DRAFT)"]:::prDraft
-        lp2c["2c: PR #6502 LP removal domain (DRAFT)"]:::prDraft
-        lp2b["2b: LP update web (Lokal preflight)"]:::localDone
-        lp2d["2d: LP removal web (Lokal preflight)"]:::localDone
+        lp2a["2a: PR #6501 LP update domain (OPEN)"]:::prOpen
+        lp2c["2c: PR #6502 LP removal domain (OPEN)"]:::prOpen
+        lp2b["2b: LP update web (Lokal, perlu porting UI)"]:::localDone
+        lp2d["2d: LP removal web (Lokal, perlu porting UI)"]:::localDone
     end
 
     subgraph sg_todo ["Belum Diimplementasi"]
@@ -128,6 +128,7 @@ flowchart TD
     classDef merged fill:#166534,stroke:#22c55e,color:#ffffff
     classDef prOpen fill:#1d4ed8,stroke:#60a5fa,color:#ffffff
     classDef prDraft fill:#5b21b6,stroke:#a78bfa,color:#ffffff
+    classDef pushed fill:#c2410c,stroke:#fb923c,color:#ffffff
     classDef localDone fill:#a16207,stroke:#facc15,color:#ffffff
     classDef notStarted fill:#374151,stroke:#9ca3af,color:#f3f4f6
 ```

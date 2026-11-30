@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10411894512
 sp: "2"
-status: "PR #6457 merged, lanjutan PR #6458 akan dikerjakan Alfian"
+status: "PR #6457 dan #6458 merged (2026-11-30); mapping lanjutan oleh Alfian"
 pr:
   - 6457
   - 6458

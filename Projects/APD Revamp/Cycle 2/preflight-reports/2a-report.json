@@ -1,20 +1,20 @@
 {
   "schema_version": 3,
   "snapshot": {
-    "base_ref": "feature/apd/campaign-learning-path-creation",
-    "base_sha": "8ba5aa4986a125c9edc3cca3dca8506da9419f68",
-    "merge_base": "8ba5aa4986a125c9edc3cca3dca8506da9419f68",
-    "head_sha": "efee467a87aca60c8c427bfc14de9aa251f71d12",
-    "diff_sha256": "953ba12b5c77d602970bf03b1308cdf2bb576c112d08d53af4b854c12302230c",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/master",
+    "base_sha": "17cbba6c537ff5547521b983c22791b849b80d0a",
+    "merge_base": "17cbba6c537ff5547521b983c22791b849b80d0a",
+    "head_sha": "10493816b0e9e2362d01924da7b5400c24fb62e0",
+    "diff_sha256": "636d050f29281cd9458b368a202bdf21a1714cb61933cf8dc3961e65f548b29b",
+    "policy_sha256": "ead232d9a585c1f09f58d4a66f233897f2ba6aa359c4573f0c813f6c86a2a696"
   },
   "review_snapshot": {
-    "base_ref": "feature/apd/campaign-learning-path-creation",
-    "base_sha": "8ba5aa4986a125c9edc3cca3dca8506da9419f68",
-    "merge_base": "8ba5aa4986a125c9edc3cca3dca8506da9419f68",
-    "head_sha": "efee467a87aca60c8c427bfc14de9aa251f71d12",
-    "diff_sha256": "953ba12b5c77d602970bf03b1308cdf2bb576c112d08d53af4b854c12302230c",
-    "policy_sha256": "bc347e2a69827e8b6b21839fa418772cc2abb372c62b1fe89b9b1d635eccde5a"
+    "base_ref": "origin/master",
+    "base_sha": "17cbba6c537ff5547521b983c22791b849b80d0a",
+    "merge_base": "17cbba6c537ff5547521b983c22791b849b80d0a",
+    "head_sha": "10493816b0e9e2362d01924da7b5400c24fb62e0",
+    "diff_sha256": "636d050f29281cd9458b368a202bdf21a1714cb61933cf8dc3961e65f548b29b",
+    "policy_sha256": "ead232d9a585c1f09f58d4a66f233897f2ba6aa359c4573f0c813f6c86a2a696"
   },
   "context": {
     "changes": [
@@ -71,24 +71,24 @@
   ],
   "harness": {
     "name": "claude-code",
-    "version": "2.1.329"
+    "version": "2.1.332"
   },
   "reviews": [
     {
       "role": "rules",
       "status": "completed",
-      "head_sha": "efee467a87aca60c8c427bfc14de9aa251f71d12",
-      "started_at": "2026-11-24T08:54:30+07:00",
+      "head_sha": "10493816b0e9e2362d01924da7b5400c24fb62e0",
+      "started_at": "2026-11-30T10:07:55+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-rules subagent (background run launched after 08:54:30); reviewed diff artifact for all 9 changed paths plus the gateway file and creation aggregate; findings: none"
+      "evidence": "Claude Code pr-rules subagent (background run launched 2026-11-30T10:07:55+07:00); reviewed full diff artifact covering all 9 changed paths; surrounding unchanged code read from the working tree because the agent toolset had no shell for git show; findings: none"
     },
     {
       "role": "simplicity",
       "status": "completed",
-      "head_sha": "efee467a87aca60c8c427bfc14de9aa251f71d12",
-      "started_at": "2026-11-24T08:54:30+07:00",
+      "head_sha": "10493816b0e9e2362d01924da7b5400c24fb62e0",
+      "started_at": "2026-11-30T10:07:55+07:00",
       "model": "claude-opus-5-5",
-      "evidence": "Claude Code pr-simplicity subagent (background run launched after 08:54:30); reviewed diff artifact for all 9 changed paths plus the creation aggregate; findings: none"
+      "evidence": "Claude Code pr-simplicity subagent (background run launched 2026-11-30T10:07:55+07:00); reviewed full diff artifact covering all 9 changed paths; surrounding unchanged code read from the working tree because the agent toolset had no shell for git show; findings: none"
     }
   ],
   "findings": [],
@@ -96,23 +96,23 @@
     {
       "name": "diff",
       "status": "passed",
-      "command": "git diff --check feature/apd/campaign-learning-path-creation...HEAD",
-      "head_sha": "efee467a87aca60c8c427bfc14de9aa251f71d12",
+      "command": "git diff --check origin/master...HEAD",
+      "head_sha": "10493816b0e9e2362d01924da7b5400c24fb62e0",
       "evidence": "exit 0"
     },
     {
       "name": "psalm",
       "status": "passed",
-      "command": "deck ai:psalm <9 changed PHP files>",
-      "head_sha": "efee467a87aca60c8c427bfc14de9aa251f71d12",
+      "command": "deck ai:psalm <changed non-test PHP files>",
+      "head_sha": "10493816b0e9e2362d01924da7b5400c24fb62e0",
       "evidence": "exit 0, no issues"
     },
     {
       "name": "tests",
       "status": "passed",
-      "command": "deck ai:test --filter='CampaignLearningPath(Creation|Update)Test' --testsuite=unit",
-      "head_sha": "efee467a87aca60c8c427bfc14de9aa251f71d12",
-      "evidence": "25 tests, 82 assertions, OK (PHPUnit deprecation notices only)"
+      "command": "deck ai:test --filter='CampaignLearningPathUpdateTest' --testsuite=unit",
+      "head_sha": "10493816b0e9e2362d01924da7b5400c24fb62e0",
+      "evidence": "exit 0, Tests: 14, Assertions: 46"
     }
   ],
   "risk": {
@@ -125,9 +125,9 @@
   },
   "acknowledgement": {
     "actor": "krisnasantosa15",
-    "head_sha": "efee467a87aca60c8c427bfc14de9aa251f71d12",
-    "report_sha256": "88f7d2d9da65c1b5e9c03d81dc75a53f9e357bd7fcd320ccd3f330586a14ecf5",
-    "statement": "Ya, ack ketiganya",
-    "timestamp": "2026-11-24T09:59:04Z"
+    "head_sha": "10493816b0e9e2362d01924da7b5400c24fb62e0",
+    "report_sha256": "0dda224018e9d65a601182b545ec91a44eb30dc262c1c949e772483ecb5f0447",
+    "statement": "kalo butuh ack saya ack manapun itu karena sudah lolos preflight juga",
+    "timestamp": "2026-11-30T03:10:18Z"
   }
 }

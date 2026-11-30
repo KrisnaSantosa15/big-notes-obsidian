@@ -1,67 +1,526 @@
 {
-	"nodes":[
-		{"id":"sg_cp","type":"group","x":1650,"y":0,"width":980,"height":1620,"label":"05. Course Progress & 04. Progress Status (In progress)"},
-		{"id":"sg_todo","type":"group","x":0,"y":630,"width":490,"height":560,"label":"Belum Diimplementasi"},
-		{"id":"sg_done","type":"group","x":0,"y":0,"width":490,"height":550,"label":"01. Email Autocomplete & 03. Map Facilitators"},
-		{"id":"sg_dropout","type":"group","x":1100,"y":0,"width":490,"height":360,"label":"09. Ops Withdraws / Terminates Bulk (In progress)"},
-		{"id":"sg_edit","type":"group","x":550,"y":0,"width":490,"height":360,"label":"02. Ops Edits Participant (In progress)"},
-		{"id":"legend","type":"text","text":"## Peta Stack & Status Cycle 2 (2026-11-30)\n- **Hijau**: Merged ke `master`\n- **Cyan**: PR Open\n- **Ungu**: PR Draft\n- **Oranye**: Branch sudah di-push, belum PR\n- **Kuning**: Lokal saja, belum di-push\n- **Abu-abu**: Belum diimplementasi\n\nNama branch tanpa prefix `feature/apd/`.","x":0,"y":-380,"width":620,"height":300,"color":"6"},
-		{"id":"master","type":"text","text":"### `master`","x":1235,"y":-150,"width":160,"height":60},
-		{"id":"pr6450","type":"text","text":"**01: PR #6450** (MERGED)\n`participant-email-autocomplete`\nEmail autocomplete\n[[01-email-autocomplete]]","x":20,"y":30,"width":450,"height":140,"color":"4"},
-		{"id":"pr6457","type":"text","text":"**03: PR #6457** (MERGED)\n`facilitator-group-roster`\nFacilitator group roster\n[[03-map-facilitators]]","x":20,"y":200,"width":450,"height":140,"color":"4"},
-		{"id":"pr6458","type":"text","text":"**03: PR #6458** (OPEN, tunggu review)\n`facilitator-group-mapping-web`\nFacilitator group web. PR milik Krisna, mapping lanjutan oleh Alfian\n[[03-map-facilitators]]","x":20,"y":370,"width":450,"height":160,"color":"5"},
-		{"id":"editDom","type":"text","text":"**02: PR #6534** (OPEN, tunggu review)\n`participant-edit-domain`\nParticipant update domain\n[[02-ops-edits-participant]]","x":570,"y":30,"width":450,"height":140,"color":"5"},
-		{"id":"editWeb","type":"text","text":"**02: participant edit web**\n`participant-edit`\nPushed, belum PR (tunggu #6534)\n[[02-ops-edits-participant]]","x":570,"y":200,"width":450,"height":140,"color":"2"},
-		{"id":"dropDom","type":"text","text":"**09: PR #6535** (OPEN, tunggu review)\n`participant-dropout-domain`\nParticipant dropout domain\n[[09-ops-withdraws-terminates-participants]]","x":1120,"y":30,"width":450,"height":140,"color":"5"},
-		{"id":"dropWeb","type":"text","text":"**09: participant dropout web**\n`participant-dropout`\nPushed, belum PR (tunggu #6535)\n[[09-ops-withdraws-terminates-participants]]","x":1120,"y":200,"width":450,"height":140,"color":"2"},
-		{"id":"lp1a","type":"text","text":"**1a: PR #6494** (MERGED)\n`campaign-learning-path-domain`\nLP create domain\n[[05-course-progress]]","x":1670,"y":30,"width":450,"height":140,"color":"4"},
-		{"id":"lp1b","type":"text","text":"**1b: PR #6495** (OPEN, lgtm Hasbi, tunggu approval)\n`campaign-learning-path-creation`\nLP create web + UI","x":1670,"y":200,"width":450,"height":110,"color":"5"},
-		{"id":"lp3a","type":"text","text":"**3a: PR #6500** (DRAFT)\n`participant-learning-path-auto-enroll`\nAuto-enroll LP domain","x":1670,"y":340,"width":450,"height":110,"color":"6"},
-		{"id":"lp4a","type":"text","text":"**4a: auto-enroll storage + backfill**\n`participant-learning-path-auto-enroll-storage`\nPushed, belum PR","x":1670,"y":480,"width":450,"height":110,"color":"2"},
-		{"id":"lp3c","type":"text","text":"**3c: manual add LP domain**\n`participant-learning-path-creation-domain`\nPushed, belum PR","x":1670,"y":620,"width":450,"height":110,"color":"2"},
-		{"id":"lp4c","type":"text","text":"**4c: manual add LP web**\n`participant-learning-path-creation`\nPushed, belum PR","x":1670,"y":760,"width":450,"height":110,"color":"2"},
-		{"id":"lp3d","type":"text","text":"**3d: CSV import LP domain**\n`participant-learning-path-import-domain`\nPushed, belum PR","x":1670,"y":900,"width":450,"height":110,"color":"2"},
-		{"id":"lp4d","type":"text","text":"**4d: CSV import LP web**\n`participant-learning-path-import`\nPushed, belum PR","x":1670,"y":1040,"width":450,"height":110,"color":"2"},
-		{"id":"cp5","type":"text","text":"**5: course progress gateway**\n`campaign-course-progress`\nPushed, belum PR","x":1670,"y":1180,"width":450,"height":110,"color":"2"},
-		{"id":"cp6","type":"text","text":"**6: course progress view**\n`campaign-course-progress-view`\nPushed, belum PR","x":1670,"y":1320,"width":450,"height":110,"color":"2"},
-		{"id":"ps8","type":"text","text":"**8: Card 04 progress status view**\n`campaign-progress-status-view`\nVerdict AS/IS/LB/NSA. Pushed, belum PR\n[[04-progress-status]]","x":1670,"y":1460,"width":450,"height":140,"color":"2"},
-		{"id":"catAuto","type":"text","text":"**Auto-enroll registration category** (3 SP)\nBelum dikerjakan (Exploring, Krisna)","x":20,"y":660,"width":450,"height":90,"color":"#4b5563"},
-		{"id":"adminLinks","type":"text","text":"**06: Admin important links** (4 SP)\nBelum dikerjakan (Unassigned)\n[[06-admin-important-links]]","x":20,"y":780,"width":450,"height":110,"color":"#4b5563"},
-		{"id":"studLinks","type":"text","text":"**07: Students important links** (2 SP)\nBelum dikerjakan (Unassigned)\n[[07-students-important-links]]","x":20,"y":920,"width":450,"height":110,"color":"#4b5563"},
-		{"id":"facilProg","type":"text","text":"**08: Facilitator see progress** (2 SP)\nHold tunggu dependensi (Unassigned)\n[[08-facilitator-progress]]","x":20,"y":1060,"width":450,"height":110,"color":"#4b5563"},
-		{"id":"lp2a","type":"text","text":"**2a: PR #6501** (DRAFT)\n`campaign-learning-path-update-domain`\nLP update domain","x":2160,"y":140,"width":450,"height":110,"color":"6"},
-		{"id":"lp2c","type":"text","text":"**2c: PR #6502** (DRAFT)\n`campaign-learning-path-removal-domain`\nLP removal domain","x":2160,"y":280,"width":450,"height":110,"color":"6"},
-		{"id":"lp2b","type":"text","text":"**2b: LP update web**\n`campaign-learning-path-update`\nLokal, belum di-rebase. Perlu porting UI ke components/ baru","x":2160,"y":460,"width":450,"height":140,"color":"3"},
-		{"id":"lp2d","type":"text","text":"**2d: LP removal web**\n`campaign-learning-path-removal`\nLokal, belum di-rebase. Perlu porting UI ke components/ baru","x":2160,"y":630,"width":450,"height":140,"color":"3"}
+	"nodes": [
+		{
+			"id": "sg_cp",
+			"type": "group",
+			"x": 1650,
+			"y": 0,
+			"width": 980,
+			"height": 1620,
+			"label": "05. Course Progress & 04. Progress Status (In progress)"
+		},
+		{
+			"id": "sg_todo",
+			"type": "group",
+			"x": 0,
+			"y": 610,
+			"width": 490,
+			"height": 560,
+			"label": "Belum Diimplementasi"
+		},
+		{
+			"id": "sg_done",
+			"type": "group",
+			"x": 0,
+			"y": 0,
+			"width": 490,
+			"height": 530,
+			"label": "01. Email Autocomplete & 03. Map Facilitators"
+		},
+		{
+			"id": "sg_dropout",
+			"type": "group",
+			"x": 1100,
+			"y": 0,
+			"width": 490,
+			"height": 360,
+			"label": "09. Ops Withdraws / Terminates Bulk (In progress)"
+		},
+		{
+			"id": "sg_edit",
+			"type": "group",
+			"x": 550,
+			"y": 0,
+			"width": 490,
+			"height": 380,
+			"label": "02. Ops Edits Participant (In progress)"
+		},
+		{
+			"id": "legend",
+			"type": "text",
+			"text": "## Peta Stack & Status Cycle 2 (2026-11-30, siang)\n- **Hijau**: Merged ke `master`\n- **Cyan**: PR Open\n- **Ungu**: PR Draft\n- **Oranye**: Branch sudah di-push, belum PR\n- **Kuning**: Lokal saja, belum di-push\n- **Abu-abu**: Belum diimplementasi\n\nNama branch tanpa prefix `feature/apd/`.",
+			"x": 0,
+			"y": -380,
+			"width": 620,
+			"height": 300,
+			"color": "6"
+		},
+		{
+			"id": "master",
+			"type": "text",
+			"text": "### `master`",
+			"x": 1235,
+			"y": -150,
+			"width": 160,
+			"height": 60
+		},
+		{
+			"id": "pr6450",
+			"type": "text",
+			"text": "**01: PR #6450** (MERGED)\n`participant-email-autocomplete`\nEmail autocomplete\n[[01-email-autocomplete]]",
+			"x": 20,
+			"y": 30,
+			"width": 450,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "pr6457",
+			"type": "text",
+			"text": "**03: PR #6457** (MERGED)\n`facilitator-group-roster`\nFacilitator group roster\n[[03-map-facilitators]]",
+			"x": 20,
+			"y": 200,
+			"width": 450,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "pr6458",
+			"type": "text",
+			"text": "**03: PR #6458** (MERGED)\n`facilitator-group-mapping-web`\nFacilitator group web. Mapping lanjutan oleh Alfian\n[[03-map-facilitators]]",
+			"x": 20,
+			"y": 370,
+			"width": 450,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "editDom",
+			"type": "text",
+			"text": "**02: PR #6534** (MERGED)\n`participant-edit-domain`\nParticipant update domain\n[[02-ops-edits-participant]]",
+			"x": 570,
+			"y": 30,
+			"width": 450,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "editWeb",
+			"type": "text",
+			"text": "**02: participant edit web**\n`participant-edit`\nPushed, belum PR (base sudah merged, butuh risk Krisna)\n[[02-ops-edits-participant]]",
+			"x": 570,
+			"y": 200,
+			"width": 450,
+			"height": 160,
+			"color": "2"
+		},
+		{
+			"id": "dropDom",
+			"type": "text",
+			"text": "**09: PR #6535** (OPEN, tunggu review)\n`participant-dropout-domain`\nParticipant dropout domain\n[[09-ops-withdraws-terminates-participants]]",
+			"x": 1120,
+			"y": 30,
+			"width": 450,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "dropWeb",
+			"type": "text",
+			"text": "**09: participant dropout web**\n`participant-dropout`\nPushed, belum PR (tunggu #6535)\n[[09-ops-withdraws-terminates-participants]]",
+			"x": 1120,
+			"y": 200,
+			"width": 450,
+			"height": 140,
+			"color": "2"
+		},
+		{
+			"id": "lp1a",
+			"type": "text",
+			"text": "**1a: PR #6494** (MERGED)\n`campaign-learning-path-domain`\nLP create domain\n[[05-course-progress]]",
+			"x": 1670,
+			"y": 30,
+			"width": 450,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "lp1b",
+			"type": "text",
+			"text": "**1b: PR #6495** (MERGED)\n`campaign-learning-path-creation`\nLP create web + UI",
+			"x": 1670,
+			"y": 200,
+			"width": 450,
+			"height": 110,
+			"color": "4"
+		},
+		{
+			"id": "lp3a",
+			"type": "text",
+			"text": "**3a: PR #6500** (OPEN, tunggu review)\n`participant-learning-path-auto-enroll`\nAuto-enroll LP domain",
+			"x": 1670,
+			"y": 340,
+			"width": 450,
+			"height": 110,
+			"color": "5"
+		},
+		{
+			"id": "lp4a",
+			"type": "text",
+			"text": "**4a: auto-enroll storage + backfill**\n`participant-learning-path-auto-enroll-storage`\nPushed, belum PR",
+			"x": 1670,
+			"y": 480,
+			"width": 450,
+			"height": 110,
+			"color": "2"
+		},
+		{
+			"id": "lp3c",
+			"type": "text",
+			"text": "**3c: manual add LP domain**\n`participant-learning-path-creation-domain`\nPushed, belum PR",
+			"x": 1670,
+			"y": 620,
+			"width": 450,
+			"height": 110,
+			"color": "2"
+		},
+		{
+			"id": "lp4c",
+			"type": "text",
+			"text": "**4c: manual add LP web**\n`participant-learning-path-creation`\nPushed, belum PR",
+			"x": 1670,
+			"y": 760,
+			"width": 450,
+			"height": 110,
+			"color": "2"
+		},
+		{
+			"id": "lp3d",
+			"type": "text",
+			"text": "**3d: CSV import LP domain**\n`participant-learning-path-import-domain`\nPushed, belum PR",
+			"x": 1670,
+			"y": 900,
+			"width": 450,
+			"height": 110,
+			"color": "2"
+		},
+		{
+			"id": "lp4d",
+			"type": "text",
+			"text": "**4d: CSV import LP web**\n`participant-learning-path-import`\nPushed, belum PR",
+			"x": 1670,
+			"y": 1040,
+			"width": 450,
+			"height": 110,
+			"color": "2"
+		},
+		{
+			"id": "cp5",
+			"type": "text",
+			"text": "**5: course progress gateway**\n`campaign-course-progress`\nPushed, belum PR",
+			"x": 1670,
+			"y": 1180,
+			"width": 450,
+			"height": 110,
+			"color": "2"
+		},
+		{
+			"id": "cp6",
+			"type": "text",
+			"text": "**6: course progress view**\n`campaign-course-progress-view`\nPushed, belum PR",
+			"x": 1670,
+			"y": 1320,
+			"width": 450,
+			"height": 110,
+			"color": "2"
+		},
+		{
+			"id": "ps8",
+			"type": "text",
+			"text": "**8: Card 04 progress status view**\n`campaign-progress-status-view`\nVerdict AS/IS/LB/NSA. Pushed, belum PR\n[[04-progress-status]]",
+			"x": 1670,
+			"y": 1460,
+			"width": 450,
+			"height": 140,
+			"color": "2"
+		},
+		{
+			"id": "catAuto",
+			"type": "text",
+			"text": "**Auto-enroll registration category** (3 SP)\nBelum dikerjakan (Exploring, Krisna)",
+			"x": 20,
+			"y": 640,
+			"width": 450,
+			"height": 90,
+			"color": "#4b5563"
+		},
+		{
+			"id": "adminLinks",
+			"type": "text",
+			"text": "**06: Admin important links** (4 SP)\nBelum dikerjakan (Unassigned)\n[[06-admin-important-links]]",
+			"x": 20,
+			"y": 760,
+			"width": 450,
+			"height": 110,
+			"color": "#4b5563"
+		},
+		{
+			"id": "studLinks",
+			"type": "text",
+			"text": "**07: Students important links** (2 SP)\nBelum dikerjakan (Unassigned)\n[[07-students-important-links]]",
+			"x": 20,
+			"y": 900,
+			"width": 450,
+			"height": 110,
+			"color": "#4b5563"
+		},
+		{
+			"id": "facilProg",
+			"type": "text",
+			"text": "**08: Facilitator see progress** (2 SP)\nHold tunggu dependensi (Unassigned)\n[[08-facilitator-progress]]",
+			"x": 20,
+			"y": 1040,
+			"width": 450,
+			"height": 110,
+			"color": "#4b5563"
+		},
+		{
+			"id": "lp2a",
+			"type": "text",
+			"text": "**2a: PR #6501** (OPEN, tunggu review)\n`campaign-learning-path-update-domain`\nLP update domain",
+			"x": 2160,
+			"y": 140,
+			"width": 450,
+			"height": 110,
+			"color": "5"
+		},
+		{
+			"id": "lp2c",
+			"type": "text",
+			"text": "**2c: PR #6502** (OPEN, tunggu review)\n`campaign-learning-path-removal-domain`\nLP removal domain",
+			"x": 2160,
+			"y": 280,
+			"width": 450,
+			"height": 110,
+			"color": "5"
+		},
+		{
+			"id": "lp2b",
+			"type": "text",
+			"text": "**2b: LP update web**\n`campaign-learning-path-update`\nLokal, belum di-rebase. Perlu porting UI ke components/ baru",
+			"x": 2160,
+			"y": 460,
+			"width": 450,
+			"height": 140,
+			"color": "3"
+		},
+		{
+			"id": "lp2d",
+			"type": "text",
+			"text": "**2d: LP removal web**\n`campaign-learning-path-removal`\nLokal, belum di-rebase. Perlu porting UI ke components/ baru",
+			"x": 2160,
+			"y": 630,
+			"width": 450,
+			"height": 140,
+			"color": "3"
+		}
 	],
-	"edges":[
-		{"id":"e1","fromNode":"master","fromSide":"bottom","toNode":"pr6450","toSide":"top"},
-		{"id":"e2","fromNode":"master","fromSide":"bottom","toNode":"pr6457","toSide":"top"},
-		{"id":"e3","fromNode":"pr6457","fromSide":"bottom","toNode":"pr6458","toSide":"top"},
-		{"id":"e4","fromNode":"master","fromSide":"bottom","toNode":"editDom","toSide":"top"},
-		{"id":"e5","fromNode":"editDom","fromSide":"bottom","toNode":"editWeb","toSide":"top"},
-		{"id":"e6","fromNode":"master","fromSide":"bottom","toNode":"dropDom","toSide":"top"},
-		{"id":"e7","fromNode":"dropDom","fromSide":"bottom","toNode":"dropWeb","toSide":"top"},
-		{"id":"e8","fromNode":"master","fromSide":"bottom","toNode":"lp1a","toSide":"top"},
-		{"id":"e9","fromNode":"lp1a","fromSide":"bottom","toNode":"lp1b","toSide":"top"},
-		{"id":"e10","fromNode":"lp1b","fromSide":"bottom","toNode":"lp3a","toSide":"top"},
-		{"id":"e11","fromNode":"lp3a","fromSide":"bottom","toNode":"lp4a","toSide":"top"},
-		{"id":"e12","fromNode":"lp4a","fromSide":"bottom","toNode":"lp3c","toSide":"top"},
-		{"id":"e13","fromNode":"lp3c","fromSide":"bottom","toNode":"lp4c","toSide":"top"},
-		{"id":"e14","fromNode":"lp4c","fromSide":"bottom","toNode":"lp3d","toSide":"top"},
-		{"id":"e15","fromNode":"lp3d","fromSide":"bottom","toNode":"lp4d","toSide":"top"},
-		{"id":"e16","fromNode":"lp4d","fromSide":"bottom","toNode":"cp5","toSide":"top"},
-		{"id":"e17","fromNode":"cp5","fromSide":"bottom","toNode":"cp6","toSide":"top"},
-		{"id":"e18","fromNode":"cp6","fromSide":"bottom","toNode":"ps8","toSide":"top"},
-		{"id":"e19","fromNode":"lp1b","fromSide":"right","toNode":"lp2a","toSide":"left"},
-		{"id":"e20","fromNode":"lp1b","fromSide":"right","toNode":"lp2c","toSide":"left"},
-		{"id":"e21","fromNode":"lp4a","fromSide":"right","toNode":"lp2b","toSide":"left"},
-		{"id":"e22","fromNode":"lp2a","fromSide":"bottom","toNode":"lp2b","toSide":"top"},
-		{"id":"e23","fromNode":"lp2b","fromSide":"bottom","toNode":"lp2d","toSide":"top"},
-		{"id":"e24","fromNode":"lp2c","fromSide":"right","toNode":"lp2d","toSide":"right"},
-		{"id":"e25","fromNode":"adminLinks","fromSide":"bottom","toNode":"studLinks","toSide":"top"},
-		{"id":"e26","fromNode":"catAuto","fromSide":"right","toNode":"studLinks","toSide":"right"},
-		{"id":"e27","fromNode":"pr6458","fromSide":"bottom","toNode":"facilProg","toSide":"left"},
-		{"id":"46f092638c7fb3ab","fromNode":"ps8","fromSide":"left","toNode":"facilProg","toSide":"right"}
+	"edges": [
+		{
+			"id": "e1",
+			"fromNode": "master",
+			"fromSide": "bottom",
+			"toNode": "pr6450",
+			"toSide": "top"
+		},
+		{
+			"id": "e2",
+			"fromNode": "master",
+			"fromSide": "bottom",
+			"toNode": "pr6457",
+			"toSide": "top"
+		},
+		{
+			"id": "e3",
+			"fromNode": "pr6457",
+			"fromSide": "bottom",
+			"toNode": "pr6458",
+			"toSide": "top"
+		},
+		{
+			"id": "e4",
+			"fromNode": "master",
+			"fromSide": "bottom",
+			"toNode": "editDom",
+			"toSide": "top"
+		},
+		{
+			"id": "e5",
+			"fromNode": "editDom",
+			"fromSide": "bottom",
+			"toNode": "editWeb",
+			"toSide": "top"
+		},
+		{
+			"id": "e6",
+			"fromNode": "master",
+			"fromSide": "bottom",
+			"toNode": "dropDom",
+			"toSide": "top"
+		},
+		{
+			"id": "e7",
+			"fromNode": "dropDom",
+			"fromSide": "bottom",
+			"toNode": "dropWeb",
+			"toSide": "top"
+		},
+		{
+			"id": "e8",
+			"fromNode": "master",
+			"fromSide": "bottom",
+			"toNode": "lp1a",
+			"toSide": "top"
+		},
+		{
+			"id": "e9",
+			"fromNode": "lp1a",
+			"fromSide": "bottom",
+			"toNode": "lp1b",
+			"toSide": "top"
+		},
+		{
+			"id": "e10",
+			"fromNode": "lp1b",
+			"fromSide": "bottom",
+			"toNode": "lp3a",
+			"toSide": "top"
+		},
+		{
+			"id": "e11",
+			"fromNode": "lp3a",
+			"fromSide": "bottom",
+			"toNode": "lp4a",
+			"toSide": "top"
+		},
+		{
+			"id": "e12",
+			"fromNode": "lp4a",
+			"fromSide": "bottom",
+			"toNode": "lp3c",
+			"toSide": "top"
+		},
+		{
+			"id": "e13",
+			"fromNode": "lp3c",
+			"fromSide": "bottom",
+			"toNode": "lp4c",
+			"toSide": "top"
+		},
+		{
+			"id": "e14",
+			"fromNode": "lp4c",
+			"fromSide": "bottom",
+			"toNode": "lp3d",
+			"toSide": "top"
+		},
+		{
+			"id": "e15",
+			"fromNode": "lp3d",
+			"fromSide": "bottom",
+			"toNode": "lp4d",
+			"toSide": "top"
+		},
+		{
+			"id": "e16",
+			"fromNode": "lp4d",
+			"fromSide": "bottom",
+			"toNode": "cp5",
+			"toSide": "top"
+		},
+		{
+			"id": "e17",
+			"fromNode": "cp5",
+			"fromSide": "bottom",
+			"toNode": "cp6",
+			"toSide": "top"
+		},
+		{
+			"id": "e18",
+			"fromNode": "cp6",
+			"fromSide": "bottom",
+			"toNode": "ps8",
+			"toSide": "top"
+		},
+		{
+			"id": "e19",
+			"fromNode": "lp1b",
+			"fromSide": "right",
+			"toNode": "lp2a",
+			"toSide": "left"
+		},
+		{
+			"id": "e20",
+			"fromNode": "lp1b",
+			"fromSide": "right",
+			"toNode": "lp2c",
+			"toSide": "left"
+		},
+		{
+			"id": "e21",
+			"fromNode": "lp4a",
+			"fromSide": "right",
+			"toNode": "lp2b",
+			"toSide": "left"
+		},
+		{
+			"id": "e22",
+			"fromNode": "lp2a",
+			"fromSide": "bottom",
+			"toNode": "lp2b",
+			"toSide": "top"
+		},
+		{
+			"id": "e23",
+			"fromNode": "lp2b",
+			"fromSide": "bottom",
+			"toNode": "lp2d",
+			"toSide": "top"
+		},
+		{
+			"id": "e24",
+			"fromNode": "lp2c",
+			"fromSide": "right",
+			"toNode": "lp2d",
+			"toSide": "right"
+		},
+		{
+			"id": "e25",
+			"fromNode": "adminLinks",
+			"fromSide": "bottom",
+			"toNode": "studLinks",
+			"toSide": "top"
+		},
+		{
+			"id": "e26",
+			"fromNode": "catAuto",
+			"fromSide": "right",
+			"toNode": "studLinks",
+			"toSide": "right"
+		},
+		{
+			"id": "e27",
+			"fromNode": "pr6458",
+			"fromSide": "bottom",
+			"toNode": "facilProg",
+			"toSide": "left"
+		},
+		{
+			"id": "46f092638c7fb3ab",
+			"fromNode": "ps8",
+			"fromSide": "left",
+			"toNode": "facilProg",
+			"toSide": "right"
+		}
 	]
 }

@@ -17,15 +17,15 @@ Report asli disalin ke `preflight-reports/` di folder ini, karena salinan di `/t
 | PR | Branch | Base | HEAD final | Risiko | Temuan | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1a | `feature/apd/campaign-learning-path-domain` | `origin/master` | `00f8c2785b9` | medium | 1 diperbaiki | Ack 2026-11-24, PR [#6494](https://github.com/dicoding-dev/dicoding/pull/6494) |
-| 1b | `feature/apd/campaign-learning-path-creation` | 1a | `8ba5aa4986a` | medium | 6 diperbaiki, 1 ditutup | Ack 2026-11-24, PR draft [#6495](https://github.com/dicoding-dev/dicoding/pull/6495) |
-| 3a | `feature/apd/participant-learning-path-auto-enroll` | 1b | `f8c0cefe769` | low | 1 ditutup | Ack 2026-11-24, PR draft [#6500](https://github.com/dicoding-dev/dicoding/pull/6500) |
+| 1b | `feature/apd/campaign-learning-path-creation` | 1a | `8ba5aa4986a` | medium | 6 diperbaiki, 1 ditutup | Merged 2026-11-30, PR [#6495](https://github.com/dicoding-dev/dicoding/pull/6495) |
+| 3a | `feature/apd/participant-learning-path-auto-enroll` | `origin/master` | `2ffaee52b9c` | low | 0 | Preflight baru 2026-11-30 (base master), ack, PR [#6500](https://github.com/dicoding-dev/dicoding/pull/6500) open (ready) |
 | 4a + backfill | `feature/apd/participant-learning-path-auto-enroll-storage` | 3a | `d8cd70bbbbd` | medium | 2 ditutup | Valid, menunggu ack |
 | 3c | `feature/apd/participant-learning-path-creation-domain` | 4a | `f5a2fff749c` | low | 0 | Valid, menunggu ack |
 | 4c | `feature/apd/participant-learning-path-creation` | 3c | `65057e7eb60` | medium | 0 | Valid, menunggu ack |
 | 3d | `feature/apd/participant-learning-path-import-domain` | 4c | `864e0381db7` | low | 2 ditutup | Valid, menunggu ack |
 | 4d | `feature/apd/participant-learning-path-import` | 3d | `9596b200e52` | low | 0 | Valid, menunggu ack |
-| 2a | `feature/apd/campaign-learning-path-update-domain` | 1b | `efee467a87a` | medium | 0 | Ack 2026-11-24, PR draft [#6501](https://github.com/dicoding-dev/dicoding/pull/6501) |
-| 2c | `feature/apd/campaign-learning-path-removal-domain` | 1b | `4df7169fc0f` | medium | 1 ditutup | Ack 2026-11-24, PR draft [#6502](https://github.com/dicoding-dev/dicoding/pull/6502) |
+| 2a | `feature/apd/campaign-learning-path-update-domain` | `origin/master` | `10493816b0e` | medium | 0 | Preflight baru 2026-11-30 (base master), ack, PR [#6501](https://github.com/dicoding-dev/dicoding/pull/6501) open (ready) |
+| 2c | `feature/apd/campaign-learning-path-removal-domain` | `origin/master` | `9cb33f61817` | medium | 1 ditutup | Preflight baru 2026-11-30 (base master), ack, PR [#6502](https://github.com/dicoding-dev/dicoding/pull/6502) open (ready) |
 | 2b | `feature/apd/campaign-learning-path-update` | 4a (+ merge 2a) | `9c6520748ff` | low | 2 diperbaiki | Valid, menunggu ack |
 | 2d | `feature/apd/campaign-learning-path-removal` | 2b (+ merge 2c) | `152700c4a2b` | medium | 1 ditutup | Valid, menunggu ack |
 | 5 | `feature/apd/campaign-course-progress` | 4d | `46fc87d683f` | low | 1 ditutup | Valid, menunggu ack |
@@ -33,6 +33,8 @@ Report asli disalin ke `preflight-reports/` di folder ini, karena salinan di `/t
 | 8 | `feature/apd/campaign-progress-status-view` | 6 | `515000fdbf4` | medium | 3 diperbaiki, 2 ditutup | Valid, menunggu ack |
 
 PR stacked harus memakai `--base <branch di bawahnya>` di setiap perintah helper (`validate-risk`, `validate`, `digest`, `refresh`). Tanpa itu helper membandingkan ke `origin/master` dan melaporkan snapshot basi.
+
+> **2026-11-30:** semua branch di-rebase ke master. Report 4a, 3c, 4c, 3d, 4d, 2b, 2d, 5, 6, 8 tidak berlaku lagi karena riwayatnya ditulis ulang (helper: "Original review snapshot changed"). Branch-branch itu perlu preflight baru sebelum PR. Report 3a, 2a, 2c sudah diganti versi baru.
 
 ## Kapan preflight perlu diulang
 

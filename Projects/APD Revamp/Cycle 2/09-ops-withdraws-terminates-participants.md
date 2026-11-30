@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10545178127
 sp: "4"
-status: "PR #6535 (domain) open; PR web selesai lokal (menunggu ack & merge domain)"
+status: "PR #6535 (domain) open, tunggu review; branch web participant-dropout sudah di-push (rebase ke master 2026-11-30), PR setelah #6535 merged"
 pr:
   - 6535
 depends-on: []
