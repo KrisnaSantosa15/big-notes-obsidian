@@ -154,6 +154,8 @@ Semua card sekarang punya PR.
 
 Belum dikerjakan: card [3] Auto-enrolled students get their campaign category from their registration category (Exploring).
 
+**Keputusan card [3] (2026-11-30, Krisna): cocok persis, multi-select.** Data prod 1708, peserta yang submit cohort: `college_eligible` 2.863 (Mahasiswa, APD lama 2.886), `vhs_eligible` 640 (SMK, APD lama 641), `public` 98 + `college_ineligible` 9 + `vhs_ineligible` 1 = Guru SMK (108 dari 109 Guru SMK APD lama; 1 lewat manual). Aturan awalan `kunci_` di card lama salah untuk 10 Guru SMK yang `_ineligible`, jadi diganti: tiap kategori campaign bisa diberi beberapa nilai `scholarship_participants.category` (pilihan dari DB per program, tanpa `partial_submission`), satu nilai untuk satu kategori per campaign, sinkron dua arah seperti LP (listener saat enroll + backfill saat simpan, manual/CSV tidak ditimpa). Yang masuk auto-enroll hanya yang submit cohort form (offering ACCEPTED, sebelum deadline). AI Camp 2301 belum ada yang submit cohort. Card Basecamp sudah diperbarui.
+
 Perlu tindakan: #6551 dan #6552 sempat konflik dengan master (perlu merge master saat ada review). Staging (`feature/apd/staging`) ditunda: tertinggal 1893 commit dari master, perlu keputusan reset vs merge dan scope PR.
 
 ### Perubahan assignee (2026-11-17)

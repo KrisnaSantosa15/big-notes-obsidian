@@ -55,7 +55,7 @@ related:
 |---|---|
 | `id` | |
 | `user_id` | FK `users` |
-| `delta` | `TINYINT` bertanda |
+| `quota_change` | `TINYINT` bertanda, jumlah perubahan kuota (PRD US-1.3) |
 | `source` | `xp_reward` / `usage` / `admin` |
 | `quota_after` | |
 | `admin_id` | nullable, wajib untuk `admin` |
@@ -160,6 +160,8 @@ Aturan: **satu PR, satu aggregate** (keputusan 2026-11-20, agar mudah direview).
 | Fase 2 | | | Event tracking (recover/reset/expire), toast refill dan konfirmasi (US-3.2 sampai 3.4) |
 
 Flag `daily_streak_recovery` tetap mati sampai minimal PR 1 sampai 4 dan UI modal merge. `DailyStreakRecovery` tanpa penjaga `DailyStreakCheckIn` membuat streak bisa tersambung gratis.
+
+Status implementasi per PR: [[Implementation Progress]] · peta stack: [[Daily Streak Recovery Stack Map.canvas]]
 
 ## 8. Risiko yang perlu dicek sebelum PR2
 
