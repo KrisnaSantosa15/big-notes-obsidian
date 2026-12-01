@@ -63,6 +63,22 @@ Flag `daily_streak_recovery` tetap mati sampai PR 1 sampai 4 dan modal UI merge.
 - 404 untuk user tanpa baris streak memakai pesan teknis bahasa Inggris dari `ObjectNotFoundException`.
 - Sebutan `delta` di Technical Design §3 (`correct(int $delta, ...)`) dan ADR-005 belum diganti.
 
+## Nasib daily streak lama (dicatat 2026-12-01)
+
+Daily streak lama tidak punya lapisan domain. Semua aturan ada di `DailyStreaksGateway` (`Infrastructure/StorageGateways/Journeys`), kecuali `StreakGapPolicy` (`DomainServices/DailyStreak`). Recovery memindahkan sisi tulis ke aggregate di `Dicoding/Domain/DailyStreak` yang menulis lewat `DailyStreakRecoveryGateway`. Sisi baca tetap di gateway lama.
+
+| Bagian lama | Nasib | Kapan |
+|---|---|---|
+| `DailyStreaksGateway::increaseStreak()` (+ `getProcessedDailyStreakData`, `reset`, `create`) | Diganti `DailyStreakIncrease` lewat Specification. 3 listener (`DeveloperJourneyTutorialWasCompleted`, `DeveloperJourneySubmissionWasSubmitted`, `MultipleChoiceQuestionWasCompleted`) dialihkan, lalu method lama dihapus | PR 4 (atau PR pembersihan, belum diputuskan) |
+| `StreakGapPolicy` + `EXEMPT_DATES` | Tidak dipakai lagi, diganti `MissedDayService` + hari terlindungi. Pengecualian insiden 2026-10-21 tidak berpengaruh karena jarak sejauh itu pasti Expired | Dihapus bersama baris di atas |
+| Session flash `show-streaks-modal` | Pindah dari gateway ke listener, perilaku modal "streak bertambah" tetap | PR 4 |
+| `DailyStreaksGateway::get()` | Tetap dipakai tampilan (`ClassroomTutorialExtras`, `DailyStreakShowAction`, `ShowUserStatsAction`, `StudentProfileFactory`, `StudentDashboardShellVM`). Setelah PR 8, streak Expired sudah di-reset saat halaman dibuka, jadi tampilan tidak lagi menunjukkan streak lama yang sudah putus | Tetap |
+| `getStreakLeaderboard()` | Tetap. Memakai `max_streak`, yang tidak berubah oleh recovery atau reset | Tetap |
+| Tabel `daily_streaks` | Tetap, ditambah kolom `recovery_quota` (PR 2), `recovery_xp` (PR 6), `has_unseen_reset_notice` (PR 8) | PR 2, 6, 8 |
+| Kalender streak (`normalizeDailyStreak` di frontend dan widget Blade) | Diubah. Sekarang menganggap hari aktif selalu berurutan; setelah recovery hari terlindungi perlu penanda berbeda dari data backend | PR UI (9+) |
+
+Hasil akhir: `DailyStreaksGateway` menyusut jadi gateway baca (tampilan dan leaderboard). Aturan yang mengubah streak (tambah, pulihkan, reset, kedaluwarsa) ada di domain.
+
 ## Langkah berikutnya
 
 1. Preflight + buka PR 1 (base `master`). Risk assessment ditulis Krisna.
