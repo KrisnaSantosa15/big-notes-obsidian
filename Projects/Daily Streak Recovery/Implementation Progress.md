@@ -23,8 +23,8 @@ Buka versi interaktif: [[Daily Streak Recovery Stack Map.canvas]]
 |---|---|---|---|---|
 | 1 | `DailyStreakRecovery` Domain | `feature/daily-streak-recovery/recovery-domain` | Lokal, belum push | 5 commit. `MissedDayService`, `DailyStreakStatus`, `StreakDays`, aggregate recover/reset, repository, gateway berisi stub TODO, translasi error |
 | 2 | `DailyStreakRecovery` Infra + Web | `feature/daily-streak-recovery/recovery-infra` (di atas PR 1) | Lokal, belum push | 9 commit. Lihat [PR 2](#pr-2-infra--web-2026-12-01) |
-| 3 | `DailyStreakCheckIn` Domain | | Belum | Base PR 1 |
-| 4 | `DailyStreakCheckIn` Infra | | Belum | Butuh PR 2 + PR 3. Mengganti 3 listener `increaseStreak` |
+| 3 | `DailyStreakIncrease` Domain | `feature/daily-streak-recovery/increase-domain` (di atas PR 1) | Lokal, belum push | 5 commit. Aggregate `increase()` (sudah hari ini/Pending: diam, Expired: 1, Normal: +1), event `DailyStreakWasIncreased`, repository, stub `increaseStreak` di `DailyStreakRecoveryGateway`, translasi. 10 unit test |
+| 4 | `DailyStreakIncrease` Infra | | Belum | Butuh PR 2 + PR 3. Mengganti 3 listener `increaseStreak` |
 | 5 | `StreakRecoveryXpEarning` Domain | | Belum | Base PR 1 |
 | 6 | `StreakRecoveryXpEarning` Infra | | Belum | Butuh PR 2 + PR 5 |
 | 7 | `DailyStreakExpiration` Domain | | Belum | Base PR 1 |

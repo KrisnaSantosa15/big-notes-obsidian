@@ -100,11 +100,12 @@
   {
    "id": "pr3",
    "type": "text",
-   "text": "**PR 3** \u00b7 DailyStreakCheckIn Domain\n`belum ada branch`",
+   "text": "**PR 3** \u00b7 DailyStreakIncrease Domain\n`increase-domain`",
    "x": 360,
    "y": 80,
    "width": 320,
-   "height": 100
+   "height": 100,
+   "color": "3"
   },
   {
    "id": "pr5",
@@ -136,7 +137,7 @@
   {
    "id": "pr4",
    "type": "text",
-   "text": "**PR 4** \u00b7 DailyStreakCheckIn Infra\n`belum ada branch`",
+   "text": "**PR 4** \u00b7 DailyStreakIncrease Infra\n`belum ada branch`",
    "x": 360,
    "y": 240,
    "width": 320,
