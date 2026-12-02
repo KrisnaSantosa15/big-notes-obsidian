@@ -119,11 +119,12 @@
 		{
 			"id": "pr7",
 			"type": "text",
-			"text": "**PR 7** \u00b7 DailyStreakExpiration Domain\n`belum ada branch`",
+			"text": "**PR 7** \u00b7 DailyStreakExpiration Domain\n`expiration-domain`",
 			"x": 1080,
 			"y": 80,
 			"width": 320,
-			"height": 100
+			"height": 100,
+			"color": "3"
 		},
 		{
 			"id": "pr10",
