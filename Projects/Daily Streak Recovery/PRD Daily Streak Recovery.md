@@ -93,7 +93,7 @@ Beberapa hal berikut tidak termasuk dalam pengembangan saat ini:
 | Progres pengisian ulang | Jumlah XP yang sudah dikumpulkan untuk mendapatkan 1 Streak Recovery berikutnya. Progres hanya bertambah ketika kuota masih di bawah 3\. |
 | *Streak* aktif | Rangkaian hari aktif dan hari terlindungi yang tersambung tanpa jeda, hingga hari ini atau kemarin. |
 | Jendela pemulihan | Batas waktu bagi pengguna untuk menggunakan Streak Recovery setelah melewatkan hari. Durasi jendela ini mengikuti jumlah Streak Recovery yang dimiliki dan dihitung sejak hari pertama yang terlewat. Contohnya, kuota 1 berarti tersedia waktu 1 hari untuk melakukan pemulihan. |
-| Status pending | Kondisi ketika jumlah hari terlewat antara 1 sampai kuota, jendela pemulihan belum berakhir, dan pengguna belum memilih recovery atau reset. Hari kembali aktif disimpan di `pending_since`, lihat [[ADR-006 Pilihan Muncul Setelah Aktivitas]]. |
+| Status pending | Kondisi ketika jumlah hari terlewat (sampai kemarin) antara 1 sampai kuota dan pengguna belum memilih recovery atau reset. Aktivitas selama pending tidak dihitung sebagai hari aktif (klarifikasi PM 2026-12-02), lihat [[ADR-006 Pilihan Muncul Setelah Aktivitas]]. |
 
 # **4\. Epic 1: Kuota dan Pengisian Ulang Streak Recovery**
 

@@ -115,30 +115,30 @@ Daily streak lama tidak punya lapisan domain. Semua aturan ada di `DailyStreaksG
 | Session flash `show-streaks-modal` | Jalur baru: `DailyStreakWasIncreasedListener` (event dari aggregate). Jalur lama (flag mati) masih flash dari gateway | PR 4 |
 | `DailyStreaksGateway::get()` | Tetap dipakai tampilan (`ClassroomTutorialExtras`, `DailyStreakShowAction`, `ShowUserStatsAction`, `StudentProfileFactory`, `StudentDashboardShellVM`). Streak Expired tetap tampil angka lama sampai aktivitas berikutnya (ADR-006, sama seperti sekarang) | Tetap |
 | `getStreakLeaderboard()` | Tetap. Memakai `max_streak`, yang tidak berubah oleh recovery atau reset | Tetap |
-| Tabel `daily_streaks` | Tetap, ditambah kolom `recovery_quota` (PR 2), `pending_since` (PR 2), `recovery_xp` (PR 6) | PR 2, 6 |
+| Tabel `daily_streaks` | Tetap, ditambah kolom `recovery_quota` (PR 2), `recovery_xp` (PR 6) | PR 2, 6 |
 | Kalender streak (`normalizeDailyStreak` di frontend dan widget Blade) | Diubah. Sekarang menganggap hari aktif selalu berurutan; setelah recovery hari terlindungi perlu penanda berbeda dari data backend | PR UI (9+) |
 
 Hasil akhir: `DailyStreaksGateway` menyusut jadi gateway baca (tampilan dan leaderboard). Aturan yang mengubah streak (tambah, pulihkan, reset, kedaluwarsa) ada di domain.
 
 ## Perubahan arah 2026-12-02: kembali ke PRD asli
 
-[[ADR-006 Pilihan Muncul Setelah Aktivitas]] menggantikan sebagian ADR-003. Pilihan muncul setelah aktivitas valid pertama, reset jadi 1, recover menghitung hari kembali, kolom `pending_since`. Tidak ada expiration, cron, atau penulisan saat GET. PRD Obsidian dan [[Technical Design]] sudah disesuaikan.
+[[ADR-006 Pilihan Muncul Setelah Aktivitas]] menggantikan sebagian ADR-003. Pilihan muncul setelah aktivitas valid pertama, reset jadi 1, recover dan reset menghitung hari memilih, aktivitas sebelum memilih tidak dihitung (tanpa kolom pending). Tidak ada expiration, cron, atau penulisan saat GET. PRD Obsidian dan [[Technical Design]] sudah disesuaikan.
 
-Dampak ke PR yang sudah ada (diperbarui setelah klarifikasi Kevin: pilihan muncul ulang hanya setelah aktivitas, ditambah `pending_streak`):
+Dampak ke PR (diperbarui setelah klarifikasi Kevin kedua: aktivitas sebelum memilih tidak dihitung, jadi tidak ada kolom pending):
 
-| PR | Status | Perubahan |
-|---|---|---|
-| 1 | Sebagian sudah di-commit | Sudah: hari terlewat sampai sebelum `pending_since`, aturan jendela, recover/reset dari `pending_since`. Sisa: recover = lama + `pending_streak`, reset = `pending_streak`, `last_check_in_day` = hari aktif terakhir masa pending, Broken untuk hari bolong di masa pending (menunggu Kevin), enum `EXPIRED` → `BROKEN` |
-| 2 | Sebagian sudah di-commit | Sudah: migration `pending_since`, `updateStreak`. Sisa: migration `pending_streak`, `updateStreak` mengosongkan `pending_streak` |
-| 3 | Belum | Pending mengisi atau menambah kolom pending dan memicu event pilihan di setiap aktivitas. Broken restart `pending_streak + 1` atau 1 dan memicu event streak terputus |
-| 4 | Belum | Gateway menyimpan kolom pending, listener flash modal pilihan dan alasan streak terputus |
-| 7, 8 | Dihapus | |
+| PR | Perubahan |
+|---|---|
+| 1 | Aggregate tanpa `pending_since`, recover +1 dan reset 1 dengan `last_check_in_day` = hari ini, enum `EXPIRED` → `BROKEN`, aturan jendela terpisah (`hasDayBefore`) dihapus. Commit maju, bukan revert |
+| 2 | Migration `pending_since` dihapus, `updateStreak` tanpa kolom pending |
+| 3 | Normal +1, Pending tidak menulis dan memicu `DailyStreakRecoveryWasOffered`, Broken restart 1 dan memicu `DailyStreakWasBroken` |
+| 4 | Listener flash modal pilihan dan alasan streak terputus |
+| 7, 8 | Dihapus |
 
-Menunggu Kevin: hari bolong di tengah masa pending (ADR-006 Pertanyaan terbuka). Nama event PR 3 diputuskan 2026-12-02: `DailyStreakRecoveryWasOffered` dan `DailyStreakWasBroken`, enum `DailyStreakStatus::EXPIRED` diganti `BROKEN` (istilah PRD "terputus") (bukan memakai `DailyStreakWasIncreased` dengan `previous_streak`, agar tiap event punya satu arti dan event tracking Fase 2 bisa menghitung streak putus).
+Keputusan 2026-12-02: nama event `DailyStreakRecoveryWasOffered` dan `DailyStreakWasBroken`, enum `BROKEN` (istilah PRD "terputus"). Batasan memilih lewat tengah malam diterima (ADR-006).
 
 ## Langkah berikutnya
 
-1. Sesuaikan PR 1 dan PR 2 untuk `pending_streak` (TDD), lalu merge turun ke PR 3, 4 dan sesuaikan masing-masing.
+1. Sesuaikan PR 1 dan PR 2 (tanpa kolom pending, TDD), lalu merge turun ke PR 3, 4 dan sesuaikan masing-masing.
 2. Preflight + buka PR 1 (base `master`). Risk assessment ditulis Krisna. Lalu PR 2, 3 (base PR 1) dan PR 4.
 3. Cek risiko §8 Technical Design sebelum PR 2 merge.
 4. Tanyakan status desain UI/UX modal pilihan dan info streak terputus (deadline 27/11 sudah lewat).
