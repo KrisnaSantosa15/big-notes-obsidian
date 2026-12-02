@@ -1,6 +1,6 @@
 ---
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 type: plan
 tags: [plan, dicoding, daily-streak, streak-recovery]
 project: "[[PRD Daily Streak Recovery]]"
@@ -17,14 +17,14 @@ Legenda warna: **Hijau** = Merged ke `master` · **Biru** = PR Open · **Ungu** 
 
 Buka versi interaktif: [[Daily Streak Recovery Stack Map.canvas]]
 
-## Status per PR (2026-12-01)
+## Status per PR (2026-12-02)
 
 | PR | Aggregate / Layer | Branch | Status | Catatan |
 |---|---|---|---|---|
 | 1 | `DailyStreakRecovery` Domain | `feature/daily-streak-recovery/recovery-domain` | Lokal, belum push | 5 commit. `MissedDayService`, `DailyStreakStatus`, `StreakDays`, aggregate recover/reset, repository, gateway berisi stub TODO, translasi error |
 | 2 | `DailyStreakRecovery` Infra + Web | `feature/daily-streak-recovery/recovery-infra` (di atas PR 1) | Lokal, belum push | 9 commit. Lihat [PR 2](#pr-2-infra--web-2026-12-01) |
-| 3 | `DailyStreakIncrease` Domain | `feature/daily-streak-recovery/increase-domain` (di atas PR 1) | Lokal, belum push | 5 commit. Aggregate `increase()` (sudah hari ini/Pending: diam, Expired: 1, Normal: +1), event `DailyStreakWasIncreased`, repository, stub `increaseStreak` di `DailyStreakRecoveryGateway`, translasi. 10 unit test |
-| 4 | `DailyStreakIncrease` Infra | | Belum | Butuh PR 2 + PR 3. Mengganti 3 listener `increaseStreak` |
+| 3 | `DailyStreakIncrease` Domain | `feature/daily-streak-recovery/increase-domain` (di atas PR 1) | Lokal, belum push | 6 commit. Aggregate `increase()` (sudah hari ini/Pending: diam, Expired: 1, Normal: +1), event `DailyStreakWasIncreased`, repository, stub `increaseStreak` di `DailyStreakRecoveryGateway`, translasi. 10 unit test. Commit ke-6 (2026-12-02): rename `$increase` jadi `$dailyStreak` di repository dan unit test |
+| 4 | `DailyStreakIncrease` Infra | `feature/daily-streak-recovery/increase-infra` (dari PR 2, merge PR 3) | Lokal, belum push | 5 commit + 2 merge PR 3 (awal dan setelah rename). Gateway `increaseStreak`, `IncreaseDailyStreakSpecification`, `DailyStreakWasIncreasedListener`, 3 listener bercabang flag. 4 integration test. Lihat [PR 4](#pr-4-increase-infra-2026-12-02) |
 | 5 | `StreakRecoveryXpEarning` Domain | | Belum | Base PR 1 |
 | 6 | `StreakRecoveryXpEarning` Infra | | Belum | Butuh PR 2 + PR 5 |
 | 7 | `DailyStreakExpiration` Domain | | Belum | Base PR 1 |
@@ -63,15 +63,33 @@ Flag `daily_streak_recovery` tetap mati sampai PR 1 sampai 4 dan modal UI merge.
 - 404 untuk user tanpa baris streak memakai pesan teknis bahasa Inggris dari `ObjectNotFoundException`.
 - Sebutan `delta` di Technical Design §3 (`correct(int $delta, ...)`) dan ADR-005 belum diganti.
 
+## PR 4: Increase Infra (2026-12-02)
+
+- `DailyStreakRecoveryGateway::increaseStreak`: `upsert` per `user_id` (baris dibuat saat aktivitas pertama), `max_streak = GREATEST(max_streak, n)`
+- `IncreaseDailyStreakSpecification` (`user_id`), event `DailyStreakWasIncreased` di-dispatch `UseCase::run` setelah commit
+- `DailyStreakWasIncreasedListener` (`GlobalDomainEventHandlers/DailyStreak`): flash `show-streaks-modal` + `fresh-streak-value`
+- 3 listener aktivitas bercabang `Feature::isEnabled('daily_streak_recovery')`: nyala pakai Specification, mati pakai `DailyStreaksGateway::increaseStreak()` lama. `flushCacheForUser` tetap
+- Integration test `IncreaseDailyStreakIntegrationTest` (4 test, lewat listener tutorial): Pending tetap, aktivitas pertama, lanjut melewati hari terlindungi, naik + max naik. Psalm bersih
+
+### Keputusan PR 4
+
+| Tanggal | Keputusan | Alasan |
+|---|---|---|
+| 2026-12-02 | Listener bercabang flag, bukan langsung diganti | Tanpa modal UI, user Pending (bolong 1 sampai 3 hari) tidak bisa naik streak sampai Expired. Dengan flag, produksi tetap pakai aturan lama dan PR 4 aman merge sebelum UI |
+| 2026-12-02 | Base PR 2, merge PR 3 | PR 4 butuh gateway nyata (PR 2) dan aggregate (PR 3) |
+| 2026-12-02 | Session flash lewat listener event `DailyStreakWasIncreased` | Satu tempat untuk 3 listener aktivitas; nilai streak ada di event |
+| 2026-12-02 | Tetap di listener walau menyimpang konvensi | Konvensi: session diisi layer Web (857 file di `Dicoding/Web`), listener ini satu-satunya di `GlobalDomainEventHandlers`. Action tidak tahu hasil increase (terjadi lewat event, pemicunya di 4+ aggregate/service, sebagian di queue). Alternatif state di DB ("streak naik, belum dilihat", sejalan `has_unseen_reset_notice` PR 8) dipertimbangkan untuk PR UI/pembersihan |
+| 2026-12-02 | Variabel aggregate `$dailyStreak`, bukan `$increase` | `$increase->increase()` janggal dibaca. Diubah di PR 3 (repository, unit test) dan PR 4 (spec) |
+
 ## Nasib daily streak lama (dicatat 2026-12-01)
 
 Daily streak lama tidak punya lapisan domain. Semua aturan ada di `DailyStreaksGateway` (`Infrastructure/StorageGateways/Journeys`), kecuali `StreakGapPolicy` (`DomainServices/DailyStreak`). Recovery memindahkan sisi tulis ke aggregate di `Dicoding/Domain/DailyStreak` yang menulis lewat `DailyStreakRecoveryGateway`. Sisi baca tetap di gateway lama.
 
 | Bagian lama | Nasib | Kapan |
 |---|---|---|
-| `DailyStreaksGateway::increaseStreak()` (+ `getProcessedDailyStreakData`, `reset`, `create`) | Diganti `DailyStreakIncrease` lewat Specification. 3 listener (`DeveloperJourneyTutorialWasCompleted`, `DeveloperJourneySubmissionWasSubmitted`, `MultipleChoiceQuestionWasCompleted`) dialihkan, lalu method lama dihapus | PR 4 (atau PR pembersihan, belum diputuskan) |
+| `DailyStreaksGateway::increaseStreak()` (+ `getProcessedDailyStreakData`, `reset`, `create`) | Diganti `DailyStreakIncrease` lewat Specification. 3 listener (`DeveloperJourneyTutorialWasCompleted`, `DeveloperJourneySubmissionWasSubmitted`, `MultipleChoiceQuestionWasCompleted`) dialihkan, lalu method lama dihapus | Listener bercabang flag di PR 4. Method lama dihapus di PR pembersihan setelah flag nyala permanen |
 | `StreakGapPolicy` + `EXEMPT_DATES` | Tidak dipakai lagi, diganti `MissedDayService` + hari terlindungi. Pengecualian insiden 2026-10-21 tidak berpengaruh karena jarak sejauh itu pasti Expired | Dihapus bersama baris di atas |
-| Session flash `show-streaks-modal` | Pindah dari gateway ke listener, perilaku modal "streak bertambah" tetap | PR 4 |
+| Session flash `show-streaks-modal` | Jalur baru: `DailyStreakWasIncreasedListener` (event dari aggregate). Jalur lama (flag mati) masih flash dari gateway | PR 4 |
 | `DailyStreaksGateway::get()` | Tetap dipakai tampilan (`ClassroomTutorialExtras`, `DailyStreakShowAction`, `ShowUserStatsAction`, `StudentProfileFactory`, `StudentDashboardShellVM`). Setelah PR 8, streak Expired sudah di-reset saat halaman dibuka, jadi tampilan tidak lagi menunjukkan streak lama yang sudah putus | Tetap |
 | `getStreakLeaderboard()` | Tetap. Memakai `max_streak`, yang tidak berubah oleh recovery atau reset | Tetap |
 | Tabel `daily_streaks` | Tetap, ditambah kolom `recovery_quota` (PR 2), `recovery_xp` (PR 6), `has_unseen_reset_notice` (PR 8) | PR 2, 6, 8 |
@@ -82,7 +100,7 @@ Hasil akhir: `DailyStreaksGateway` menyusut jadi gateway baca (tampilan dan lead
 ## Langkah berikutnya
 
 1. Preflight + buka PR 1 (base `master`). Risk assessment ditulis Krisna.
-2. Push PR 2 dan buka PR dengan base branch PR 1, lalu preflight.
-3. Cek risiko §8 Technical Design sebelum PR 2 merge: `ALTER TABLE daily_streaks` di produksi (online DDL), apakah dispatch event sinkron dalam request, cache leaderboard setelah reset.
-4. Mulai PR 3 (`DailyStreakCheckIn` domain) dari branch PR 1.
+2. Push PR 2 dan PR 3 (base PR 1), lalu PR 4 (base PR 2). Preflight tiap PR.
+3. Cek risiko §8 Technical Design sebelum PR 2 merge: `ALTER TABLE daily_streaks` di produksi (online DDL), dispatch event sinkron dalam request, cache leaderboard setelah reset.
+4. Mulai PR 7 (`DailyStreakExpiration` Domain, base PR 1): tanpa expiration, streak Expired tetap tampil sampai aktivitas berikutnya.
 5. Tanyakan status desain UI/UX icon dan modal (deadline 27/11 sudah lewat).
