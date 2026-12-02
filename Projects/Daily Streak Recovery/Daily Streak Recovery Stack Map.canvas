@@ -80,7 +80,7 @@
 		{
 			"id": "pr1",
 			"type": "text",
-			"text": "**PR 1** \u00b7 DailyStreakRecovery Domain\n`recovery-domain`",
+			"text": "**PR 1** · DailyStreakRecovery Domain\n`recovery-domain`",
 			"x": 720,
 			"y": -80,
 			"width": 320,
@@ -90,7 +90,7 @@
 		{
 			"id": "pr2",
 			"type": "text",
-			"text": "**PR 2** \u00b7 DailyStreakRecovery Infra + Web\n`recovery-infra`",
+			"text": "**PR 2** · DailyStreakRecovery Infra + Web\n`recovery-infra`",
 			"x": 0,
 			"y": 80,
 			"width": 320,
@@ -100,7 +100,7 @@
 		{
 			"id": "pr3",
 			"type": "text",
-			"text": "**PR 3** \u00b7 DailyStreakIncrease Domain\n`increase-domain`",
+			"text": "**PR 3** · DailyStreakIncrease Domain\n`increase-domain`",
 			"x": 360,
 			"y": 80,
 			"width": 320,
@@ -110,7 +110,7 @@
 		{
 			"id": "pr5",
 			"type": "text",
-			"text": "**PR 5** \u00b7 StreakRecoveryXpEarning Domain\n`belum ada branch`",
+			"text": "**PR 5** · StreakRecoveryXpEarning Domain\n`belum ada branch`",
 			"x": 720,
 			"y": 80,
 			"width": 320,
@@ -119,17 +119,17 @@
 		{
 			"id": "pr7",
 			"type": "text",
-			"text": "**PR 7** \u00b7 DailyStreakExpiration Domain\n`expiration-domain`",
+			"text": "~~**PR 7** · DailyStreakExpiration Domain~~\nDibatalkan (ADR-006)",
 			"x": 1080,
 			"y": 80,
 			"width": 320,
 			"height": 100,
-			"color": "3"
+			"color": "1"
 		},
 		{
 			"id": "pr10",
 			"type": "text",
-			"text": "**PR 10** \u00b7 StreakRecoveryQuotaCorrection Domain\n`belum ada branch`",
+			"text": "**PR 10** · StreakRecoveryQuotaCorrection Domain\n`belum ada branch`",
 			"x": 1440,
 			"y": 80,
 			"width": 320,
@@ -138,7 +138,7 @@
 		{
 			"id": "pr4",
 			"type": "text",
-			"text": "**PR 4** \u00b7 DailyStreakIncrease Infra\n`increase-infra`",
+			"text": "**PR 4** · DailyStreakIncrease Infra\n`increase-infra`",
 			"x": 360,
 			"y": 240,
 			"width": 320,
@@ -148,7 +148,7 @@
 		{
 			"id": "pr6",
 			"type": "text",
-			"text": "**PR 6** \u00b7 StreakRecoveryXpEarning Infra\n`belum ada branch`",
+			"text": "**PR 6** · StreakRecoveryXpEarning Infra\n`belum ada branch`",
 			"x": 720,
 			"y": 240,
 			"width": 320,
@@ -157,16 +157,17 @@
 		{
 			"id": "pr8",
 			"type": "text",
-			"text": "**PR 8** \u00b7 DailyStreakExpiration Infra\n`belum ada branch`",
+			"text": "~~**PR 8** · DailyStreakExpiration Infra~~\nDibatalkan (ADR-006)",
 			"x": 1080,
 			"y": 240,
 			"width": 320,
-			"height": 100
+			"height": 100,
+			"color": "1"
 		},
 		{
 			"id": "pr11",
 			"type": "text",
-			"text": "**PR 11** \u00b7 StreakRecoveryQuotaCorrection Infra + Web\n`belum ada branch`",
+			"text": "**PR 11** · StreakRecoveryQuotaCorrection Infra + Web\n`belum ada branch`",
 			"x": 1440,
 			"y": 240,
 			"width": 320,
@@ -175,7 +176,7 @@
 		{
 			"id": "pr9",
 			"type": "text",
-			"text": "**PR 9+** \u00b7 UI (tunggu UI/UX)\n`belum ada branch`",
+			"text": "**PR 9+** · UI (tunggu UI/UX)\n`belum ada branch`",
 			"x": 720,
 			"y": 400,
 			"width": 320,
@@ -184,7 +185,7 @@
 		{
 			"id": "f2",
 			"type": "text",
-			"text": "**Fase 2** \u00b7 Event tracking + toast\n`belum ada branch`",
+			"text": "**Fase 2** · Event tracking + toast\n`belum ada branch`",
 			"x": 720,
 			"y": 560,
 			"width": 320,

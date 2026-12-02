@@ -92,8 +92,8 @@ Beberapa hal berikut tidak termasuk dalam pengembangan saat ini:
 | Kuota Streak Recovery | Jumlah Streak Recovery yang masih dimiliki dan belum digunakan. Nilainya berada di antara 0 sampai 3\. |
 | Progres pengisian ulang | Jumlah XP yang sudah dikumpulkan untuk mendapatkan 1 Streak Recovery berikutnya. Progres hanya bertambah ketika kuota masih di bawah 3\. |
 | *Streak* aktif | Rangkaian hari aktif dan hari terlindungi yang tersambung tanpa jeda, hingga hari ini atau kemarin. |
-| Jendela pemulihan | Batas waktu bagi pengguna untuk menggunakan Streak Recovery setelah melewatkan hari. Pemulihan masih bisa dilakukan selama jumlah hari terlewat (sampai kemarin) tidak melebihi kuota. Contohnya, kuota 1 berarti tersedia waktu 1 hari untuk melakukan pemulihan. Lihat [[ADR-003 Mekanisme Pilihan Wajib Recovery atau Reset]]. |
-| Status pending | Kondisi ketika jumlah hari terlewat antara 1 sampai kuota dan pengguna belum memilih recovery atau reset. Status ini dihitung, tidak disimpan. |
+| Jendela pemulihan | Batas waktu bagi pengguna untuk menggunakan Streak Recovery setelah melewatkan hari. Durasi jendela ini mengikuti jumlah Streak Recovery yang dimiliki dan dihitung sejak hari pertama yang terlewat. Contohnya, kuota 1 berarti tersedia waktu 1 hari untuk melakukan pemulihan. |
+| Status pending | Kondisi ketika jumlah hari terlewat antara 1 sampai kuota, jendela pemulihan belum berakhir, dan pengguna belum memilih recovery atau reset. Hari kembali aktif disimpan di `pending_since`, lihat [[ADR-006 Pilihan Muncul Setelah Aktivitas]]. |
 
 # **4\. Epic 1: Kuota dan Pengisian Ulang Streak Recovery**
 
@@ -211,16 +211,15 @@ Epic ini termasuk dalam Fase 1 pengembangan.
 
 Streak Recovery hanya dapat digunakan ketika pengguna memilihnya.
 
-Ketika pengguna kembali membuka Dicoding setelah melewatkan satu atau beberapa hari, sistem akan menampilkan pilihan antara menggunakan Streak Recovery atau memulai ulang *streak*. Pilihan muncul saat membuka halaman, sebelum pengguna melakukan aktivitas belajar.
+Ketika pengguna kembali melakukan aktivitas valid setelah melewatkan satu atau beberapa hari, sistem akan menampilkan pilihan antara menggunakan Streak Recovery atau memulai ulang *streak*.
 
 Pilihan ini wajib dijawab dan tidak dapat ditutup sebelum pengguna menentukan pilihannya.
 
-Beberapa aturan yang berlaku (detail di [[ADR-003 Mekanisme Pilihan Wajib Recovery atau Reset]]):
+Beberapa aturan yang berlaku (detail teknis di [[ADR-006 Pilihan Muncul Setelah Aktivitas]]):
 
-* Hari terlewat dihitung dari setelah hari aktif terakhir sampai kemarin. Jika jumlahnya 1 sampai kuota, status menjadi pending dan pilihan ditampilkan. Jika melebihi kuota, *streak* langsung di-reset menjadi 0 tanpa ditanya.  
+* *Streak* tidak langsung di-reset ketika pengguna kembali melakukan aktivitas. Sistem akan menunggu keputusan pengguna.  
 * Pengguna dapat memilih menggunakan Streak Recovery atau melakukan *reset streak*.  
 * Jika pengguna menutup aplikasi sebelum menentukan pilihan, pilihan yang sama akan ditampilkan kembali ketika pengguna mengakses Dicoding berikutnya.  
-* Selama pending, aktivitas valid yang tetap masuk ke server tidak menambah *streak*. XP tetap diberikan seperti biasa.  
 * Jendela pemulihan ditentukan berdasarkan jumlah Streak Recovery yang dimiliki pengguna dan dihitung sejak hari pertama yang terlewat.
 
 Contoh:
@@ -230,18 +229,18 @@ Contoh:
 
 Dengan demikian, durasi maksimal jendela pemulihan adalah 3 hari.
 
-Jika pengguna tidak memilih hingga jendela pemulihan berakhir, *streak* akan di-reset menjadi 0 dengan pesan: "Streak kamu direset karena hari yang terlewat melebihi jumlah Streak Recovery."
+Jika pengguna tidak kembali melakukan aktivitas hingga jendela pemulihan berakhir, *streak* akan terputus.
 
 ### **Contoh Skenario**
 
-Seorang pengguna memiliki 3 Streak Recovery dan aktif belajar dari hari Senin sampai Rabu (*streak* 3). Pada hari Kamis, pengguna tidak melakukan aktivitas belajar. Kemudian, pada hari Jumat, pengguna kembali membuka Dicoding.
+Seorang pengguna memiliki 3 Streak Recovery dan aktif belajar dari hari Senin sampai Rabu. Pada hari Kamis, pengguna tidak melakukan aktivitas belajar. Kemudian, pada hari Jumat, pengguna kembali membuka Dicoding dan menyelesaikan aktivitas valid.
 
 Sistem akan menampilkan pilihan wajib berikut:
 
 | Pilihan | Hasil |
 | :---: | ----- |
-| Gunakan 1 Streak Recovery untuk hari Kamis | Hari Kamis berhasil dilindungi. Kuota berkurang dari 3 menjadi 2\. *Streak* tetap 3 karena Kamis tidak menambah angka *streak*. Setelah pengguna menyelesaikan aktivitas valid pada Jumat, *streak* menjadi 4 (Senin, Selasa, Rabu, dan Jumat). Progres pengisian ulang mulai berjalan. |
-| *Reset streak* | *Streak* menjadi 0. Setelah pengguna menyelesaikan aktivitas valid pada Jumat, *streak* menjadi 1\. Kuota Streak Recovery tetap 3\. |
+| Gunakan 1 Streak Recovery untuk hari Kamis | Hari Kamis berhasil dilindungi. Kuota berkurang dari 3 menjadi 2\. *Streak* tetap tersambung dengan nilai 4 (Senin, Selasa, Rabu, dan Jumat). Hari Kamis tidak menambah angka *streak*. Progres pengisian ulang mulai berjalan. |
+| *Reset streak* | *Streak* dimulai kembali dari 1 pada hari Jumat. Kuota Streak Recovery tetap 3\. |
 
 ## **US-2.1. Mendeteksi Hari yang Terlewat**
 
@@ -265,35 +264,32 @@ Sebagai pengguna, saya ingin menentukan sendiri apakah Streak Recovery akan digu
 
 * Jika terdapat hari terlewat yang masih berada dalam jendela pemulihan dan kuota pengguna mencukupi, sistem akan menampilkan pilihan penggunaan Streak Recovery.  
 * Pilihan tersebut menampilkan tanggal hari yang terlewat dan jumlah Streak Recovery yang akan digunakan.  
-* Pilihan muncul ketika pengguna membuka halaman Dicoding selama status pending, sebelum melakukan aktivitas belajar.  
-* Pilihan wajib muncul di semua halaman tempat pengguna bisa mendapatkan XP atau progres (halaman classroom: modul, kuis, exam, submission). Tampilan di dashboard dan halaman lain **perlu disepakati dengan tim UI/UX**.  
-* Selama pending, aktivitas valid yang tetap masuk ke server tidak menambah *streak* dan tidak mengubah hari aktif terakhir. XP tetap diberikan.  
+* Pilihan muncul ketika pengguna menyelesaikan aktivitas valid pertama setelah hari terlewat.  
 * Streak Recovery hanya digunakan setelah pengguna memilih opsi tersebut. Sistem tidak boleh mengurangi kuota secara otomatis.  
 * Satu Streak Recovery hanya dapat digunakan untuk melindungi satu hari terlewat.  
 * Streak Recovery hanya dapat digunakan untuk hari yang terlewat setelah hari aktif terakhir dalam rangkaian *streak* yang masih berjalan. Fitur ini tidak dapat mengembalikan *streak* yang sudah resmi terputus.  
 * Jika pengguna melewatkan beberapa hari sekaligus, seluruh hari tersebut harus dilindungi agar *streak* tetap tersambung. Pengguna tidak dapat memilih untuk melindungi sebagian hari saja.  
 * Pilihan menggunakan Streak Recovery atau melakukan *reset streak* bersifat final.  
 * Pilihan tidak dapat ditutup atau dilewati sebelum pengguna menentukan keputusan.  
-* Jika jendela pemulihan berakhir tanpa pilihan, *streak* di-reset menjadi 0, kuota Streak Recovery tetap, dan pengguna mendapat pesan reset satu kali.  
+* Jika jendela pemulihan berakhir tanpa aktivitas, *streak* akan terputus dan kuota Streak Recovery tetap tidak berubah.  
 * Jumlah hari berturut-turut yang dapat dilindungi mengikuti jumlah kuota yang dimiliki, dengan maksimal 3 hari.  
 * Satu hari hanya dapat dilindungi satu kali. Sistem harus mencegah pengurangan kuota berulang akibat klik berulang, *retry*, maupun request duplikat.
 
 **Acceptance Criteria**
 
-1. Given *streak* pengguna masih aktif sampai Kamis, Jumat terlewat, dan pengguna memiliki 1 Streak Recovery, when pengguna membuka Dicoding pada Sabtu, then sistem menampilkan pilihan wajib untuk menggunakan 1 Streak Recovery pada Jumat atau melakukan *reset streak*. Kuota belum berkurang sebelum pengguna memilih.  
+1. Given *streak* pengguna masih aktif sampai Kamis, Jumat terlewat, dan pengguna memiliki 1 Streak Recovery, when pengguna menyelesaikan aktivitas valid pertama pada Sabtu, then sistem menampilkan pilihan wajib untuk menggunakan 1 Streak Recovery pada Jumat atau melakukan *reset streak*. Kuota belum berkurang sebelum pengguna memilih.  
 2. Given pilihan tersebut sudah ditampilkan, when pengguna memilih menggunakan Streak Recovery, then Jumat berstatus terlindungi, kuota berkurang menjadi 0, dan *streak* tetap tersambung.  
 3. Given Jumat dan Sabtu terlewat dan pengguna memiliki 2 Streak Recovery, when pengguna memilih menggunakan Streak Recovery pada hari Minggu, then kedua hari tersebut terlindungi, kuota menjadi 0, dan *streak* tetap tersambung.  
-4. Given pilihan penggunaan Streak Recovery sudah ditampilkan, when pengguna memilih *reset streak*, then *streak* menjadi 0 dan kuota tetap.  
-5. Given pengguna memiliki 1 Streak Recovery dan Jumat terlewat, when pengguna tidak memilih (atau tidak membuka Dicoding) hingga akhir Sabtu dan baru kembali pada Minggu, then jendela pemulihan sudah berakhir, pilihan tidak lagi ditampilkan, *streak* di-reset menjadi 0, kuota tetap 1, dan pengguna mendapat pesan reset satu kali.  
-6. Given pengguna memiliki 3 Streak Recovery, aktif dari Senin sampai Rabu, dan Kamis terlewat, when pengguna membuka Dicoding pada Jumat, then sistem langsung menampilkan pilihan untuk melindungi Kamis menggunakan 1 Streak Recovery atau melakukan *reset streak*.  
-7. Given pilihan tersebut sudah ditampilkan, when pengguna memilih menggunakan Streak Recovery, then Kamis terlindungi, kuota menjadi 2, dan *streak* tetap 3. Setelah aktivitas valid pada Jumat, *streak* bernilai 4 (Senin, Selasa, Rabu, dan Jumat).  
-8. Given pilihan tersebut sudah ditampilkan, when pengguna memilih *reset streak*, then *streak* menjadi 0, kuota tetap 3, dan aktivitas valid pada Jumat membuat *streak* menjadi 1\.  
+4. Given pilihan penggunaan Streak Recovery sudah ditampilkan, when pengguna memilih *reset streak*, then *streak* dimulai kembali dari 1 dan kuota tetap.  
+5. Given pengguna memiliki 1 Streak Recovery dan Jumat terlewat, when pengguna tidak melakukan aktivitas hingga akhir Sabtu dan baru kembali pada Minggu, then jendela pemulihan sudah berakhir, pilihan tidak lagi ditampilkan, *streak* terputus, dan kuota tetap 1.  
+6. Given pengguna memiliki 3 Streak Recovery, aktif dari Senin sampai Rabu, dan Kamis terlewat, when pengguna menyelesaikan aktivitas valid pada Jumat, then sistem langsung menampilkan pilihan untuk melindungi Kamis menggunakan 1 Streak Recovery atau melakukan *reset streak*.  
+7. Given pilihan tersebut sudah ditampilkan, when pengguna memilih menggunakan Streak Recovery, then Kamis terlindungi, kuota menjadi 2, dan *streak* bernilai 4 (Senin, Selasa, Rabu, dan Jumat).  
+8. Given pilihan tersebut sudah ditampilkan, when pengguna memilih *reset streak*, then *streak* dimulai kembali dari 1 pada Jumat dan kuota tetap 3.  
 9. Given pilihan menggunakan Streak Recovery atau *reset streak* sedang ditampilkan, when pengguna mencoba menutup pilihan tanpa menentukan keputusan, then pilihan tetap ditampilkan dan kuota maupun *streak* tidak berubah.  
 10. Given pilihan sudah ditampilkan dan pengguna menutup aplikasi tanpa menentukan keputusan, when pengguna membuka Dicoding kembali, then sistem menampilkan pilihan yang sama.  
 11. Given pengguna sudah memilih menggunakan Streak Recovery atau melakukan *reset streak*, when pengguna kembali membuka Dicoding, then pilihan untuk hari terlewat yang sama tidak ditampilkan lagi.  
 12. Given Jumat sudah dilindungi menggunakan Streak Recovery, when terdapat request penggunaan kedua untuk tanggal yang sama, then kuota tidak berubah dan sistem memberikan respons bahwa hari tersebut sudah terlindungi.  
-13. Given terdapat dua request penggunaan Streak Recovery untuk tanggal yang sama secara bersamaan, when kedua request diproses, then hanya satu request yang berhasil dan kuota hanya berkurang satu kali.  
-14. Given status pending dan pengguna menyelesaikan modul dari tab yang sudah terbuka sebelumnya, when aktivitas diproses server, then *streak* dan hari aktif terakhir tidak berubah, sedangkan XP tetap diberikan.
+13. Given terdapat dua request penggunaan Streak Recovery untuk tanggal yang sama secara bersamaan, when kedua request diproses, then hanya satu request yang berhasil dan kuota hanya berkurang satu kali.
 
 ## **US-2.3. Menangani Kondisi Streak Recovery Tidak Mencukupi**
 
@@ -306,13 +302,13 @@ Sebagai pengguna, saya ingin mendapatkan informasi yang jelas ketika jumlah Stre
 * Jika pengguna memiliki 0 Streak Recovery, sistem tidak menampilkan pilihan penggunaan Streak Recovery. *Streak* akan terputus sesuai aturan Daily Streak yang berlaku.  
 * Jika jumlah Streak Recovery lebih sedikit dibandingkan jumlah hari yang terlewat, opsi penggunaan Streak Recovery tidak ditampilkan.  
 * Pengguna tidak dapat menggunakan Streak Recovery untuk melindungi sebagian hari saja.  
-* Dalam kondisi tersebut, kuota tidak berkurang dan *streak* menjadi 0\.  
-* Pengguna mendapatkan informasi bahwa *streak* telah terputus, termasuk jumlah Streak Recovery yang masih dimiliki dan progres pengisian ulang XP. Pesan alasan sama dengan reset otomatis: "Streak kamu direset karena hari yang terlewat melebihi jumlah Streak Recovery."
+* Dalam kondisi tersebut, kuota tidak berkurang dan *streak* dimulai kembali dari 1\.  
+* Pengguna mendapatkan informasi bahwa *streak* telah terputus, termasuk jumlah Streak Recovery yang masih dimiliki dan progres pengisian ulang XP.
 
 **Acceptance Criteria**
 
-1. Given pengguna melewatkan tiga hari dan hanya memiliki 2 Streak Recovery, when pengguna kembali membuka Dicoding, then sistem tidak menampilkan pilihan penggunaan Streak Recovery, kuota tetap 2, *streak* menjadi 0, dan pengguna mendapatkan informasi mengenai alasan *streak* terputus.  
-2. Given pengguna memiliki 0 Streak Recovery dan melewatkan satu hari, when pengguna kembali membuka Dicoding, then *streak* menjadi 0\.
+1. Given pengguna melewatkan tiga hari dan hanya memiliki 2 Streak Recovery, when pengguna kembali melakukan aktivitas, then sistem tidak menampilkan pilihan penggunaan Streak Recovery, kuota tetap 2, *streak* dimulai kembali dari 1, dan pengguna mendapatkan informasi mengenai alasan *streak* terputus.  
+2. Given pengguna memiliki 0 Streak Recovery dan melewatkan satu hari, when pengguna kembali melakukan aktivitas, then *streak* dimulai kembali dari 1\.
 
 ## **US-2.4. Memperbarui Jumlah Streak Setelah Penggunaan Streak Recovery**
 
@@ -322,10 +318,11 @@ Sebagai pengguna, saya ingin melihat angka *streak* yang sesuai dengan keputusan
 
 **Requirements**
 
-* Selama pengguna belum memilih menggunakan Streak Recovery atau melakukan *reset streak*, sistem belum memperbarui status *streak*, dan aktivitas valid tidak menambah *streak*.  
+* Aktivitas valid pada hari pengguna kembali aktif tetap dicatat sebagai hari aktif, sesuai aturan Daily Streak yang berlaku.  
+* Selama pengguna belum memilih menggunakan Streak Recovery atau melakukan *reset streak*, sistem belum memperbarui status *streak*.  
 * Angka *streak* yang ditampilkan selama menunggu keputusan tetap menggunakan angka terakhir sebelum hari terlewat.  
-* Jika pengguna memilih menggunakan Streak Recovery, hari yang terlewat akan dilindungi, rangkaian *streak* tetap tersambung, dan angka *streak* tidak berubah. Aktivitas valid berikutnya menambah *streak* seperti biasa.  
-* Jika pengguna memilih *reset streak* atau jendela pemulihan berakhir, *streak* menjadi 0. Aktivitas valid berikutnya membuat *streak* menjadi 1.  
+* Jika pengguna memilih menggunakan Streak Recovery, hari yang terlewat akan dilindungi dan rangkaian *streak* tetap tersambung.  
+* Jika pengguna memilih *reset streak* atau jendela pemulihan berakhir, perhitungan *streak* dimulai kembali dari hari aktif pertama setelah hari terlewat.  
 * Hari yang dilindungi Streak Recovery hanya berfungsi menyambungkan *streak* dan tidak menambah angkanya.
 
 **Contoh:**
@@ -338,8 +335,8 @@ Pengguna aktif dari Senin sampai Kamis, melewatkan Jumat, lalu menggunakan Strea
 
 **Acceptance Criteria**
 
-1. Given pengguna aktif Senin sampai Kamis (*streak* 4), Jumat terlewat, dan memiliki 1 Streak Recovery, when pengguna membuka Dicoding pada Sabtu, memilih menggunakan Streak Recovery, lalu menyelesaikan kuis, then Jumat terlindungi dan *streak* bernilai 5 (Senin sampai Kamis, dan Sabtu). Jumat tidak menambah angka *streak*.  
-2. Given kondisi yang sama, when pengguna memilih *reset streak* lalu menyelesaikan kuis pada Sabtu, then *streak* menjadi 1 dan kuota Streak Recovery tetap 1\.  
+1. Given Jumat terlewat, pengguna memiliki 1 Streak Recovery, dan menyelesaikan kuis pada Sabtu, when pengguna memilih menggunakan Streak Recovery, then Jumat terlindungi dan *streak* tetap tersambung dari Senin sampai Sabtu dengan nilai 5. Jumat tidak menambah angka *streak*.  
+2. Given kondisi yang sama, when pengguna memilih *reset streak*, then *streak* dimulai kembali dari 1 pada Sabtu dan kuota Streak Recovery tetap 1\.  
 3. Given pengguna menyelesaikan tiga aktivitas valid pada hari yang sama setelah kembali aktif, when seluruh aktivitas diproses, then sistem hanya mencatat satu *streak* untuk hari tersebut.
 
 # **6\. Epic 3: Pengalaman Pengguna, Informasi, dan Notifikasi**
@@ -404,7 +401,7 @@ Sebagai pengguna, saya ingin mendapatkan pengingat ketika *streak* saya berisiko
 
 * Pengingat hanya ditampilkan ketika pengguna belum melakukan aktivitas valid pada hari berjalan, sementara *streak* dari hari sebelumnya masih aktif.  
 * Tujuan pengingat adalah mendorong pengguna melakukan aktivitas belajar sebelum hari berakhir.  
-* Ketika pengguna kembali membuka Dicoding setelah melewatkan hari, sistem menampilkan pilihan wajib antara menggunakan Streak Recovery atau melakukan *reset streak*.  
+* Ketika pengguna kembali melakukan aktivitas valid setelah melewatkan hari, sistem menampilkan pilihan wajib antara menggunakan Streak Recovery atau melakukan *reset streak*.  
 * Pilihan tersebut menampilkan informasi mengenai hari yang terlewat dan jumlah Streak Recovery yang akan digunakan.  
 * Pengingat hanya menggunakan kanal notifikasi *in-app*.
 
@@ -445,7 +442,7 @@ Kolom status menunjukkan apakah perilaku tersebut sudah disepakati atau masih be
 | Kuota sudah mencapai 3 dan pengguna mendapatkan XP | XP tidak lagi dihitung sebagai progres pengisian ulang. |
 | Satu aktivitas menghasilkan XP dalam jumlah besar | XP dapat menambahkan beberapa Streak Recovery sekaligus. Sisa XP tetap dihitung sebagai progres berikutnya selama kuota belum mencapai 3\. |
 | Terdapat beberapa hari yang belum terlindungi | Hari dilindungi secara berurutan, dimulai dari hari yang paling lama terlewat. Seluruh hari harus terlindungi agar *streak* dapat tersambung. |
-| Aktivitas masuk ke server saat status pending (tab lama, form yang sudah terbuka) | Tidak menambah *streak* dan tidak mengubah hari aktif terakhir. XP tetap diberikan. Lihat [[ADR-003 Mekanisme Pilihan Wajib Recovery atau Reset]]. |
+| Pengguna melakukan aktivitas pada hari kembali aktif | Aktivitas tetap dicatat sebagai hari aktif. Status *streak* menunggu keputusan pengguna atau berakhirnya jendela pemulihan. Lihat [[ADR-006 Pilihan Muncul Setelah Aktivitas]]. |
 | Pengguna berpindah zona waktu | Tidak relevan. Pergantian hari mengikuti WIB untuk semua pengguna. Lihat [[ADR-002 Pergantian Hari Mengikuti WIB]]. |
 | Event aktivitas terlambat diproses | Ditunda, lihat [[Deferred Edge Cases]]. |
 | Penggunaan berulang untuk tanggal yang sama | Sistem menggunakan kunci unik per pengguna dan tanggal. Request kedua tidak boleh mengurangi kuota kembali. |
@@ -473,13 +470,13 @@ Terlepas dari berbagai kondisi di atas, terdapat beberapa aturan utama yang haru
 
 ### **8.1. Alur Penggunaan Streak Recovery**
 
-Alur utama dimulai ketika pengguna kembali membuka Dicoding setelah melewatkan satu atau beberapa hari.
+Alur utama dimulai ketika pengguna kembali melakukan aktivitas valid setelah melewatkan satu atau beberapa hari.
 
 Sistem kemudian memeriksa apakah terdapat hari terlewat, apakah jumlah Streak Recovery mencukupi, dan apakah pengguna masih berada dalam jendela pemulihan.
 
 Jika seluruh kondisi terpenuhi, sistem menampilkan pilihan wajib kepada pengguna untuk menggunakan Streak Recovery atau melakukan *reset streak*.
 
-Streak Recovery hanya akan digunakan jika pengguna memilih opsi tersebut. Jika kuota tidak mencukupi, pengguna memilih *reset*, atau jendela pemulihan berakhir tanpa pilihan, *streak* menjadi 0 tanpa mengurangi kuota yang tersisa.
+Streak Recovery hanya akan digunakan jika pengguna memilih opsi tersebut. Jika kuota tidak mencukupi, pengguna memilih *reset*, atau jendela pemulihan berakhir tanpa aktivitas, *streak* akan dimulai kembali dari awal tanpa mengurangi kuota yang tersisa.
 
 ### **8.2. Alur Pendukung**
 

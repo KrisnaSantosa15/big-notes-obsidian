@@ -1,11 +1,15 @@
 ---
-status: accepted
+status: partially superseded
+superseded_by: "[[ADR-006 Pilihan Muncul Setelah Aktivitas]]"
 date: 2026-11-20
 project: "[[PRD Daily Streak Recovery]]"
 related:
   - "[[ADR-002 Pergantian Hari Mengikuti WIB]]"
 ---
 # ADR-003: Mekanisme pilihan wajib recovery atau reset
+
+> [!warning] Sebagian digantikan [[ADR-006 Pilihan Muncul Setelah Aktivitas]] (2026-12-02)
+> Waktu pilihan (setelah aktivitas, bukan saat membuka halaman), nilai reset (1, bukan 0), reset otomatis saat halaman dibuka, dan pesan reset sekali tampil tidak berlaku lagi. Status dihitung, pilihan wajib, penjagaan di server, dan XP tetap berlaku.
 
 ## Konteks
 
