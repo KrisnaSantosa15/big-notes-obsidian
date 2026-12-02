@@ -36,7 +36,10 @@ related:
 |---|---|---|---|
 | `recovery_quota` | `TINYINT UNSIGNED` | `3` | ADR-005. Baris lama terisi 3 otomatis |
 | `recovery_xp` | `SMALLINT UNSIGNED` | `0` | ADR-004, 0 sampai 499 |
-| `pending_since` | `DATE` | `null` | ADR-006. Hari kembali aktif yang menunggu pilihan |
+| `pending_since` | `DATE` | `null` | ADR-006. Hari aktif pertama setelah hari terlewat, menunggu pilihan |
+| `pending_streak` | `TINYINT UNSIGNED` | `0` | ADR-006. Jumlah hari aktif berturut-turut sejak `pending_since` |
+
+Hari aktif terakhir masa pending = `pending_since + pending_streak - 1`. Keduanya dikosongkan (`null`, 0) setelah memilih atau restart.
 
 Tidak ada `has_unseen_reset_notice`: informasi streak terputus dikirim lewat session flash saat aktivitas (ADR-006).
 
@@ -77,11 +80,11 @@ Domain service `Dicoding/Domain/DailyStreak/Services/MissedDayService`:
 missedDays(Carbon $lastCheckInDay, Carbon $today, StreakDays $protectedDays): StreakDays
 ```
 
-Signature sekarang (PR 1). Untuk ADR-006, batas akhirnya perlu bisa berupa `pending_since`, bukan selalu hari ini.
+Parameter kedua adalah hari kembali: `pending_since` jika terisi, selain itu hari ini.
 
 Hasil: hari setelah `lastCheckInDay` sampai **sebelum `pending_since`** (atau sampai kemarin jika `pending_since` kosong), dikurangi hari terlindungi. Hari terlindungi dan hari terlewat dibungkus VO `StreakDays` (`contains()`, `count()`, `getDateStrings()`, `fromDateStrings()`).
 
-Hari sebelum tanggal rilis fitur (konfigurasi) tidak bisa dilindungi (PRD §7, §11.2), jadi jarak yang mencakup hari itu langsung Expired.
+Hari sebelum tanggal rilis fitur (konfigurasi) tidak bisa dilindungi (PRD §7, §11.2), jadi jarak yang mencakup hari itu langsung Broken.
 
 Diputuskan 2026-11-20: **tidak** memperluas `StreakGapPolicy` dan tidak memakai `EXEMPT_DATES` (perbaikan insiden 2026-10-21, bukan bagian fitur). `StreakGapPolicy` dibiarkan seperti di master dan tidak dipakai jalur flag hidup.
 
@@ -91,9 +94,10 @@ Diputuskan 2026-11-20: **tidak** memperluas `StreakGapPolicy` dan tidak memakai 
 |---|---|
 | `missedDays = 0` | `Normal` |
 | `1 ≤ missedDays ≤ quota` **dan** hari ini ≤ hari terlewat pertama + kuota | `Pending` |
-| `missedDays > quota`, **atau** jendela pemulihan lewat | `Expired` |
+| `missedDays > quota`, **atau** jendela pemulihan lewat | `Broken` |
+| Pending, tapi ada hari tanpa aktivitas setelah hari aktif terakhir masa pending | `Broken` (sementara, menunggu jawaban Kevin, ADR-006 Pertanyaan terbuka) |
 
-Tanpa `pending_since`, aturan jendela otomatis terpenuhi (hari terlewat dihitung sampai kemarin). Aturan ini baru berpengaruh saat `pending_since` terisi dan user tidak memilih.
+Jendela pemulihan juga membatasi waktu memilih (§5.1, US-2.4, §7). Tanpa `pending_since`, aturan jendela otomatis terpenuhi (hari terlewat dihitung sampai kemarin). Aturan ini baru berpengaruh saat `pending_since` terisi dan user belum memilih. Akibatnya user dengan kuota 1 harus memilih di hari ia kembali.
 
 ### Aggregate per use case
 
@@ -101,11 +105,13 @@ Mengikuti pola DailyAddOns. Semua di `Dicoding/Domain/DailyStreak/`.
 
 | Aggregate | Method | Aturan | Event |
 |---|---|---|---|
-| `DailyStreakIncrease` | `increase()` | Sudah aktif hari ini: diam. **Pending:** isi `pending_since = hari ini` jika kosong, streak tetap (pilihan ditampilkan). **Expired:** restart, streak 2 jika `pending_since` = kemarin, selain itu 1, `pending_since` dikosongkan. **Normal:** +1 | `DailyStreakWasIncreased`, plus event pilihan diperlukan (Pending) atau streak terputus dengan streak lama (Expired). Nama event diputuskan di PR 3 |
-| `DailyStreakRecovery` | `recover()` | Wajib Pending dan `pending_since` terisi. Melindungi semua hari terlewat, kuota −N, streak **+1**, `last_check_in_day = pending_since`, `pending_since` dikosongkan | `DailyStreakWasRecovered` (user, tanggal, `quota_after`) |
-| | `reset()` | Wajib Pending dan `pending_since` terisi. Streak **1**, `last_check_in_day = pending_since`, `pending_since` dikosongkan, kuota tetap | `DailyStreakWasResetByChoice` |
+| `DailyStreakIncrease` | `increase()` | Sudah aktif hari ini (Normal): diam. **Pending:** kolom kosong jadi `pending_since = hari ini`, `pending_streak = 1`; sehari setelah hari aktif terakhir masa pending jadi `pending_streak + 1`; hari yang sama tidak berubah. Streak tetap, pilihan ditampilkan di **setiap** aktivitas. **Broken:** restart, streak `pending_streak + 1` jika hari aktif terakhir masa pending = kemarin, selain itu 1, kolom pending dikosongkan. **Normal:** +1 | `DailyStreakWasIncreased`, plus `DailyStreakRecoveryWasOffered` (user, tanggal terlewat, kuota) saat Pending, atau `DailyStreakWasBroken` (user, streak lama, kuota) saat Broken. Diputuskan 2026-12-02 |
+| `DailyStreakRecovery` | `recover()` | Wajib Pending dan `pending_since` terisi. Melindungi semua hari terlewat, kuota −N, streak **lama + `pending_streak`**, `last_check_in_day` = hari aktif terakhir masa pending, kolom pending dikosongkan | `DailyStreakWasRecovered` (user, tanggal, `remaining_recovery_quota`, `current_streak`) |
+| | `reset()` | Wajib Pending dan `pending_since` terisi. Streak **`pending_streak`**, `last_check_in_day` = hari aktif terakhir masa pending, kolom pending dikosongkan, kuota tetap | `DailyStreakWasResetByChoice` |
+
+Contoh (kuota 3, Senin sampai Rabu aktif, Kamis terlewat): Jumat belajar lalu memilih, recover 4 dan reset 1. Jumat belajar, browser ditutup, Sabtu belajar lalu memilih, recover 5 dan reset 2.
 | `StreakRecoveryXpEarning` | `earn(int $xp)` | Kuota 3: diam. Di bawah 3: tambah `recovery_xp`, setiap kelipatan 500 jadi +1 kuota dan sisa dibawa. Saat kuota mencapai 3, `recovery_xp` jadi 0 dan sisa dibuang (ADR-004) | `StreakRecoveryWasEarned` (jika kuota bertambah) |
-| `StreakRecoveryQuotaCorrection` | `correct(int $delta, string $reason)` | Hasil 0 sampai 3, admin wajib | `StreakRecoveryQuotaWasCorrected` |
+| `StreakRecoveryQuotaCorrection` | `correct(int $quotaChange, string $reason)` | Hasil 0 sampai 3, admin wajib | `StreakRecoveryQuotaWasCorrected` |
 
 Tidak ada `DailyStreakExpiration` (ADR-006).
 
@@ -122,7 +128,7 @@ Satu repository konkret per aggregate (`createAggregate()` + `save()`), tanpa in
 | Specification | Dipicu oleh | Isi |
 |---|---|---|
 | `IncreaseDailyStreakSpecification` | 3 listener aktivitas saat flag hidup | Transaksi DB, baris dikunci `lockForUpdate`, `increase()`, simpan. Listener event menulis session flash (modal streak, modal pilihan, alasan streak terputus) |
-| `ChooseDailyStreakRecoverySpecification` | `POST` pilihan user | Transaksi + lock, hitung ulang hari terlewat, `recover()` atau `reset()`. Klik ganda: request kedua mendapat `NOT_PENDING` karena `pending_since` sudah kosong |
+| `ChooseDailyStreakRecoverySpecification` | `POST` pilihan user | Transaksi + lock, hitung ulang hari terlewat, `recover()` atau `reset()`. Klik ganda: request kedua mendapat `NOT_PENDING` karena `pending_since` sudah kosong. Jendela lewat juga `NOT_PENDING` |
 | `EarnStreakRecoveryXpSpecification` | `CoreLearningXPService` setelah `recordAndIncrementXp()` berhasil | Transaksi + lock, `earn()`, simpan. Lewat satu helper privat agar keenam sumber XP tercakup (ADR-004) |
 | `CorrectStreakRecoveryQuotaSpecification` | Halaman admin | `correct()` dan simpan |
 
@@ -134,10 +140,10 @@ Catatan:
 
 - `POST /api/v1/daily-streak/recovery` dengan `choice = recover|reset`. Action tipis ke Specification, respons memakai `PayloadResponseStatus`.
 - **Modal pilihan wajib (ADR-006):**
-  - Muncul pertama kali lewat session flash setelah aktivitas (listener).
-  - Muncul lagi di setiap akses selama `pending_since` terisi, hanya **membaca** (tanpa cek Expired dan tanpa menulis).
+  - Muncul lewat session flash setelah **setiap** aktivitas selama Pending (listener), termasuk setelah browser ditutup tanpa memilih (klarifikasi Kevin 2026-12-02).
+  - Membuka halaman saja tidak memunculkan pilihan. Tidak ada pembacaan status saat GET.
   - Lokasi: classroom v3 dan v4 (`academytutorials/show.blade.php`), dashboard Inertia ([[Open Questions]] #3, UI/UX).
-- **Informasi streak terputus (US-2.3):** session flash dari listener saat Expired, berisi alasan, kuota, dan progres XP.
+- **Informasi streak terputus (US-2.3):** session flash dari listener saat Broken, berisi alasan, kuota, dan progres XP.
 - **Kuota dan dua progress bar:** Total XP dan Recovery XP `x/500`, atau tulisan "Recovery penuh" saat 3/3 (ADR-004).
 - **Kalender:**
   - Hari terlindungi diberi penanda berbeda.
@@ -158,13 +164,13 @@ Aturan: **satu PR, satu aggregate** (keputusan 2026-11-20). Setiap aggregate men
 
 | PR | Aggregate | Layer | Isi |
 |---|---|---|---|
-| 1 | `DailyStreakRecovery` | Domain | `MissedDayService`, enum `DailyStreakStatus` (+ aturan jendela), aggregate recover (+1) / reset (1) dari `pending_since`, unit test, repository + gateway kosong |
-| 2 | `DailyStreakRecovery` | Infra + Web | Migration (`recovery_quota`, `pending_since`, `daily_streak_protected_days`, `daily_streak_recovery_transactions`), gateway, `ChooseDailyStreakRecoverySpecification`, `POST /api/v1/daily-streak/recovery`, integration test |
-| 3 | `DailyStreakIncrease` | Domain | Aggregate (Pending isi `pending_since`, Expired restart 1 atau 2, Normal +1), event pilihan dan streak terputus, unit test, repository |
+| 1 | `DailyStreakRecovery` | Domain | `MissedDayService`, enum `DailyStreakStatus` (+ aturan jendela), aggregate recover (+ `pending_streak`) / reset (`pending_streak`), unit test, repository + gateway kosong |
+| 2 | `DailyStreakRecovery` | Infra + Web | Migration (`recovery_quota`, `pending_since`, `pending_streak`, `daily_streak_protected_days`, `daily_streak_recovery_transactions`), gateway, `ChooseDailyStreakRecoverySpecification`, `POST /api/v1/daily-streak/recovery`, integration test |
+| 3 | `DailyStreakIncrease` | Domain | Aggregate (Pending isi atau tambah kolom pending, Broken restart `pending_streak + 1` atau 1, Normal +1), event pilihan dan streak terputus, unit test, repository |
 | 4 | `DailyStreakIncrease` | Infra | `IncreaseDailyStreakSpecification`, 3 listener bercabang flag, listener session flash, integration test |
 | 5 | `StreakRecoveryXpEarning` | Domain | Aggregate refill, unit test, repository |
 | 6 | `StreakRecoveryXpEarning` | Infra | Migration `recovery_xp`, spec, hook di `CoreLearningXPService`, integration test |
-| 7+ | (UI) | Frontend | Modal pilihan (flash + baca `pending_since`), info streak terputus, kuota + progress bar, kalender. Menunggu UI/UX ([[Open Questions]] #3) |
+| 7+ | (UI) | Frontend | Modal pilihan (dari flash), info streak terputus, kuota + progress bar, kalender. Menunggu UI/UX ([[Open Questions]] #3) |
 | 8 | `StreakRecoveryQuotaCorrection` | Domain | Aggregate, unit test, repository |
 | 9 | `StreakRecoveryQuotaCorrection` | Infra + Web | Spec, halaman admin (US-1.4), integration test |
 | Fase 2 | | | Event tracking (recover/reset/terputus), toast refill dan konfirmasi (US-3.2 sampai 3.4) |

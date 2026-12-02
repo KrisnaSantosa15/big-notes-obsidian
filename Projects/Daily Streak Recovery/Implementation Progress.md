@@ -57,11 +57,11 @@ Flag `daily_streak_recovery` tetap mati sampai PR 1 sampai 4 dan modal UI merge.
 | 2026-12-01 | Respons JSON, bukan Inertia | Guideline Inertia: tulis lewat `useMutateData`, lalu `router.reload({ only })`. `router.post` menjalankan ulang GET halaman |
 | 2026-12-01 | Tanpa middleware `developer` dan tanpa cast `(int) Auth::id()` | Admin juga bisa punya streak; rule `integer|min:1` di spec sudah memvalidasi |
 
-### Belum diputuskan
+### Belum diputuskan (semua sudah diputuskan 2026-12-02)
 
-- Saat flag mati, middleware `features:` me-redirect ke home, bukan JSON 404 (sama dengan API gamification).
-- 404 untuk user tanpa baris streak memakai pesan teknis bahasa Inggris dari `ObjectNotFoundException`.
-- Sebutan `delta` di Technical Design §3 (`correct(int $delta, ...)`) dan ADR-005 belum diganti.
+- ~~Saat flag mati, middleware `features:` me-redirect ke home, bukan JSON 404.~~ Diputuskan 2026-12-02: dibiarkan. Sama dengan API gamification, dan saat flag mati modal tidak muncul sehingga endpoint tidak dipanggil.
+- ~~404 untuk user tanpa baris streak memakai pesan teknis bahasa Inggris.~~ Diputuskan 2026-12-02: dibiarkan. Modal hanya muncul saat Pending, yang pasti punya baris streak.
+- ~~Sebutan `delta` di Technical Design §3 dan ADR-005.~~ Diganti `quotaChange` / `quota_change` 2026-12-02.
 
 ## PR 4: Increase Infra (2026-12-02)
 
@@ -124,20 +124,21 @@ Hasil akhir: `DailyStreaksGateway` menyusut jadi gateway baca (tampilan dan lead
 
 [[ADR-006 Pilihan Muncul Setelah Aktivitas]] menggantikan sebagian ADR-003. Pilihan muncul setelah aktivitas valid pertama, reset jadi 1, recover menghitung hari kembali, kolom `pending_since`. Tidak ada expiration, cron, atau penulisan saat GET. PRD Obsidian dan [[Technical Design]] sudah disesuaikan.
 
-Dampak ke PR yang sudah ada:
+Dampak ke PR yang sudah ada (diperbarui setelah klarifikasi Kevin: pilihan muncul ulang hanya setelah aktivitas, ditambah `pending_streak`):
 
-| PR | Perubahan |
-|---|---|
-| 1 | `recover()` jadi streak lama + 1 dan `reset()` jadi 1, keduanya `last_check_in_day = pending_since`. Hari terlewat dihitung sampai sebelum `pending_since`. Aturan jendela di status. Hari sebelum rilis tidak bisa dilindungi |
-| 2 | Migration `pending_since`. Gateway `protectDays`/`resetStreak` menulis streak, hari terakhir, dan mengosongkan `pending_since`. Test disesuaikan |
-| 3 | Pending mengisi `pending_since` dan memicu event pilihan. Expired restart (2 jika `pending_since` kemarin, selain itu 1) dan memicu event streak terputus |
-| 4 | Gateway menyimpan `pending_since`, listener flash modal pilihan dan alasan streak terputus |
-| 7, 8 | Dihapus |
+| PR | Status | Perubahan |
+|---|---|---|
+| 1 | Sebagian sudah di-commit | Sudah: hari terlewat sampai sebelum `pending_since`, aturan jendela, recover/reset dari `pending_since`. Sisa: recover = lama + `pending_streak`, reset = `pending_streak`, `last_check_in_day` = hari aktif terakhir masa pending, Broken untuk hari bolong di masa pending (menunggu Kevin), enum `EXPIRED` → `BROKEN` |
+| 2 | Sebagian sudah di-commit | Sudah: migration `pending_since`, `updateStreak`. Sisa: migration `pending_streak`, `updateStreak` mengosongkan `pending_streak` |
+| 3 | Belum | Pending mengisi atau menambah kolom pending dan memicu event pilihan di setiap aktivitas. Broken restart `pending_streak + 1` atau 1 dan memicu event streak terputus |
+| 4 | Belum | Gateway menyimpan kolom pending, listener flash modal pilihan dan alasan streak terputus |
+| 7, 8 | Dihapus | |
+
+Menunggu Kevin: hari bolong di tengah masa pending (ADR-006 Pertanyaan terbuka). Nama event PR 3 diputuskan 2026-12-02: `DailyStreakRecoveryWasOffered` dan `DailyStreakWasBroken`, enum `DailyStreakStatus::EXPIRED` diganti `BROKEN` (istilah PRD "terputus") (bukan memakai `DailyStreakWasIncreased` dengan `previous_streak`, agar tiap event punya satu arti dan event tracking Fase 2 bisa menghitung streak putus).
 
 ## Langkah berikutnya
 
-1. Hapus branch `expiration-domain` dan `expiration-infra` (lokal, perlu konfirmasi).
-2. Sesuaikan PR 1 (TDD), lalu merge turun ke PR 2, 3, 4 dan sesuaikan masing-masing.
-3. Preflight + buka PR 1 (base `master`). Risk assessment ditulis Krisna. Lalu PR 2, 3 (base PR 1) dan PR 4.
-4. Cek risiko §8 Technical Design sebelum PR 2 merge.
-5. Tanyakan status desain UI/UX modal pilihan dan info streak terputus (deadline 27/11 sudah lewat).
+1. Sesuaikan PR 1 dan PR 2 untuk `pending_streak` (TDD), lalu merge turun ke PR 3, 4 dan sesuaikan masing-masing.
+2. Preflight + buka PR 1 (base `master`). Risk assessment ditulis Krisna. Lalu PR 2, 3 (base PR 1) dan PR 4.
+3. Cek risiko §8 Technical Design sebelum PR 2 merge.
+4. Tanyakan status desain UI/UX modal pilihan dan info streak terputus (deadline 27/11 sudah lewat).

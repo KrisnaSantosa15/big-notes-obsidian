@@ -27,7 +27,7 @@ Semua akun Dicoding, baik lama, baru, maupun yang akan datang, harus memiliki 3 
 | `usage` | −N | Satu transaksi per keputusan "recover". Baris hari yang dilindungi menyimpan id transaksi ini |
 | `admin` | ± | Wajib alasan dan `admin_id`. Hasil akhir tetap 0 sampai 3 |
 
-Setiap transaksi menyimpan waktu, delta, sumber, dan `quota_after`, jadi riwayat terbaca tanpa transaksi pembuka.
+Setiap transaksi menyimpan waktu, `quota_change`, sumber, dan `quota_after`, jadi riwayat terbaca tanpa transaksi pembuka.
 
 ### Keputusan reset tidak masuk ledger
 
