@@ -110,11 +110,12 @@
 		{
 			"id": "pr5",
 			"type": "text",
-			"text": "**PR 5** · StreakRecoveryXpEarning Domain\n`belum ada branch`",
+			"text": "**PR 5** · StreakRecoveryXpEarning Domain\n`xp-earning-domain` · lokal",
 			"x": 720,
 			"y": 80,
 			"width": 320,
-			"height": 100
+			"height": 100,
+			"color": "3"
 		},
 		{
 			"id": "pr7",
@@ -148,11 +149,12 @@
 		{
 			"id": "pr6",
 			"type": "text",
-			"text": "**PR 6** · StreakRecoveryXpEarning Infra\n`belum ada branch`",
+			"text": "**PR 6** · StreakRecoveryXpEarning Infra\n`xp-earning-infra` · lokal",
 			"x": 720,
 			"y": 240,
 			"width": 320,
-			"height": 100
+			"height": 100,
+			"color": "3"
 		},
 		{
 			"id": "pr8",
@@ -277,6 +279,14 @@
 			"fromSide": "bottom",
 			"toNode": "pr4",
 			"toSide": "top"
+		},
+		{
+			"id": "e_pr2_pr6",
+			"fromNode": "pr2",
+			"fromSide": "bottom",
+			"toNode": "pr6",
+			"toSide": "left",
+			"label": "merge"
 		}
 	]
 }

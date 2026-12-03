@@ -125,7 +125,7 @@ Satu repository konkret per aggregate (`createAggregate()` + `save()`), tanpa in
 |---|---|---|
 | `IncreaseDailyStreakSpecification` | 3 listener aktivitas saat flag hidup | Transaksi DB, baris dikunci `lockForUpdate`, `increase()`, simpan. Listener event menulis session flash (modal streak, modal pilihan, alasan streak terputus) |
 | `ChooseDailyStreakRecoverySpecification` | `POST` pilihan user | Transaksi + lock, hitung ulang hari terlewat sampai kemarin, `recover()` atau `reset()`. Klik ganda: request kedua mendapat `NOT_PENDING` karena `last_check_in_day` sudah hari ini |
-| `EarnStreakRecoveryXpSpecification` | `CoreLearningXPService` setelah `recordAndIncrementXp()` berhasil | Transaksi + lock, `earn()`, simpan. Lewat satu helper privat agar keenam sumber XP tercakup (ADR-004). Helper langsung keluar saat flag `daily_streak_recovery` mati |
+| `EarnStreakRecoveryXpSpecification` | `CoreLearningXPService` setelah `recordAndIncrementXp()` berhasil | Transaksi + lock, `earn()`, simpan. Lewat satu helper privat agar keenam sumber XP tercakup (ADR-004). Helper `recordXp()` tidak menjalankan use case saat `FeatureUsersGateway::isEnabled('daily_streak_recovery')` false |
 | `CorrectStreakRecoveryQuotaSpecification` | Halaman admin | `correct()` dan simpan |
 
 Catatan:

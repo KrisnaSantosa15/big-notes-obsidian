@@ -25,8 +25,8 @@ Buka versi interaktif: [[Daily Streak Recovery Stack Map.canvas]]
 | 2 | `DailyStreakRecovery` Infra + Web | `feature/daily-streak-recovery/recovery-infra` (base PR 1) | **Open** [#6617](https://github.com/dicoding-dev/dicoding/pull/6617), HEAD `2f21378` | 7 commit bersih: 3 migration, gateway, enum + spec + integration test, action, route. Lihat [PR 2](#pr-2-infra--web-2026-12-01) |
 | 3 | `DailyStreakIncrease` Domain | `feature/daily-streak-recovery/increase-domain` (base PR 1) | **Open** [#6623](https://github.com/dicoding-dev/dicoding/pull/6623), HEAD `9244d72` | 5 commit desain + 3 commit fixer (S4, S3, R1). Normal +1, Pending memicu Offered, Broken restart 1 + Broken. Unit 38 |
 | 4 | `DailyStreakIncrease` Infra | `feature/daily-streak-recovery/increase-infra` (base PR 3, merge PR 2) | **Open** [#6624](https://github.com/dicoding-dev/dicoding/pull/6624), HEAD `e9041e2` | 1 merge PR 2 + 6 commit: gateway `increaseStreak`, spec, listener flash, registrasi provider, 3 listener bercabang flag, integration test. Lihat [PR 4](#pr-4-increase-infra-2026-12-02) |
-| 5 | `StreakRecoveryXpEarning` Domain | | Belum | Base PR 1 |
-| 6 | `StreakRecoveryXpEarning` Infra | | Belum | Butuh PR 2 + PR 5 |
+| 5 | `StreakRecoveryXpEarning` Domain | `feature/daily-streak-recovery/xp-earning-domain` (base PR 1) | **Lokal**, HEAD `74462fe` | 5 commit: 2 event, stub gateway `earnRecoveryXp`, translasi, aggregate + repository + `StreakRecoveryXpEarningTest` (9 test). Unit DailyStreak 37. Belum preflight. Lihat [PR 5 dan 6](#pr-5-dan-6-xp-earning-2026-12-03) |
+| 6 | `StreakRecoveryXpEarning` Infra | `feature/daily-streak-recovery/xp-earning-infra` (base PR 5, merge PR 2) | **Lokal**, HEAD `c4e9b57` | 1 merge PR 2 + 5 commit: migration `recovery_xp`, gateway, spec, hook `CoreLearningXPService` + unit test, integration test. Belum preflight |
 | 7 | ~~`DailyStreakExpiration` Domain~~ | `feature/daily-streak-recovery/expiration-domain` | **Dibatalkan** (ADR-006) | Branch lokal (4 commit) akan dihapus setelah konfirmasi |
 | 8 | ~~`DailyStreakExpiration` Infra~~ | `feature/daily-streak-recovery/expiration-infra` | **Dibatalkan** (ADR-006) | Branch lokal tanpa commit sendiri, akan dihapus |
 | 9+ | UI | | Belum | Tunggu UI/UX ([[Open Questions]] #3) |
@@ -168,6 +168,44 @@ Keputusan lintas PR:
 - `@throws` di PR 1 (`DailyStreakRecovery`, `DailyStreakRecoveryRepository`) dan PR 2 (`ChooseDailyStreakRecoverySpecification`) dibiarkan. Kode baru mulai PR 3 tanpa `@throws` (CLAUDE.md, aggregate APD).
 - Flash modal pilihan dan alasan streak terputus tetap di PR UI, bukan PR 4 (menyimpang dari Konsekuensi ADR-006 untuk PR 4).
 
+## PR 5 dan 6: XP Earning (2026-12-03)
+
+PR 5 (domain):
+- Event `StreakRecoveryXpWasEarned` (`user_id`, `earned_xp`, `recovery_xp_before/after`, `recovery_quota_before/after`) dan `StreakRecoveryWasRefilled` (`user_id`, `refilled_quota`, `recovery_quota_after`)
+- Aggregate `StreakRecoveryXpEarning::earn(int $xp)`: kuota 3 tidak melakukan apa pun. Di bawah 3, kuota bertambah `min(intdiv(recovery_xp + xp, 500), 3 - kuota)`, sisa XP dibawa, dan dibuang saat kuota penuh. Konstanta `XP_PER_RECOVERY = 500` privat, `MAX_QUOTA = 3` publik (dipakai repository)
+- Getter hasil dijaga `DAILY_STREAK.XP_EARNING.NOT_EARNED_YET` (translasi id/en)
+- Repository: tanpa baris `daily_streaks` dianggap kuota penuh; `save()` hanya saat `StreakRecoveryXpWasEarned` ada
+
+PR 6 (infra):
+- Migration `daily_streaks.recovery_xp` (`SMALLINT UNSIGNED`, default 0) setelah `recovery_quota`
+- Gateway: `findDailyStreak` ikut memilih `recovery_xp`; `earnRecoveryXp` meng-update `recovery_xp` + `recovery_quota`, dan jika kuota bertambah menulis satu transaksi `xp_reward` (`quota_change` = jumlah isi ulang, `quota_after` = kuota baru)
+- `EarnStreakRecoveryXpSpecification` (`user_id`, `xp`), catch `InvariantException` (pelajaran #6301)
+- `CoreLearningXPService`: helper privat `recordXp()` menggantikan keenam `recordAndIncrementXp` (XP dasar tutorial/exam/submission, bonus buff, loyalty, daily commit). Use case hanya dijalankan jika pencatatan berhasil (bukan duplikat `INSERT IGNORE`) dan `FeatureUsersGateway::isEnabled('daily_streak_recovery')`
+- Test: `EarnStreakRecoveryXpIntegrationTest` (3: kuota penuh, progres, isi ulang + `xp_reward`), `CoreLearningXPServiceTest` +3 (flag mati, XP tidak tercatat, XP dasar + bonus dihitung). Unit 35, integration Earn 3 / CoreLearningXP 8 / Choose 5, psalm bersih
+
+### Keputusan PR 6
+
+| Keputusan | Alasan |
+|---|---|
+| Base PR 5, merge PR 2 | Pola sama dengan PR 4; tidak butuh PR 3/4 |
+| Cek flag lewat `FeatureUsersGateway` yang diinject, di helper service | Konvensi gamification: keempat pemanggil `CoreLearningXPService` memakai `featureUsersGateway->isEnabled('gamification_core_learning_xp')`. `Feature::isEnabled` statis tidak bisa dipakai di unit test (BusinessCase PHPUnit murni) |
+| Use case lewat `UseCase::run` di dalam transaksi pemanggil | Savepoint: kegagalan recovery hanya me-rollback bagian recovery dan mengembalikan payload gagal, pemberian XP tetap. Preseden `UseCase` diinject ke service: settlement plugin |
+| Spec divalidasi `xp` `min:1` | XP 0 tidak pernah dicatat (pemanggil keluar saat `<= 0`) |
+
+Catatan: flag per user dievaluasi untuk user yang login. Saat submission di-accept, yang login reviewer, bukan siswa. Tidak berpengaruh jika flag dinyalakan global; perilaku sama dengan `gamification_core_learning_xp`.
+
+### Preflight PR 5 dan 6 (2026-12-03, belum push)
+
+| PR | Report | HEAD | Risk (author) | Review | Cek | Status |
+|---|---|---|---|---|---|---|
+| 5 | `/tmp/dicoding-pr-preflight.wp7CDh/report.json` (base `origin/.../recovery-domain`) | `74462fe` | medium: "add streak recovery xp earning and refill its quota when possible (< 3 quota)" | rules + simplicity tanpa temuan | diff bersih, psalm 0, unit 37 | Digest `c9c33f35...aaa3b25`, **menunggu ack**, lalu push + PR |
+| 6 | `/tmp/dicoding-pr-preflight.1TWIMI/report.json` (base `feature/.../xp-earning-domain`) | `c4e9b57` | medium: "record xp earning for streak recovery" | simplicity tanpa temuan; rules: CR-1, CR-2 (question), keduanya dismissed oleh author | diff bersih, psalm 0, integration 32, unit 140 | Digest `103c9b3a...b4194`, menunggu ack setelah PR 5 di remote |
+
+Salinan report disimpan di `Preflight/pr5-xp-earning-domain-report.json` dan `Preflight/pr6-xp-earning-infra-report.json` (vault ini). Helper membaca dari `/tmp`; jika `/tmp` hilang, salin balik ke `mktemp -d /tmp/dicoding-pr-preflight.XXXXXX` lalu jalankan `refresh`/`validate` dengan `--base` yang sama.
+
+- CR-1 (dismissed oleh author 2026-12-03): flag dievaluasi untuk user login (`Feature::isEnabled` -> `Auth`), bukan siswa penerima XP. Jalur submission accept (reviewer manual, atau auto review lewat `oauth2`) mengikuti flag reviewer/klien. Flag `gamification_core_learning_xp` di 5 pemanggil yang sama punya perilaku ini. Rencana rilis: toggle global untuk user, internal lewat `GET features/enabled?feature=...` (`FeatureEnablingAction`, per user login).
+- CR-2 (dismissed oleh author 2026-12-03, service dipertahankan; alasan masuk deskripsi PR): service Infrastructure memanggil `UseCase::run` di dalam spec lain. Preseden: 16 listener `GlobalDomainEventHandlers` + 10 `GlobalJobPushedHandlers` (setelah commit), settlement plugin (dipanggil dari `PaymentEventHandler`, juga listener), dan satu spec bersarang `ScheduleSheetSyncSpecification` (APD). Koreksi: `CoreLearningXPWasAwarded` DI-dispatch. Pemanggil menangkapnya lewat `captureDomainEvents($this->xpService)` ke aggregate (ExamFinish, SubmissionAccept, MCQ repo, ModuleCompletionService), lalu `UseCase::run` men-dispatch setelah commit dengan nama bertitik (`Dicoding.Domain.Gamification.CoreLearning.Events.CoreLearningXPWasAwarded`). Belum ada listener. Celah: hanya XP dasar; bonus buff, loyalty, daily commit tanpa event; XP submission yang diberikan `AcceptingCourseSubmissionRepository` tidak di-capture.
+
 ## Keputusan PR 5 dan 6 (2026-12-03)
 
 | Keputusan | Alasan |
@@ -176,13 +214,13 @@ Keputusan lintas PR:
 | Tanpa transaksi `default` | [[ADR-005 Kuota Awal dan Sumber Transaksi]], dikonfirmasi ulang |
 | Dua event: `StreakRecoveryXpWasEarned` dan `StreakRecoveryWasRefilled` | Jejak audit progres (PRD asli §7.1) lewat domain event log; nama `Refilled` (istilah PRD "pengisian ulang") agar tidak tertukar |
 | Hook di `CoreLearningXPService`, bukan gateway | Gateway tidak boleh memanggil use case; ADR-004 dikoreksi |
-| Semua di balik flag `daily_streak_recovery` | Helper keluar saat flag mati, tanpa query maupun lock |
+| Semua di balik flag `daily_streak_recovery` | Helper tidak menjalankan use case saat flag mati, tanpa query maupun lock |
 | Dua progress bar (Total XP dari gamification, Recovery XP dari `recovery_xp`) | PR UI; tidak ada penyimpanan baru untuk Total XP |
 | Respons request recover kedua tetap `NOT_PENDING` | Teks sekarang sudah benar untuk klik ganda maupun tanpa hari terlewat |
 
 ## Langkah berikutnya
 
-1. PR 5 `StreakRecoveryXpEarning` Domain (base PR 1), TDD.
+1. Preflight PR 5 (base PR 1) lalu PR 6 (base PR 5); tunggu risk assessment dari author.
 2. PR 10 `StreakRecoveryQuotaCorrection` Domain (base PR 1).
 3. Cek risiko §8 Technical Design sebelum PR 2 merge.
 4. Tanyakan status desain UI/UX modal pilihan dan info streak terputus (deadline 27/11 sudah lewat).

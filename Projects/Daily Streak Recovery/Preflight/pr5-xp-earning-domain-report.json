@@ -1,0 +1,124 @@
+{
+  "schema_version": 3,
+  "snapshot": {
+    "base_ref": "origin/feature/daily-streak-recovery/recovery-domain",
+    "base_sha": "653f238bc9567b091622a62712513a95f4bec9d1",
+    "merge_base": "653f238bc9567b091622a62712513a95f4bec9d1",
+    "head_sha": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+    "diff_sha256": "fb6e1cd60729765c4eed85d3533224c729c7fe84fd8bceea2a00567e5323d6e5",
+    "policy_sha256": "026b862412ab4f557fb8d781d35736918b38b3d49fa0d3399c8594783d634632"
+  },
+  "review_snapshot": {
+    "base_ref": "origin/feature/daily-streak-recovery/recovery-domain",
+    "base_sha": "653f238bc9567b091622a62712513a95f4bec9d1",
+    "merge_base": "653f238bc9567b091622a62712513a95f4bec9d1",
+    "head_sha": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+    "diff_sha256": "fb6e1cd60729765c4eed85d3533224c729c7fe84fd8bceea2a00567e5323d6e5",
+    "policy_sha256": "026b862412ab4f557fb8d781d35736918b38b3d49fa0d3399c8594783d634632"
+  },
+  "context": {
+    "changes": [
+      {
+        "status": "A",
+        "path": "Dicoding/Domain/DailyStreak/Aggregates/StreakRecoveryXpEarning.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/Domain/DailyStreak/Events/StreakRecoveryWasRefilled.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/Domain/DailyStreak/Events/StreakRecoveryXpWasEarned.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/Domain/DailyStreak/Repositories/StreakRecoveryXpEarningRepository.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/StorageGateways/DailyStreak/DailyStreakRecoveryGateway.php"
+      },
+      {
+        "status": "A",
+        "path": "app/tests/UnitTests/Domain/DailyStreak/StreakRecoveryXpEarningTest.php"
+      },
+      {
+        "status": "M",
+        "path": "lang/en/exception.php"
+      },
+      {
+        "status": "M",
+        "path": "lang/id/exception.php"
+      }
+    ],
+    "required_checks": [
+      "diff",
+      "psalm",
+      "tests"
+    ]
+  },
+  "purpose": "Add the StreakRecoveryXpEarning domain (ADR-004, PR 5): XP earned while the recovery quota is below 3 adds to recovery progress, every 500 XP refills one streak recovery up to 3, the rest is carried and discarded once the quota is full. Raises StreakRecoveryXpWasEarned and StreakRecoveryWasRefilled; the repository saves through a stub DailyStreakRecoveryGateway::earnRecoveryXp implemented in PR 6.",
+  "acceptance_criteria": [
+    "XP earned with a full recovery quota (3) is not counted, raises no event and is not saved.",
+    "A student without a daily streak row is treated as having a full recovery quota.",
+    "XP below the 500 refill target is kept as recovery progress.",
+    "Reaching 500 refills one streak recovery; XP for several refills refills them at once and keeps the remainder as progress.",
+    "XP left after the quota becomes full is discarded (recovery_xp 0).",
+    "Earned recovery XP is saved with the new recovery xp, recovery quota and refilled quota; reading the result before earning is rejected with DAILY_STREAK.XP_EARNING.NOT_EARNED_YET."
+  ],
+  "harness": {
+    "name": "Claude Code",
+    "version": "2.1.334 (Claude Code)"
+  },
+  "reviews": [
+    {
+      "role": "rules",
+      "status": "completed",
+      "head_sha": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+      "started_at": "2026-12-03T11:14:00+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Agent pr-rules (model claude-opus-5-5), full pr5.diff 397 lines/8 paths read from snapshot worktree at 74462fe vs CLAUDE.md and architecture.md; no findings"
+    },
+    {
+      "role": "simplicity",
+      "status": "completed",
+      "head_sha": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+      "started_at": "2026-12-03T11:14:00+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Agent pr-simplicity (model claude-opus-5-5), full pr5.diff 397 lines/8 paths read from snapshot worktree at 74462fe vs review-contract; no findings"
+    }
+  ],
+  "findings": [],
+  "checks": [
+    {
+      "name": "diff",
+      "status": "passed",
+      "command": "git diff --check origin/feature/daily-streak-recovery/recovery-domain...HEAD",
+      "head_sha": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+      "evidence": "exit 0, no whitespace errors"
+    },
+    {
+      "name": "psalm",
+      "status": "passed",
+      "command": "deck ai:psalm <5 changed Dicoding/*.php paths>",
+      "head_sha": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+      "evidence": "exit 0, no errors"
+    },
+    {
+      "name": "tests",
+      "status": "passed",
+      "command": "deck ai:test --filter='DailyStreak|StreakRecovery|MissedDay' --testsuite=unit",
+      "head_sha": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+      "evidence": "exit 0, OK 37 tests 132 assertions (pre-existing global PHPUnit deprecations only)"
+    }
+  ],
+  "risk": {
+    "source": "human",
+    "author": "KrisnaSantosa15",
+    "written_at": "2026-12-03T11:12:07+07:00",
+    "assessment": "add streak recovery xp earning and refill its quota when possible (< 3 quota)",
+    "level": "medium",
+    "review_route": "post-merge"
+  },
+  "acknowledgement": null
+}

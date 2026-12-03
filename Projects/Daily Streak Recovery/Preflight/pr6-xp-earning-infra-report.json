@@ -1,0 +1,168 @@
+{
+  "schema_version": 3,
+  "snapshot": {
+    "base_ref": "feature/daily-streak-recovery/xp-earning-domain",
+    "base_sha": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+    "merge_base": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+    "head_sha": "c4e9b573c075a1dacffac656ee8ef92aeb49128d",
+    "diff_sha256": "48624a5aee37814de7a4d4b43362e560bda1b7341af67ae14c47633d919bda9c",
+    "policy_sha256": "026b862412ab4f557fb8d781d35736918b38b3d49fa0d3399c8594783d634632"
+  },
+  "review_snapshot": {
+    "base_ref": "feature/daily-streak-recovery/xp-earning-domain",
+    "base_sha": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+    "merge_base": "74462fe64c238b3a3202b8c9a1d5d495c458d06f",
+    "head_sha": "c4e9b573c075a1dacffac656ee8ef92aeb49128d",
+    "diff_sha256": "48624a5aee37814de7a4d4b43362e560bda1b7341af67ae14c47633d919bda9c",
+    "policy_sha256": "026b862412ab4f557fb8d781d35736918b38b3d49fa0d3399c8594783d634632"
+  },
+  "context": {
+    "changes": [
+      {
+        "status": "A",
+        "path": "Dicoding/Domain/DailyStreak/Enums/DailyStreakRecoveryChoice.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/Services/Gamification/CoreLearningXPService.php"
+      },
+      {
+        "status": "M",
+        "path": "Dicoding/Infrastructure/StorageGateways/DailyStreak/DailyStreakRecoveryGateway.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/UseCases/DailyStreak/ChooseDailyStreakRecoverySpecification.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/UseCases/DailyStreak/EarnStreakRecoveryXpSpecification.php"
+      },
+      {
+        "status": "A",
+        "path": "Dicoding/Web/Api/V1/DailyStreaks/DailyStreakRecoveryStoreAction.php"
+      },
+      {
+        "status": "M",
+        "path": "app/api_routes.php"
+      },
+      {
+        "status": "A",
+        "path": "app/database/migrations/2026_12_01_100000_add_recovery_quota_to_daily_streaks_table.php"
+      },
+      {
+        "status": "A",
+        "path": "app/database/migrations/2026_12_01_100001_create_daily_streak_recovery_transactions_table.php"
+      },
+      {
+        "status": "A",
+        "path": "app/database/migrations/2026_12_01_100002_create_daily_streak_protected_days_table.php"
+      },
+      {
+        "status": "A",
+        "path": "app/database/migrations/2026_12_03_100000_add_recovery_xp_to_daily_streaks_table.php"
+      },
+      {
+        "status": "A",
+        "path": "app/tests/IntegrationTests/Specifications/DailyStreaks/ChooseDailyStreakRecoveryIntegrationTest.php"
+      },
+      {
+        "status": "A",
+        "path": "app/tests/IntegrationTests/Specifications/DailyStreaks/EarnStreakRecoveryXpIntegrationTest.php"
+      },
+      {
+        "status": "M",
+        "path": "app/tests/UnitTests/Infrastructure/Services/Gamification/CoreLearningXPServiceTest.php"
+      }
+    ],
+    "required_checks": [
+      "diff",
+      "psalm",
+      "tests"
+    ]
+  },
+  "purpose": "Record XP earning for streak recovery (ADR-004, PR 6): add daily_streaks.recovery_xp, implement DailyStreakRecoveryGateway::earnRecoveryXp (update recovery xp and quota, one xp_reward transaction when refilled), add EarnStreakRecoveryXpSpecification, and run it from a private recordXp helper wrapping all six CoreLearningXPService recordAndIncrementXp calls only when the XP is recorded and the daily_streak_recovery flag is on (FeatureUsersGateway, gamification convention). The branch merges PR 2 (#6617) for its migrations and gateway; those paths were reviewed in PR 2's preflight. Base is PR 5 (xp-earning-domain).",
+  "acceptance_criteria": [
+    "With the flag off, CoreLearningXPService behaves as before and runs no streak recovery use case.",
+    "XP not recorded (duplicate INSERT IGNORE) does not count toward a streak recovery.",
+    "Every recorded XP (base tutorial/exam/submission, buff bonus, loyalty bonus, daily commit) counts toward a streak recovery when the flag is on.",
+    "XP with a full quota changes nothing; XP below 500 updates recovery_xp; reaching 500 updates recovery_quota and recovery_xp and inserts one daily_streak_recovery_transactions row with source xp_reward, quota_change = refilled quota and quota_after = new quota.",
+    "A failing streak recovery use case does not stop the XP grant (UseCase::run returns a failed payload inside a savepoint)."
+  ],
+  "harness": {
+    "name": "Claude Code",
+    "version": "2.1.334 (Claude Code)"
+  },
+  "reviews": [
+    {
+      "role": "rules",
+      "status": "completed",
+      "head_sha": "c4e9b573c075a1dacffac656ee8ef92aeb49128d",
+      "started_at": "2026-12-03T11:14:00+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Agent pr-rules (model claude-opus-5-5), full pr6.diff 938 lines/14 paths (PR 6 own 6 paths in depth, PR 2 merge paths skimmed, reviewed in PR 2 preflight) vs CLAUDE.md and architecture.md; questions CR-1, CR-2"
+    },
+    {
+      "role": "simplicity",
+      "status": "completed",
+      "head_sha": "c4e9b573c075a1dacffac656ee8ef92aeb49128d",
+      "started_at": "2026-12-03T11:14:00+07:00",
+      "model": "claude-opus-5-5",
+      "evidence": "Agent pr-simplicity (model claude-opus-5-5), full pr6.diff 938 lines/14 paths (PR 6 own 6 paths in depth, PR 2 merge paths skimmed) vs review-contract; no findings"
+    }
+  ],
+  "findings": [
+    {
+      "id": "CR-1",
+      "severity": "question",
+      "status": "dismissed",
+      "reviewer": "rules",
+      "location": "Dicoding/Infrastructure/Services/Gamification/CoreLearningXPService.php:203",
+      "evidence": "FeatureUsersGateway::isEnabled checks the flag for the logged-in user, not the student receiving the XP; on submission acceptance (manual reviewer or auto review client) a per-user rollout follows the reviewer's flag",
+      "resolution": "Dismissed by author: production uses the global toggle; per-user internal testing only misses recovery progress from submission XP when the reviewer lacks the flag, and a non-tester keeps a full quota so nothing changes; same behaviour as gamification_core_learning_xp on the same path",
+      "accepted_by": "KrisnaSantosa15"
+    },
+    {
+      "id": "CR-2",
+      "severity": "question",
+      "status": "dismissed",
+      "reviewer": "rules",
+      "location": "Dicoding/Infrastructure/Services/Gamification/CoreLearningXPService.php:30-38",
+      "evidence": "An Infrastructure service runs UseCase::run inside other specifications; the common pattern is domain event -> listener -> UseCase::run after commit",
+      "resolution": "Dismissed by author: keep the service hook. CoreLearningXPWasAwarded is dispatched but only for base XP and is not captured on the AcceptingCourseSubmissionRepository path, so a listener would miss bonus, loyalty, daily commit and likely submission XP; the hook also keeps recovery progress in the XP transaction (ADR-004)",
+      "accepted_by": "KrisnaSantosa15"
+    }
+  ],
+  "checks": [
+    {
+      "name": "diff",
+      "status": "passed",
+      "command": "git diff --check feature/daily-streak-recovery/xp-earning-domain...HEAD",
+      "head_sha": "c4e9b573c075a1dacffac656ee8ef92aeb49128d",
+      "evidence": "exit 0, no whitespace errors"
+    },
+    {
+      "name": "psalm",
+      "status": "passed",
+      "command": "deck ai:psalm <3 changed PR 6 Dicoding/*.php paths>",
+      "head_sha": "c4e9b573c075a1dacffac656ee8ef92aeb49128d",
+      "evidence": "exit 0, no errors"
+    },
+    {
+      "name": "tests",
+      "status": "passed",
+      "command": "deck ai:test --filter='DailyStreak|CoreLearningXP' --testsuite=integration; deck ai:test --filter='CoreLearningXP|SettingModuleAsComplete|SavingMultipleChoiceAnswer|SaveAcceptedCourseSubmission|DailyStreak|StreakRecovery|MissedDay' --testsuite=unit",
+      "head_sha": "c4e9b573c075a1dacffac656ee8ef92aeb49128d",
+      "evidence": "exit 0, integration OK 32 tests 143 assertions; unit OK 140 tests 309 assertions (pre-existing global PHPUnit deprecations only)"
+    }
+  ],
+  "risk": {
+    "source": "human",
+    "author": "KrisnaSantosa15",
+    "written_at": "2026-12-03T11:12:07+07:00",
+    "assessment": "record xp earning for streak recovery",
+    "level": "medium",
+    "review_route": "post-merge"
+  },
+  "acknowledgement": null
+}
