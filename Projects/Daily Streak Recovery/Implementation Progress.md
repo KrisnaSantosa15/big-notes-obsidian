@@ -1,6 +1,6 @@
 ---
 date: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-03
 type: plan
 tags: [plan, dicoding, daily-streak, streak-recovery]
 project: "[[PRD Daily Streak Recovery]]"
@@ -17,14 +17,14 @@ Legenda warna: **Hijau** = Merged ke `master` · **Biru** = PR Open · **Ungu** 
 
 Buka versi interaktif: [[Daily Streak Recovery Stack Map.canvas]]
 
-## Status per PR (2026-12-02)
+## Status per PR (2026-12-03)
 
 | PR | Aggregate / Layer | Branch | Status | Catatan |
 |---|---|---|---|---|
-| 1 | `DailyStreakRecovery` Domain | `feature/daily-streak-recovery/recovery-domain` | Lokal, belum push | 6 commit (ke-6: whitelist `DailyStreak` di `DomainEventLogWriter`). `MissedDayService`, `DailyStreakStatus`, `StreakDays`, aggregate recover/reset, repository, gateway berisi stub TODO, translasi error |
-| 2 | `DailyStreakRecovery` Infra + Web | `feature/daily-streak-recovery/recovery-infra` (di atas PR 1) | Lokal, belum push | 9 commit. Lihat [PR 2](#pr-2-infra--web-2026-12-01) |
-| 3 | `DailyStreakIncrease` Domain | `feature/daily-streak-recovery/increase-domain` (di atas PR 1) | Lokal, belum push | 6 commit. Aggregate `increase()` (sudah hari ini/Pending: diam, Expired: 1, Normal: +1), event `DailyStreakWasIncreased`, repository, stub `increaseStreak` di `DailyStreakRecoveryGateway`, translasi. 10 unit test. Commit ke-6 (2026-12-02): rename `$increase` jadi `$dailyStreak` di repository dan unit test |
-| 4 | `DailyStreakIncrease` Infra | `feature/daily-streak-recovery/increase-infra` (dari PR 2, merge PR 3) | Lokal, belum push | 5 commit + 2 merge PR 3 (awal dan setelah rename). Gateway `increaseStreak`, `IncreaseDailyStreakSpecification`, `DailyStreakWasIncreasedListener`, 3 listener bercabang flag. 4 integration test. Lihat [PR 4](#pr-4-increase-infra-2026-12-02) |
+| 1 | `DailyStreakRecovery` Domain | `feature/daily-streak-recovery/recovery-domain` (base `master`) | **Open** [#6615](https://github.com/dicoding-dev/dicoding/pull/6615), HEAD `653f238` | 5 commit bersih. `DailyStreakStatus` + `StreakDays`, `MissedDayService` + test, translasi, aggregate/event/repository/stub gateway + `DailyStreakRecoveryTest`, whitelist `DomainEventLogWriter`. Unit 28 |
+| 2 | `DailyStreakRecovery` Infra + Web | `feature/daily-streak-recovery/recovery-infra` (base PR 1) | **Open** [#6617](https://github.com/dicoding-dev/dicoding/pull/6617), HEAD `2f21378` | 7 commit bersih: 3 migration, gateway, enum + spec + integration test, action, route. Lihat [PR 2](#pr-2-infra--web-2026-12-01) |
+| 3 | `DailyStreakIncrease` Domain | `feature/daily-streak-recovery/increase-domain` (base PR 1) | **Open** [#6623](https://github.com/dicoding-dev/dicoding/pull/6623), HEAD `9244d72` | 5 commit desain + 3 commit fixer (S4, S3, R1). Normal +1, Pending memicu Offered, Broken restart 1 + Broken. Unit 38 |
+| 4 | `DailyStreakIncrease` Infra | `feature/daily-streak-recovery/increase-infra` (base PR 3, merge PR 2) | **Open** [#6624](https://github.com/dicoding-dev/dicoding/pull/6624), HEAD `e9041e2` | 1 merge PR 2 + 6 commit: gateway `increaseStreak`, spec, listener flash, registrasi provider, 3 listener bercabang flag, integration test. Lihat [PR 4](#pr-4-increase-infra-2026-12-02) |
 | 5 | `StreakRecoveryXpEarning` Domain | | Belum | Base PR 1 |
 | 6 | `StreakRecoveryXpEarning` Infra | | Belum | Butuh PR 2 + PR 5 |
 | 7 | ~~`DailyStreakExpiration` Domain~~ | `feature/daily-streak-recovery/expiration-domain` | **Dibatalkan** (ADR-006) | Branch lokal (4 commit) akan dihapus setelah konfirmasi |
@@ -76,7 +76,7 @@ Flag `daily_streak_recovery` tetap mati sampai PR 1 sampai 4 dan modal UI merge.
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
 | 2026-12-02 | Listener bercabang flag, bukan langsung diganti | Tanpa modal UI, user Pending (bolong 1 sampai 3 hari) tidak bisa naik streak sampai Expired. Dengan flag, produksi tetap pakai aturan lama dan PR 4 aman merge sebelum UI |
-| 2026-12-02 | Base PR 2, merge PR 3 | PR 4 butuh gateway nyata (PR 2) dan aggregate (PR 3) |
+| 2026-12-02 | ~~Base PR 2, merge PR 3~~ | Diganti 2026-12-03: base PR 3, satu merge commit PR 2, lalu commit desain PR 4. Diff #6624 ikut menampilkan isi PR 2 sampai PR 2 masuk ke PR 1 |
 | 2026-12-02 | Session flash lewat listener event `DailyStreakWasIncreased` | Satu tempat untuk 3 listener aktivitas; nilai streak ada di event |
 | 2026-12-02 | Tetap di listener walau menyimpang konvensi | Konvensi: session diisi layer Web (857 file di `Dicoding/Web`), listener ini satu-satunya di `GlobalDomainEventHandlers`. Action tidak tahu hasil increase (terjadi lewat event, pemicunya di 4+ aggregate/service, sebagian di queue). Alternatif state di DB ("streak naik, belum dilihat") dipertimbangkan untuk PR UI/pembersihan |
 | 2026-12-02 | Variabel aggregate `$dailyStreak`, bukan `$increase` | `$increase->increase()` janggal dibaca. Diubah di PR 3 (repository, unit test) dan PR 4 (spec) |
@@ -136,9 +136,53 @@ Dampak ke PR (diperbarui setelah klarifikasi Kevin kedua: aktivitas sebelum memi
 
 Keputusan 2026-12-02: nama event `DailyStreakRecoveryWasOffered` dan `DailyStreakWasBroken`, enum `BROKEN` (istilah PRD "terputus"). Batasan memilih lewat tengah malam diterima (ADR-006).
 
+Keputusan lanjutan 2026-12-02:
+- Data event: `DailyStreakRecoveryWasOffered` (`user_id`, `missed_dates`, `recovery_quota`), `DailyStreakWasBroken` (`user_id`, `previous_streak`, `recovery_quota`).
+- Session flash modal pilihan dan alasan putus dibuat di PR UI bersama tampilannya, bukan di PR 4 (belum ada desain, Open Questions #3).
+- Penjaga hari sebelum rilis ditunda: bereskan core dulu, lalu kita sendiri yang mengusulkan tanggal dan bentuknya.
+- Urutan buka PR: PR 1 (base `master`), lalu PR 2 dan 3, lalu PR 4, masing-masing lewat preflight.
+
+## Status kode setelah ADR-006 final (2026-12-02)
+
+| PR | Branch | Commit baru | Cek |
+|---|---|---|---|
+| 1 | `recovery-domain` | 4 commit maju (hari terlewat sampai kemarin, enum `BROKEN`, recover +1 / reset 1 dari hari memilih, repository) | Unit 36 lolos, psalm bersih |
+| 2 | `recovery-infra` | Merge PR 1, hapus migration `pending_since`, gateway tanpa kolom pending | Integration DailyStreak 21 lolos |
+| 3 | `increase-domain` | Merge PR 1 (konflik lang: kedua key disimpan), event `DailyStreakRecoveryWasOffered` dan `DailyStreakWasBroken`, Pending memicu Offered, Broken memicu Increased + Broken | Unit 46 lolos, psalm bersih |
+| 4 | `increase-infra` | Merge PR 2 dan PR 3, tanpa perubahan kode (flash modal pilihan di PR UI) | Unit 46, integration 25 lolos, psalm bersih |
+
+Keputusan: saat Broken, `DailyStreakWasIncreased` (streak 1) dan `DailyStreakWasBroken` dipicu bersamaan, agar repository dan listener modal streak tetap jalan tanpa tahu kasus Broken.
+
+## Rebuild history dan preflight PR 1 sampai 4 (2026-12-03)
+
+Keempat branch dibangun ulang dari `master` terbaru menjadi commit desain murni (history lama yang penuh merge dihapus). Backup: `backup/recovery-domain-before-rebuild`, `backup/recovery-infra-before-rebuild`, `backup/increase-domain-before-rebuild`, `backup/increase-infra-before-rebuild` (boleh dihapus setelah stack aman).
+
+| PR | Risk (Krisna) | Hasil review dan keputusan |
+|---|---|---|
+| 1 | medium | `save()` tanpa early return, satu sumber +1 lewat `getRecoveredStreak()`. Test status, repository, dan VO dihapus (cukup aggregate test + test `MissedDayService`) |
+| 2 | medium, "add daily streak recovery spec with its migration" | Nit index dismissed (index sesuai TD). Enum `DailyStreakRecoveryChoice` dipertahankan |
+| 3 | medium, "move streak increase to domain so it can be unit tested" | S1 (`increaseStreak` vs `updateStreak`) dan S2 (`recovery_quota` di event Broken) dipertahankan. S4: field `$increasedStreak` dihapus, nilai diturunkan dari `currentStreak` + cek event Broken. S3: helper test tanpa null. R1: `@throws` dihapus |
+| 4 | medium, "store daily streak increase from learning activities" | Rules: tanpa temuan. S1 (catch `InvariantException` tidak terjangkau) dismissed: catch dipertahankan sesuai pelajaran review #6301 ([[02 Explicit Failure Over Silent Fallbacks]]). `@throws` di spec baru dihapus |
+
+Keputusan lintas PR:
+- `@throws` di PR 1 (`DailyStreakRecovery`, `DailyStreakRecoveryRepository`) dan PR 2 (`ChooseDailyStreakRecoverySpecification`) dibiarkan. Kode baru mulai PR 3 tanpa `@throws` (CLAUDE.md, aggregate APD).
+- Flash modal pilihan dan alasan streak terputus tetap di PR UI, bukan PR 4 (menyimpang dari Konsekuensi ADR-006 untuk PR 4).
+
+## Keputusan PR 5 dan 6 (2026-12-03)
+
+| Keputusan | Alasan |
+|---|---|
+| 500 XP per recovery | Teks PRD asli; contoh 1.000 XP di PRD asli keliru |
+| Tanpa transaksi `default` | [[ADR-005 Kuota Awal dan Sumber Transaksi]], dikonfirmasi ulang |
+| Dua event: `StreakRecoveryXpWasEarned` dan `StreakRecoveryWasRefilled` | Jejak audit progres (PRD asli §7.1) lewat domain event log; nama `Refilled` (istilah PRD "pengisian ulang") agar tidak tertukar |
+| Hook di `CoreLearningXPService`, bukan gateway | Gateway tidak boleh memanggil use case; ADR-004 dikoreksi |
+| Semua di balik flag `daily_streak_recovery` | Helper keluar saat flag mati, tanpa query maupun lock |
+| Dua progress bar (Total XP dari gamification, Recovery XP dari `recovery_xp`) | PR UI; tidak ada penyimpanan baru untuk Total XP |
+| Respons request recover kedua tetap `NOT_PENDING` | Teks sekarang sudah benar untuk klik ganda maupun tanpa hari terlewat |
+
 ## Langkah berikutnya
 
-1. Sesuaikan PR 1 dan PR 2 (tanpa kolom pending, TDD), lalu merge turun ke PR 3, 4 dan sesuaikan masing-masing.
-2. Preflight + buka PR 1 (base `master`). Risk assessment ditulis Krisna. Lalu PR 2, 3 (base PR 1) dan PR 4.
+1. PR 5 `StreakRecoveryXpEarning` Domain (base PR 1), TDD.
+2. PR 10 `StreakRecoveryQuotaCorrection` Domain (base PR 1).
 3. Cek risiko §8 Technical Design sebelum PR 2 merge.
 4. Tanyakan status desain UI/UX modal pilihan dan info streak terputus (deadline 27/11 sudah lewat).

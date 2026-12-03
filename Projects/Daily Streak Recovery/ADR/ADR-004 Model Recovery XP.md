@@ -26,7 +26,7 @@ UI menampilkan dua progress bar: Total XP dan Recovery XP (`x/500`).
 
 Setiap XP yang menambah Total XP juga menambah Recovery XP dengan jumlah yang sama, dari **semua sumber** (`tutorial`, `exam_module`, `submission_module`, bonus buff, `loyalty_bonus`, `daily_commit`). Perbedaannya: Recovery XP kembali ke 0 setiap mencapai 500, dan hanya bertambah selama kuota di bawah 3.
 
-Implementasi: disambungkan di `GamificationXpGateway::recordAndIncrementXp`, hanya ketika `recordXpHistory` berhasil (idempoten lewat `INSERT IGNORE`), sehingga XP yang sama tidak terhitung dua kali. Bukan di event `CoreLearningXPWasAwarded` karena event itu hanya membawa XP dasar.
+Implementasi (dikoreksi 2026-12-03): disambungkan di `CoreLearningXPService` lewat satu helper privat yang membungkus keenam panggilan `GamificationXpGateway::recordAndIncrementXp`, bukan di gateway itu sendiri (gateway tidak boleh memanggil use case). Hanya dihitung ketika `recordXpHistory` berhasil (idempoten lewat `INSERT IGNORE`), sehingga XP yang sama tidak terhitung dua kali. Bukan di event `CoreLearningXPWasAwarded` karena event itu hanya membawa XP dasar.
 
 ### Penyimpanan
 
@@ -43,3 +43,10 @@ Versi sebelumnya (Recovery XP tetap berjalan saat penuh) ditolak karena bertenta
 - Selama kuota di bawah 3, sisa XP dibawa ke progres berikutnya. Contoh: Recovery XP 450 + 100 XP menjadi +1 recovery, Recovery XP 50.
 - Satu aktivitas bisa memberi beberapa recovery sekaligus. Contoh: kuota 0, Recovery XP 0, + 1.250 XP menjadi kuota 2, Recovery XP 250.
 - Sisa XP dari aktivitas yang membuat kuota mencapai 3 dibuang. Contoh: kuota 2, Recovery XP 400, + 300 XP menjadi kuota 3, sisa 200 dibuang.
+
+### Event (2026-12-03)
+
+- `StreakRecoveryXpWasEarned`: setiap XP dihitung sebagai progres (user, XP dihitung, progres sebelum/sesudah, kuota sebelum/sesudah). Tercatat di domain event log sebagai jejak audit progres (PRD asli §7.1). Beda dengan `CoreLearningXPWasAwarded` milik gamification: event ini hanya XP yang dihitung untuk recovery, bisa lebih kecil (sisa dibuang) atau tidak ada (kuota 3).
+- `StreakRecoveryWasRefilled`: saat kuota bertambah (user, kuota ditambahkan, kuota terbaru), dipakai untuk ledger `xp_reward` dan informasi US-3.2.
+- Semua di balik flag `daily_streak_recovery`.
+- Harga 500 XP dikonfirmasi 2026-12-03. Contoh 1.000 XP di PRD asli (Google Docs) keliru.

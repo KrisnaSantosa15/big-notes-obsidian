@@ -37,3 +37,4 @@ Pilihan reset dan reset otomatis tidak mengubah kuota, jadi tidak dicatat di led
 
 - Tidak ada backfill per akun.
 - AC US-1.1 dan daftar transaksi US-1.3 di PRD disesuaikan pada 2026-11-20.
+- 2026-12-03: dikonfirmasi ulang tanpa transaksi `default` walau PRD asli (US-1.1, US-1.3) memintanya. Opsi mencatat `default` tepat sebelum transaksi pertama ditolak: baris `default` bertanggal transaksi pertama, bukan tanggal rilis, dan setiap penulis kuota harus mengeceknya. `quota_after` di tiap baris sudah cukup untuk membaca riwayat.

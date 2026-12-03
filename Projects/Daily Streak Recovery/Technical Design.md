@@ -102,7 +102,7 @@ Mengikuti pola DailyAddOns. Semua di `Dicoding/Domain/DailyStreak/`.
 | `DailyStreakIncrease` | `increase()` | Sudah aktif hari ini: diam. **Normal:** +1. **Pending:** tidak ada yang ditulis, pilihan ditampilkan di **setiap** aktivitas. **Broken:** restart jadi 1, kuota tetap | `DailyStreakWasIncreased` (Normal, Broken), `DailyStreakRecoveryWasOffered` (user, tanggal terlewat, kuota) saat Pending, `DailyStreakWasBroken` (user, streak lama, kuota) saat Broken |
 | `DailyStreakRecovery` | `recover()` | Wajib Pending. Melindungi semua hari terlewat sampai kemarin, kuota −N, streak **lama + 1** (hari memilih), `last_check_in_day` = hari ini | `DailyStreakWasRecovered` (user, tanggal, `remaining_recovery_quota`, `current_streak`) |
 | | `reset()` | Wajib Pending. Streak **1**, `last_check_in_day` = hari ini, kuota tetap | `DailyStreakWasResetByChoice` |
-| `StreakRecoveryXpEarning` | `earn(int $xp)` | Kuota 3: diam. Di bawah 3: tambah `recovery_xp`, setiap kelipatan 500 jadi +1 kuota dan sisa dibawa. Saat kuota mencapai 3, `recovery_xp` jadi 0 dan sisa dibuang (ADR-004) | `StreakRecoveryWasEarned` (jika kuota bertambah) |
+| `StreakRecoveryXpEarning` | `earn(int $xp)` | Kuota 3: diam. Di bawah 3: tambah `recovery_xp`, setiap kelipatan 500 jadi +1 kuota dan sisa dibawa. Saat kuota mencapai 3, `recovery_xp` jadi 0 dan sisa dibuang (ADR-004) | `StreakRecoveryXpWasEarned` setiap XP dihitung (user, XP dihitung, progres sebelum/sesudah, kuota sebelum/sesudah), `StreakRecoveryWasRefilled` jika kuota bertambah (user, kuota ditambahkan, kuota terbaru, US-3.2) |
 | `StreakRecoveryQuotaCorrection` | `correct(int $quotaChange, string $reason)` | Hasil 0 sampai 3, admin wajib | `StreakRecoveryQuotaWasCorrected` |
 
 Contoh (ADR-006): Senin sampai Rabu aktif (3), Kamis bolong, Jumat belajar lalu memilih, recover 4 dan reset 1. Kuota 3, streak Rabu 10, Kamis bolong, Jumat belajar tanpa memilih, Sabtu bolong, Minggu belajar lalu memilih, recover 11 (kuota terpakai 3) dan reset 1.
@@ -125,7 +125,7 @@ Satu repository konkret per aggregate (`createAggregate()` + `save()`), tanpa in
 |---|---|---|
 | `IncreaseDailyStreakSpecification` | 3 listener aktivitas saat flag hidup | Transaksi DB, baris dikunci `lockForUpdate`, `increase()`, simpan. Listener event menulis session flash (modal streak, modal pilihan, alasan streak terputus) |
 | `ChooseDailyStreakRecoverySpecification` | `POST` pilihan user | Transaksi + lock, hitung ulang hari terlewat sampai kemarin, `recover()` atau `reset()`. Klik ganda: request kedua mendapat `NOT_PENDING` karena `last_check_in_day` sudah hari ini |
-| `EarnStreakRecoveryXpSpecification` | `CoreLearningXPService` setelah `recordAndIncrementXp()` berhasil | Transaksi + lock, `earn()`, simpan. Lewat satu helper privat agar keenam sumber XP tercakup (ADR-004) |
+| `EarnStreakRecoveryXpSpecification` | `CoreLearningXPService` setelah `recordAndIncrementXp()` berhasil | Transaksi + lock, `earn()`, simpan. Lewat satu helper privat agar keenam sumber XP tercakup (ADR-004). Helper langsung keluar saat flag `daily_streak_recovery` mati |
 | `CorrectStreakRecoveryQuotaSpecification` | Halaman admin | `correct()` dan simpan |
 
 Catatan:
