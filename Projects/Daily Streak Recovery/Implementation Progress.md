@@ -226,6 +226,7 @@ Salinan report disimpan di `Preflight/pr5-xp-earning-domain-report.json` dan `Pr
 3. Cek risiko §8 Technical Design sebelum PR 2 merge.
 4. Tanyakan status desain UI/UX modal pilihan dan info streak terputus (deadline 27/11 sudah lewat).
 5. Terapkan tampilan streak di semua versi classroom dan dashboard yang aktif (lama dan baru). Peta halaman dan toggle: [[Streak Surfaces]].
+6. Perbaiki 3 temuan uji E2E (dialog terkunci setelah error, tumpukan dengan modal kampanye di Blade, tawaran saat `daily-checkin` mati). Detail: [[E2E Test Streak Surfaces]].
 
 ## Review PR 1 dan perbaikannya (2026-12-03)
 
