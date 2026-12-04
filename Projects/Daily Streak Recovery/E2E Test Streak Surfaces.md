@@ -46,9 +46,9 @@ Uji manual di Chrome DevTools (browser isolated), akun lokal test@dicoding.local
 
 ## Masalah yang ditemukan
 
-1. **Dialog terkunci setelah error (v4.1 dan Blade).** Kalau pilihan sudah tersimpan dari tab lain, klik berikutnya mendapat 400. Toast error muncul ("Maaf, tidak ada hari terlewat yang perlu dipulihkan."; di Blade pesannya generik "Pilihan Streak Recovery belum berhasil disimpan."), tapi dialog tidak bisa ditutup. Tombol "Mulai ulang" juga mendapat 400, jadi satu-satunya jalan keluar adalah reload. Usulan: saat error, tutup dialog lalu muat ulang data streak.
-2. **Dialog Blade menumpuk dengan modal kampanye.** Di classroom Blade v4, dialog tawaran terbuka bersamaan dengan modal "Program terbaru" (Bootcamp).
-3. **Tawaran tetap muncul saat `daily-checkin` mati (v4.1).** Badge streak hilang (prop `streak` null), tapi dialog tawaran tetap tampil dengan strip 7 hari kosong. Kalau `daily-checkin` selalu aktif di production, risikonya kecil.
+1. **Dialog terkunci setelah error (v4.1 dan Blade) — Diperbaiki.** Kalau pilihan sudah tersimpan dari tab lain, klik berikutnya mendapat 400. Toast error muncul ("Maaf, tidak ada hari terlewat yang perlu dipulihkan."; di Blade pesannya generik "Pilihan Streak Recovery belum berhasil disimpan."), tapi dialog tidak bisa ditutup. Tombol "Mulai ulang" juga mendapat 400, jadi satu-satunya jalan keluar adalah reload. Perbaikan: v4.1 menutup dialog dan memuat ulang `['streak']` sambil menampilkan pesan error dari server; Blade menampilkan pesan error dari server lalu me-reload halaman setelah 1,5 detik agar modal tidak terkunci.
+2. **Dialog Blade menumpuk dengan modal kampanye — Di luar lingkup.** Di classroom Blade v4, dialog tawaran terbuka bersamaan dengan modal "Program terbaru" (Bootcamp). Masalah ini sudah ada sebelumnya; kampanye dan `daily-checkin` harus tetap aktif.
+3. **Tawaran tetap muncul saat `daily-checkin` mati (v4.1) — Diperbaiki.** Badge streak hilang (prop `streak` null), tapi dialog tawaran tetap tampil dengan strip 7 hari kosong. Perbaikan: `AcademyTutorialShowResponse` kini memeriksa `Feature::isEnabled('daily-checkin')` untuk flash `streak_broken`, `streak_increased`, dan `streak_recovery_offered`.
 
 Catatan kecil: di Blade tidak ada toast sukses setelah recover, hanya animasi perisai lalu reload. Di v4.1 ada toast. Teks "Selesaikan minimal 1 materi untuk mendapatkan streak." di popover dashboard adalah petunjuk statis yang sudah ada sebelumnya, bukan regresi.
 
