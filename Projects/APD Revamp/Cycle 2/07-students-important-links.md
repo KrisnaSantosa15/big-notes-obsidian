@@ -1,6 +1,6 @@
 ---
 date: 2026-11-17
-updated: 2026-11-18
+updated: 2026-12-08
 type: plan
 tags:
   - plan
@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257869
 sp: "2"
-status: Brainstorm selesai, terblokir kerangka halaman Student (Hasbi)
+status: Digeser ke Cycle 3 (komentar Hasbi 2026-12-03, terblokir kerangka Student)
 pr: []
 depends-on:
   - 06-admin-important-links
@@ -80,3 +80,9 @@ Urutan: Admin important links, lalu TODO kategori [6], lalu tunggu kerangka Hasb
 
 - **G7:** TODO kategori card [6] (`ParticipantEnrollmentSpecification` mendaftarkan Student dengan `categoryId: null`) **ikut dikerjakan di card Course progress**, bersamaan dengan pemetaan learning path saat auto-enroll (Krisna). Polanya sama: data registrasi dipetakan ke data campaign. Card Course progress menjadi 5,5 SP.
 - **G8:** cukup cek fitur `importantLinks` (Krisna).
+
+## Pembaruan 2026-12-08
+
+- **Komentar Hasbi (2026-12-03):** *"Lanjut di cycle 3. Fasilitator juga melihat link yang ditargetkan ke Fasilitator."*
+- **Status blocker:** Card kerangka role Student/Fasilitator ([`#10411894672`](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10411894672)) masih di kolom `Planning`.
+- **Dampak ke KPI Q4:** Card ini berada di luar target cut-off Q4 (18 Des); fokus Important Links di Q4 cukup menyelesaikan card Admin ([06-admin-important-links](06-admin-important-links.md)).

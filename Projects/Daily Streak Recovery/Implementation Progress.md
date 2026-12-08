@@ -1,8 +1,12 @@
 ---
 date: 2026-12-01
-updated: 2026-12-04
+updated: 2026-12-08
 type: plan
-tags: [plan, dicoding, daily-streak, streak-recovery]
+tags:
+  - plan
+  - dicoding
+  - daily-streak
+  - streak-recovery
 project: "[[PRD Daily Streak Recovery]]"
 related:
   - "[[Technical Design]]"
@@ -17,24 +21,39 @@ Legenda warna: **Hijau** = Merged ke `master` · **Biru** = PR Open · **Ungu** 
 
 Buka versi interaktif: [[Daily Streak Recovery Stack Map.canvas]]
 
-## Status per PR (2026-12-03)
+## Status per PR (2026-12-08)
 
 | PR | Aggregate / Layer | Branch | Status | Catatan |
 |---|---|---|---|---|
 | 1 | `DailyStreakRecovery` Domain | `feature/daily-streak-recovery/recovery-domain` (base `master`) | **Merged** [#6615](https://github.com/dicoding-dev/dicoding/pull/6615) (2026-12-03, approve dimasmds "gak blocking") | 5 commit bersih. `DailyStreakStatus` + `StreakDays`, `MissedDayService` + test, translasi, aggregate/event/repository/stub gateway + `DailyStreakRecoveryTest`, whitelist `DomainEventLogWriter`. Unit 28 |
-| 2 | `DailyStreakRecovery` Infra + Web | `feature/daily-streak-recovery/recovery-infra` (base PR 1) | **Open** [#6617](https://github.com/dicoding-dev/dicoding/pull/6617), HEAD `ebf9cc7` (base master, + fix review PR 1) | 7 commit bersih: 3 migration, gateway, enum + spec + integration test, action, route. Lihat [PR 2](#pr-2-infra--web-2026-12-01) |
-| 3 | `DailyStreakIncrease` Domain | `feature/daily-streak-recovery/increase-domain` (base PR 1) | **Open** [#6623](https://github.com/dicoding-dev/dicoding/pull/6623), HEAD `69b89aa` (base master, + fix review PR 1) | 5 commit desain + 3 commit fixer (S4, S3, R1). Normal +1, Pending memicu Offered, Broken restart 1 + Broken. Unit 38 |
-| 4 | `DailyStreakIncrease` Infra | `feature/daily-streak-recovery/increase-infra` (base PR 3, merge PR 2) | **Open** [#6624](https://github.com/dicoding-dev/dicoding/pull/6624), HEAD `8cb674d` (merge PR 3 dan PR 2 terbaru) | 1 merge PR 2 + 6 commit: gateway `increaseStreak`, spec, listener flash, registrasi provider, 3 listener bercabang flag, integration test. Lihat [PR 4](#pr-4-increase-infra-2026-12-02) |
-| 5 | `StreakRecoveryXpEarning` Domain | `feature/daily-streak-recovery/xp-earning-domain` (base PR 1) | **Open** [#6635](https://github.com/dicoding-dev/dicoding/pull/6635), HEAD `74462fe` (base master) | 5 commit: 2 event, stub gateway `earnRecoveryXp`, translasi, aggregate + repository + `StreakRecoveryXpEarningTest` (9 test). Unit DailyStreak 37. Belum preflight. Lihat [PR 5 dan 6](#pr-5-dan-6-xp-earning-2026-12-03) |
-| 6 | `StreakRecoveryXpEarning` Infra | `feature/daily-streak-recovery/xp-earning-infra` (base PR 5, merge PR 2) | **Draft** [#6636](https://github.com/dicoding-dev/dicoding/pull/6636), HEAD `8dca266` (merge PR 2 terbaru) | 1 merge PR 2 + 5 commit: migration `recovery_xp`, gateway, spec, hook `CoreLearningXPService` + unit test, integration test. Belum preflight |
-| 7 | ~~`DailyStreakExpiration` Domain~~ | `feature/daily-streak-recovery/expiration-domain` | **Dibatalkan** (ADR-006) | Branch lokal (4 commit) akan dihapus setelah konfirmasi |
-| 8 | ~~`DailyStreakExpiration` Infra~~ | `feature/daily-streak-recovery/expiration-infra` | **Dibatalkan** (ADR-006) | Branch lokal tanpa commit sendiri, akan dihapus |
-| 7 (baru) | UI classroom v4.1 + flash BE | `feature/daily-streak-recovery/recovery-ui` (base PR 4, merge PR 6) | **Lokal**, belum commit | Listener Offered/Broken menulis session flash, props `streak.recovery`, popover kuota + progres XP + hari dilindungi, dialog pilihan wajib, dialog streak terputus. Lihat [PR 7 UI](#pr-7-ui-classroom-v41-2026-12-03) |
-| 8 (baru) | UI Blade (navbar, classroom v3/v4) | | Belum | Popover `daily-streak-navbar` + dua dialog Blade, memakai session flash yang sama |
-| 10 | `StreakRecoveryQuotaCorrection` Domain | | Belum | Base PR 1 |
-| 11 | `StreakRecoveryQuotaCorrection` Infra + Web | | Belum | Butuh PR 2 + PR 10. Tambah kolom `admin_id`, `reason` |
+| 2 | `DailyStreakRecovery` Infra + Web | `feature/daily-streak-recovery/recovery-infra` | **Merged** [#6617](https://github.com/dicoding-dev/dicoding/pull/6617) (2026-12-05), HEAD `ebf9cc7` | 7 commit bersih: 3 migration, gateway, enum + spec + integration test, action, route. Lihat [PR 2](#pr-2-infra--web-2026-12-01) |
+| 3 | `DailyStreakIncrease` Domain | `feature/daily-streak-recovery/increase-domain` | **Merged** [#6623](https://github.com/dicoding-dev/dicoding/pull/6623) (2026-12-05), HEAD `69b89aa` | 5 commit desain + 3 commit fixer (S4, S3, R1). Normal +1, Pending memicu Offered, Broken restart 1 + Broken. Unit 38 |
+| 4 | `DailyStreakIncrease` Infra | `feature/daily-streak-recovery/increase-infra` | **Merged** [#6624](https://github.com/dicoding-dev/dicoding/pull/6624) (2026-12-08), HEAD `2a9eb5a` | Gateway `increaseStreak`, spec, listener flash, registrasi provider, 3 listener bercabang flag, integration test. Lihat [PR 4](#pr-4-increase-infra-2026-12-02) |
+| 5 | `StreakRecoveryXpEarning` Domain | `feature/daily-streak-recovery/xp-earning-domain` | **Merged** [#6635](https://github.com/dicoding-dev/dicoding/pull/6635) (2026-12-05), HEAD `74462fe` | 5 commit: 2 event, stub gateway `earnRecoveryXp`, translasi, aggregate + repository + `StreakRecoveryXpEarningTest`. Lihat [PR 5 dan 6](#pr-5-dan-6-xp-earning-2026-12-03) |
+| 6 | `StreakRecoveryXpEarning` Infra | `feature/daily-streak-recovery/xp-earning-infra` (base `master`) | **Open** [#6636](https://github.com/dicoding-dev/dicoding/pull/6636), HEAD `a78574f`, review required | Dibangun ulang di atas master. Hook langsung di `CoreLearningXPService` diganti listener `CoreLearningXPWasAwarded`. Lihat [PR 6 setelah rebuild](#pr-6-setelah-rebuild-2026-12-08) |
+| ~~7 lama~~ | ~~`DailyStreakExpiration` Domain~~ | `feature/daily-streak-recovery/expiration-domain` | **Dibatalkan** (ADR-006) | Branch lokal sudah tidak ada |
+| ~~8 lama~~ | ~~`DailyStreakExpiration` Infra~~ | `feature/daily-streak-recovery/expiration-infra` | **Dibatalkan** (ADR-006) | Branch lokal sudah tidak ada |
+| 7 | UI classroom v4.1 + flash BE | `feature/daily-streak-recovery/recovery-ui` (merge PR 6 lama `8dca266`) | **Lokal**, 5 commit + build `8bab5f6` | Flash Offered/Broken ke session, VM progres + flash classroom, UI minggu streak + progres recovery, badge classroom, dialog pilihan + dialog terputus. Perlu dibangun ulang dari master setelah PR 6 merge. Lihat [PR 7 UI](#pr-7-ui-classroom-v41-2026-12-03) |
+| 8 | UI Blade (navbar, classroom v3/v4) | `feature/daily-streak-recovery/recovery-blade-ui` (base PR 7 tanpa commit build-nya) | **Lokal**, 4 commit + build `320bc47` | `StreakWeekVM` + data streak Blade bersama, view minggu + progres, progres di navbar dan check-in, modal tawaran + terputus Blade |
+| 9 | UI student dashboard | `feature/daily-streak-recovery/recovery-dashboard-ui` (base PR 7 tanpa commit build-nya) | **Lokal**, 2 commit + build `0a2055a` | Data recovery di shell Inertia dashboard, progres recovery di dashboard |
+| 10 | `StreakRecoveryQuotaCorrection` Domain | | **Ditunda** (di luar scope Q4, 2026-12-08) | Base master |
+| 11 | `StreakRecoveryQuotaCorrection` Infra + Web | | **Ditunda** (di luar scope Q4, 2026-12-08) | Butuh PR 10. Tambah kolom `admin_id`, `reason` |
+| - | Pembersihan | | Belum | Setelah flag nyala permanen: hapus cabang flag di 3 listener, method lama `DailyStreaksGateway`, `StreakGapPolicy` |
 
-Flag `daily_streak_recovery` tetap mati sampai PR 1 sampai 4 dan modal UI merge. Sebelum PR 4, listener lama masih memakai `StreakGapPolicy` yang tidak mengenal hari terlindungi, jadi streak yang dipulihkan tetap di-reset saat aktivitas berikutnya.
+Branch `streak-surfaces-experiment` (lokal, hanya merge PR 6 lama) adalah eksperimen, bukan bagian stack.
+
+Commit build PR 7 sampai 9 (`build(daily-streak-recovery): rebuild the frontend bundle`, `deck fe-build`) dibuat 2026-12-08 dan selalu jadi commit terakhir. Saat branch dibangun ulang dari master setelah PR 6 merge, buang commit build lama lalu build ulang di ujung branch.
+
+Flag `daily_streak_recovery` tetap mati sampai PR 6 dan UI (PR 7 sampai 9) merge. Core domain + infra recovery dan increase (PR 1 sampai 5) sudah di master sejak 2026-12-08.
+
+## PR 6 setelah rebuild (2026-12-08)
+
+HEAD `a78574f`, base `master` (PR 5 sudah merge). Perubahan dibanding catatan 2026-12-03:
+
+- `5ed8bb0` setiap XP core learning yang tercatat memicu `CoreLearningXPWasAwarded` (sebelumnya hanya XP dasar)
+- `d2aa674` event XP dari submission yang di-accept ikut di-capture (menutup celah `AcceptingCourseSubmissionRepository` di CR-2)
+- `b5fefec` XP dihitung ke recovery lewat listener `CoreLearningXPWasAwarded`, bukan helper di `CoreLearningXPService` yang memanggil `UseCase::run` (CR-2 lama tidak berlaku lagi)
+- `a78574f` integration test kuota penuh dihapus karena sudah dicakup unit test
 
 ## PR 2: Infra + Web (2026-12-01)
 
@@ -221,12 +240,14 @@ Salinan report disimpan di `Preflight/pr5-xp-earning-domain-report.json` dan `Pr
 
 ## Langkah berikutnya
 
-1. Preflight PR 5 (base PR 1) lalu PR 6 (base PR 5); tunggu risk assessment dari author.
-2. PR 10 `StreakRecoveryQuotaCorrection` Domain (base PR 1).
-3. Cek risiko §8 Technical Design sebelum PR 2 merge.
-4. Tanyakan status desain UI/UX modal pilihan dan info streak terputus (deadline 27/11 sudah lewat).
-5. Terapkan tampilan streak di semua versi classroom dan dashboard yang aktif (lama dan baru). Peta halaman dan toggle: [[Streak Surfaces]].
-6. Temuan uji E2E: #1 (dialog terkunci setelah error) dan #3 (tawaran saat `daily-checkin` mati) sudah diperbaiki; #2 (tumpukan dengan modal kampanye di Blade) di luar lingkup. Detail: [[E2E Test Streak Surfaces]].
+Diperbarui 2026-12-08:
+
+1. Kawal review PR 6 #6636 sampai merge.
+2. Setelah PR 6 merge: bangun ulang `recovery-ui`, `recovery-blade-ui`, `recovery-dashboard-ui` dari master (sekarang masih bertumpu pada merge PR 6 lama `8dca266`), lalu preflight + push PR 7, 8, 9.
+3. PR 10–11 (`StreakRecoveryQuotaCorrection`) **ditunda dulu** (di luar scope Q4 2026; keputusan 2026-12-08). Target KPI Q4 (Frappe 17 Des, cut-off 18 Des) fokus menyelesaikan PR 1–9 behind feature toggle `daily_streak_recovery`.
+4. Terapkan tampilan streak di semua versi classroom dan dashboard yang aktif (lama dan baru). Peta halaman dan toggle: [[Streak Surfaces]].
+5. Temuan uji E2E: #1 (dialog terkunci setelah error) dan #3 (tawaran saat `daily-checkin` mati) sudah diperbaiki; #2 (tumpukan dengan modal kampanye di Blade) di luar lingkup. Detail: [[E2E Test Streak Surfaces]].
+6. Setelah flag nyala permanen: PR pembersihan.
 
 ## Review PR 1 dan perbaikannya (2026-12-03)
 

@@ -1,6 +1,6 @@
 ---
 date: 2026-11-17
-updated: 2026-11-23
+updated: 2026-12-08
 type: plan
 tags:
   - plan
@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257862
 sp: "4"
-status: Brainstorm selesai, belum dikerjakan
+status: Prioritas #1 Q4 (mandiri, 1 tabel + combobox + target Fasilitator)
 pr: []
 depends-on: []
 index: "[[Projects/APD Revamp/Cycle 2/index]]"
@@ -134,3 +134,9 @@ Sumber: komentar Krisna di card, 2026-11-19 04:16 sampai 09:07 (dibawa ke meetin
 - **Satu tabel saja.** `academic_program_dashboard_important_link_groups` di "Desain tabel" **gugur**. Judul bagian (heading) menjadi kolom kategori/topik di tabel link, dan link dengan isi kolom yang sama tampil di bawah heading yang sama.
 - **Input kategori/topik pakai combobox:** pilih kategori yang sudah ada, atau ketik untuk menambah yang baru.
 - **Perlu disesuaikan:** desain tabel, drag-and-drop grup (urutan heading tidak lagi punya tabel sendiri), dan rincian SP (baris "Grup" 1,5 SP). SP card belum diubah dari 4.
+
+## Pembaruan 2026-12-08
+
+- **Konfirmasi Hasbi (2026-12-03, komentar Basecamp):** tambah target kategori Fasilitator (`studentType` = kategori + facilitator; Facilitator Portal menampilkan link `student_portal` yang ditandai facilitator).
+- **Kesiapan teknis:** `@dnd-kit/sortable` belum terpasang di `frontend/package.json`.
+- **Prioritas Q4:** Card ini mandiri (tanpa blocker) dan menjadi prioritas utama APD untuk target KPI Q4 (bobot 15%, input Frappe 17 Des, cut-off 18 Des) bersama penyelesaian review/konflik PR Cycle 2 yang sudah terbuka.
