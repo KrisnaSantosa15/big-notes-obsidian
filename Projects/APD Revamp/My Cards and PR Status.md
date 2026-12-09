@@ -64,3 +64,19 @@ Peta lengkap: [[Cycle 2 & 3 Stack Map.canvas]].
 - **#6570** (CSV import LP web): master di-merge, preflight baru (risk low, AI low, nit S1 diperbaiki), push `0ea7927`, ready for review, label `risk: low`. Setelah push, master maju 30 commit dan konflik lagi hanya di `public/bundle/**` + `vite-manifest.json`.
 - **Cat-1 -> PR #6737** `[Feature][APD] Enroll students with their mapped campaign category`, base master, label `risk: medium` (author dan AI sama), butuh review + approval sebelum merge. Q1 (lookup masih stub) di-dismiss oleh author karena persistence ada di Cat-2; N1 (`distinct`) dan S1 diperbaiki.
 - **Belum disentuh:** #6571 -> #6572 -> #6573 (stack di #6570, sekarang ikut menampilkan diff master sampai di-merge juga), Cat-2 (stack di Cat-1).
+
+### Update 2026-12-09 (malam)
+- #6570: merge master lagi + rebuild bundle, HEAD dffbde7, check lolos, ack, push. MERGEABLE, `risk: low`. Tinggal check CI hijau lalu centang kotak terakhir ownership checklist.
+- #6570 MERGED 2026-12-09 06:32 UTC oleh hasbi-ashshidiq23 (HEAD final 3d4545b setelah merge master + rebuild lagi). Stack #6571 sampai #6573 sekarang bisa di-retarget ke master.
+
+## Status terkini 2026-12-09 (dicek ulang ke GitHub)
+
+- **Merged hari ini:** #6568 (LP update web) dan #6570 (CSV import LP web). Card 02 tinggal #6569, card 04-import selesai.
+- **Open, base master (3):**
+  - #6569 LP removal web: sudah ready, base otomatis pindah ke master setelah #6568 merge, label `risk: medium`. Status DIRTY: perlu merge master + rebuild bundle, lalu review + approval.
+  - #6571 course progress gateway: sudah ready, base pindah ke master setelah #6570 merge, label `risk: low`. Status BLOCKED, tidak conflict: tunggu check hijau lalu centang ownership checklist.
+  - #6737 Cat-1 (category mapping domain), label `risk: medium`. Status BLOCKED, tidak conflict: tunggu review + approval.
+- **Draft (2):** #6572 (stack di #6571, DIRTY) -> #6573 (stack di #6572).
+- **Pushed belum PR (1):** Cat-2 `registration-category-mapping` (stack di Cat-1).
+- **Lokal (9):** stack card 06 Important Links, belum berubah.
+- **Belum diimplementasi (2):** 07 Students important links, 08 Facilitator progress (menunggu 04 / #6573).
