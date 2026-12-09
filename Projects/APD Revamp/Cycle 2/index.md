@@ -43,7 +43,7 @@ SP di judul card Basecamp sudah disamakan dengan tabel ini (2026-11-18), kecuali
 
 Legenda warna: **Hijau** = Merged ke `master` · **Biru** = PR Open (Ready) · **Ungu** = PR Draft / Hand-off · **Oranye** = Branch sudah di-push, belum PR · **Kuning** = Lokal saja · **Abu-abu** = Belum diimplementasi.
 
-Buka versi interaktif (fullscreen / zoom bebas): [[Cycle 2 Stack Map.canvas]]
+Buka versi interaktif (fullscreen / zoom bebas): [[Cycle 2 & 3 Stack Map.canvas]]
 
 **Rebase 2b/2d (2026-11-30):** `campaign-learning-path-update` dan `campaign-learning-path-removal` di-rebase ke master terbaru lalu di-push (belum PR). UI di-porting ke `components/learning-path-form` + `components/learning-path-list` (Modal + DataTable bersama): tombol Ubah per baris, paket yang dipakai learning path lain disembunyikan, tooltip periode campaign, kelas dikelompokkan per minggu, tombol Hapus dengan konfirmasi Modal. Branch 2b membawa salinan 7 commit storage (#6500/#6557) dari remote, jadi base PR-nya master. Commit tooltip frontend dibuang karena master sudah punya `51e0a0d`. Backup branch lama: `backup/apd-rebase-1130/*`. Psalm, 31 unit, 12 integration, dan 13 vitest lolos. 8 test onboarding di `campaign-edit.test.ts` sudah gagal juga di master.
 
