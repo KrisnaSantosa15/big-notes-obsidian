@@ -45,3 +45,22 @@ PR #6319 "[Feature][APD] Import lecturer mappings from CSV on the lecturers page
 **Why:** his card overlaps the same lecturer flow.
 **How to apply:** never modify branch feature/apd/supervised-student-import-web (#6319): no merge, rebase, restack, cherry-pick or push, even during bulk APD restacks (user repeated this on 2026-12-01). Leave it out of the user's next-step lists. See [[revamp-apd-my-cards]].
 
+
+## Update 2026-12-09: status Cycle 2 & 3 dicek ulang ke GitHub
+
+Peta lengkap: [[Cycle 2 & 3 Stack Map.canvas]].
+
+- **Merged (17):** 16 PR yang sudah ada di canvas, ditambah #6552 (participant dropout web, merge 2026-12-09). Card 09 selesai.
+- **Open (1):** #6568 LP update web, base master. Changes requested oleh AlexzPurewoko (12-07), ada komentar Hasbi (12-08), status CONFLICTING. Remote sudah di-rebase 12-09; branch lokal `campaign-learning-path-update` basi, jangan push dari sana.
+- **Draft (5):** #6569 (stack di #6568, conflict), #6570 (base master, conflict, tertinggal ~1736 commit), #6571 -> #6572 -> #6573 (stack di #6570).
+- **Pushed belum PR (2):** `registration-category-mapping-domain` (base master, tertinggal ~1728 commit) -> `registration-category-mapping`.
+- **Lokal (9):** stack linear card 06 Important Links. Base `6d3dac6` tertinggal 178 commit dari origin/master. Isi tiap branch cocok dengan canvas. Yang masih terbuka: reorder memakai tombol panah, belum `@dnd-kit/sortable`.
+- **Belum diimplementasi (2):** 07 Students important links (Cycle 3), 08 Facilitator progress (menunggu 04).
+- **Base master:** #6568, #6570, Cat-1, `important-link-creation-domain`.
+- **Rencana 2026-12-09:** preflight lalu ready-for-review untuk #6570, preflight lalu buka PR untuk Cat-1.
+
+## Update 2026-12-09 (sore): #6570 ready, Cat-1 jadi PR
+
+- **#6570** (CSV import LP web): master di-merge, preflight baru (risk low, AI low, nit S1 diperbaiki), push `0ea7927`, ready for review, label `risk: low`. Setelah push, master maju 30 commit dan konflik lagi hanya di `public/bundle/**` + `vite-manifest.json`.
+- **Cat-1 -> PR #6737** `[Feature][APD] Enroll students with their mapped campaign category`, base master, label `risk: medium` (author dan AI sama), butuh review + approval sebelum merge. Q1 (lookup masih stub) di-dismiss oleh author karena persistence ada di Cat-2; N1 (`distinct`) dan S1 diperbaiki.
+- **Belum disentuh:** #6571 -> #6572 -> #6573 (stack di #6570, sekarang ikut menampilkan diff master sampai di-merge juga), Cat-2 (stack di Cat-1).

@@ -25,7 +25,7 @@
 			"y": 0,
 			"width": 490,
 			"height": 380,
-			"label": "09. Ops Withdraws / Terminates Bulk (In progress)"
+			"label": "09. Ops Withdraws / Terminates Bulk (Selesai)"
 		},
 		{
 			"id": "sg_cp",
@@ -43,7 +43,7 @@
 			"y": 610,
 			"width": 490,
 			"height": 360,
-			"label": "Auto-enroll Registration Category (Pushed, belum PR)"
+			"label": "Auto-enroll Registration Category (Cat-1 PR open, Cat-2 pushed)"
 		},
 		{
 			"id": "sg_c3",
@@ -126,12 +126,12 @@
 		{
 			"id": "dropWeb",
 			"type": "text",
-			"text": "**09: PR #6552** (OPEN, tunggu review)\n`participant-dropout`\nParticipant dropout web, base master\n[[09-ops-withdraws-terminates-participants]]",
+			"text": "**09: PR #6552** (MERGED 2026-12-09)\n`participant-dropout`\nParticipant dropout web\n[[09-ops-withdraws-terminates-participants]]",
 			"x": 1120,
 			"y": 200,
 			"width": 450,
 			"height": 140,
-			"color": "5"
+			"color": "4"
 		},
 		{
 			"id": "lp1a",
@@ -226,7 +226,7 @@
 		{
 			"id": "lp2b",
 			"type": "text",
-			"text": "**2b: PR #6568** (OPEN, tunggu review)\n`campaign-learning-path-update`\nLP update web + UI, base master",
+			"text": "**2b: PR #6568** (OPEN, changes requested, conflict)\n`campaign-learning-path-update`\nLP update web + UI, base master. Changes requested AlexzPurewoko 12-07, komentar Hasbi 12-08. Remote sudah di-rebase 12-09, branch lokal basi",
 			"x": 2160,
 			"y": 30,
 			"width": 450,
@@ -236,7 +236,7 @@
 		{
 			"id": "lp2d",
 			"type": "text",
-			"text": "**2d: PR #6569** (DRAFT, stack di #6568)\n`campaign-learning-path-removal`\nLP removal web + UI",
+			"text": "**2d: PR #6569** (DRAFT, stack di #6568, conflict)\n`campaign-learning-path-removal`\nLP removal web + UI",
 			"x": 2160,
 			"y": 190,
 			"width": 450,
@@ -246,12 +246,12 @@
 		{
 			"id": "lp4d",
 			"type": "text",
-			"text": "**4d: PR #6570** (DRAFT, base master)\n`participant-learning-path-import`\nCSV import LP web",
+			"text": "**4d: PR #6570** (OPEN, risk low, base master)\n`participant-learning-path-import`\nCSV import LP web. Master di-merge + preflight 2026-12-09, ready for review. Konflik bundle lagi karena master maju",
 			"x": 2160,
 			"y": 400,
 			"width": 450,
 			"height": 130,
-			"color": "6"
+			"color": "5"
 		},
 		{
 			"id": "cp5",
@@ -286,12 +286,12 @@
 		{
 			"id": "catDom",
 			"type": "text",
-			"text": "**Cat-1** (Pushed, belum PR)\n`registration-category-mapping-domain`\nBase master. Student auto-enroll memakai kategori campaign dari kategori registrasi (3 SP)",
+			"text": "**Cat-1: PR #6737** (OPEN, risk medium)\n`registration-category-mapping-domain`\nBase master. Student auto-enroll memakai kategori campaign dari kategori registrasi (3 SP). Lookup masih stub sampai Cat-2",
 			"x": 20,
 			"y": 640,
 			"width": 450,
 			"height": 140,
-			"color": "2"
+			"color": "5"
 		},
 		{
 			"id": "catWeb",
@@ -324,7 +324,7 @@
 		{
 			"id": "legend",
 			"type": "text",
-			"text": "## Peta Stack & Status Cycle 2 & 3 (2026-12-09)\n- **Hijau**: Merged ke `master`\n- **Cyan**: PR Open\n- **Ungu**: PR Draft\n- **Oranye**: Branch sudah di-push, belum PR\n- **Kuning**: Lokal saja, belum di-push (rencana PR)\n- **Abu-abu**: Belum diimplementasi\n\nPanah hanya untuk stack langsung. Tanpa keterangan \"stack di\", base-nya `master`. Dependensi lain (tunggu merge) ditulis di teks kartu.\n\nNama branch tanpa prefix `feature/apd/`.",
+			"text": "## Peta Stack & Status Cycle 2 & 3 (2026-12-09, dicek ulang ke GitHub)\n- **Hijau**: Merged ke `master`\n- **Cyan**: PR Open\n- **Ungu**: PR Draft\n- **Oranye**: Branch sudah di-push, belum PR\n- **Kuning**: Lokal saja, belum di-push (rencana PR)\n- **Abu-abu**: Belum diimplementasi\n\nPanah hanya untuk stack langsung. Tanpa keterangan \"stack di\", base-nya `master`. Dependensi lain (tunggu merge) ditulis di teks kartu.\n\nNama branch tanpa prefix `feature/apd/`.",
 			"x": 1050,
 			"y": -900,
 			"width": 620,
@@ -483,7 +483,7 @@
 		{
 			"id": "ilNote",
 			"type": "text",
-			"text": "**Status 2026-12-09:** dipecah jadi 9 branch lokal, satu stack linear, belum di-push. Ujung tiap branch lolos psalm, unit, paratest (kecuali 3 test yang juga gagal di master), vitest. Index, VM, dan route index ikut C2 karena semua action redirect ke index. AC `@dnd-kit/sortable` untuk reorder masih perlu diputuskan. Target Q4: input Frappe 17 Des, cut-off 18 Des.\n[[06-admin-important-links]]",
+			"text": "**Status 2026-12-09:** dipecah jadi 9 branch lokal, satu stack linear, belum di-push. Ujung tiap branch lolos psalm, unit, paratest (kecuali 3 test yang juga gagal di master), vitest. Index, VM, dan route index ikut C2 karena semua action redirect ke index. AC `@dnd-kit/sortable` untuk reorder masih perlu diputuskan. Base `6d3dac6` tertinggal 178 commit dari origin/master per 2026-12-09, perlu rebase sebelum push. Target Q4: input Frappe 17 Des, cut-off 18 Des.\n[[06-admin-important-links]]",
 			"x": 570,
 			"y": 1600,
 			"width": 1000,
