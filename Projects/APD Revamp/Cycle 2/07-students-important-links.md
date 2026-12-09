@@ -1,6 +1,6 @@
 ---
 date: 2026-11-17
-updated: 2026-12-08
+updated: 2026-12-09
 type: plan
 tags:
   - plan
@@ -86,3 +86,9 @@ Urutan: Admin important links, lalu TODO kategori [6], lalu tunggu kerangka Hasb
 - **Komentar Hasbi (2026-12-03):** *"Lanjut di cycle 3. Fasilitator juga melihat link yang ditargetkan ke Fasilitator."*
 - **Status blocker:** Card kerangka role Student/Fasilitator ([`#10411894672`](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10411894672)) masih di kolom `Planning`.
 - **Dampak ke KPI Q4:** Card ini berada di luar target cut-off Q4 (18 Des); fokus Important Links di Q4 cukup menyelesaikan card Admin ([06-admin-important-links](06-admin-important-links.md)).
+
+## Pembaruan 2026-12-09
+
+- **Bisa mulai dikerjakan.** Kerangka role Student/Fasilitator sudah ada di `master`: `participantRole` di sidebar, cek role access list di `MyScheduleShowAction`, `comingSoonItem('important-links')`, dan pembaca saklar `isFeatureEnabled`. Blocker 1 dan 4 di tabel ketergantungan tidak lagi menghalangi.
+- **Komponen admin tidak bisa dipakai ulang.** Halaman admin (PR 9 di [06](06-admin-important-links.md)) adalah editor (dialog, combobox, reorder). Student dan Fasilitator butuh daftar read-only baru (G3) plus query baca yang menyaring kategori user atau `is_for_facilitator` (G1).
+- **Stack:** PR card ini menumpuk di PR 2 `important-link-creation` (tabel, gateway, `ImportantLinkVM`) atau di PR 9 kalau ingin memakai ulang enum/tipe frontend. Belum dimulai (Krisna: "nanti aja dulu").

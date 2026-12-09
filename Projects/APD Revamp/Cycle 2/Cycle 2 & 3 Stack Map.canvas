@@ -61,7 +61,7 @@
 			"y": 460,
 			"width": 1040,
 			"height": 1240,
-			"label": "06. Admin Important Links, 4 SP (Prioritas Q4, rencana PR)"
+			"label": "06. Admin Important Links, 4 SP (Prioritas Q4, 9 PR linear, lokal)"
 		},
 		{
 			"id": "pr6450",
@@ -306,7 +306,7 @@
 		{
 			"id": "studLinks",
 			"type": "text",
-			"text": "**07: Students important links** (2 SP)\nDigeser ke Cycle 3 (Hasbi, 2026-12-03). Butuh C3 (halaman admin 06) dan kerangka Student. Fasilitator juga melihat link bertarget Fasilitator\n[[07-students-important-links]]",
+			"text": "**07: Students important links** (2 SP)\nDigeser ke Cycle 3 (Hasbi, 2026-12-03). Butuh PR 9 UI (halaman admin 06) dan kerangka Student. Fasilitator juga melihat link bertarget Fasilitator\n[[07-students-important-links]]",
 			"x": 20,
 			"y": 1080,
 			"width": 450,
@@ -320,136 +320,6 @@
 			"y": 1250,
 			"width": 450,
 			"height": 110
-		},
-		{
-			"id": "ilC1",
-			"type": "text",
-			"text": "**C1: Create domain**\n`important-link-creation-domain`\nBase master\n- Enum `ImportantLinkDocType`, VO `ImportantLinkContent`\n- `ImportantLinkCreation` + `ImportantLinkWasCreated`\n- Repository + gateway stub `getNextOrder`, `createLink`\n- Unit test + lang key create",
-			"x": 570,
-			"y": 500,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilC2",
-			"type": "text",
-			"text": "**C2: Create infra + web**\n`important-link-creation`\nStack di C1\n- Migration tabel `important_links`\n- Isi gateway, `ImportantLinkCreationSpecification`\n- `StoreAction` + route\n- Integration test Store",
-			"x": 910,
-			"y": 500,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilC3",
-			"type": "text",
-			"text": "**C3: Create UI**\n`important-link-creation-ui`\nStack di C2\n- `IndexAction`, `ImportantLinkVM`, `getCampaignLinks`\n- Halaman Inertia, daftar, dialog, creatable combobox\n- Menu sidebar\n- Vitest helpers + page",
-			"x": 1250,
-			"y": 500,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilU1",
-			"type": "text",
-			"text": "**U1: Update domain**\n`important-link-update-domain`\nStack di C1 (butuh VO)\n- `ImportantLinkUpdate` + `ImportantLinkWasUpdated`\n- Repository + gateway stub `findLinkByIdAndProgramCode`, `updateLink`\n- Unit test + lang key",
-			"x": 570,
-			"y": 780,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilU2",
-			"type": "text",
-			"text": "**U2: Update infra + web**\n`important-link-update`\nStack di U1, rebase ke master setelah C2 merge (butuh migration)\n- Isi gateway, Specification\n- `UpdateAction` + route\n- Integration test Update",
-			"x": 910,
-			"y": 780,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilU3",
-			"type": "text",
-			"text": "**U3: Update UI**\n`important-link-update-ui`\nSetelah C3 dan U2 merge\n- Tombol edit + dialog mode edit\n- Vitest",
-			"x": 1250,
-			"y": 780,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilD1",
-			"type": "text",
-			"text": "**D1: Delete domain**\n`important-link-deletion-domain`\nStack di U1 (butuh stub `findLinkByIdAndProgramCode`)\n- `ImportantLinkDeletion` + `ImportantLinkWasDeleted`\n- Repository + gateway stub `softDeleteLink`\n- Unit test + lang key",
-			"x": 570,
-			"y": 1060,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilD2",
-			"type": "text",
-			"text": "**D2: Delete infra + web**\n`important-link-deletion`\nStack di D1, rebase ke master setelah U2 merge\n- Isi gateway, Specification\n- `DestroyAction` + route\n- Integration test Destroy",
-			"x": 910,
-			"y": 1060,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilD3",
-			"type": "text",
-			"text": "**D3: Delete UI**\n`important-link-deletion-ui`\nSetelah C3 dan D2 merge\n- Tombol hapus + modal konfirmasi\n- Vitest",
-			"x": 1250,
-			"y": 1060,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilR1",
-			"type": "text",
-			"text": "**R1: Reorder domain**\n`important-links-reordering-domain`\nStack di C1\n- `ImportantLinksReordering` + `ImportantLinksWereReordered`\n- Repository + gateway stub `getLinkIds`, `reorderLinks`\n- Unit test + lang key",
-			"x": 570,
-			"y": 1340,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilR2",
-			"type": "text",
-			"text": "**R2: Reorder infra + web**\n`important-links-reordering`\nStack di R1, rebase ke master setelah C2 merge\n- Isi gateway, Specification\n- `ReorderAction` + route\n- Integration test Reorder",
-			"x": 910,
-			"y": 1340,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilR3",
-			"type": "text",
-			"text": "**R3: Reorder UI**\n`important-links-reordering-ui`\nSetelah C3 dan R2 merge\n- Saat ini tombol panah atas/bawah + Save order\n- AC minta `@dnd-kit/sortable` (belum terpasang), perlu diputuskan",
-			"x": 1250,
-			"y": 1340,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilNote",
-			"type": "text",
-			"text": "**Status 2026-12-09:** semua kode ada di branch lokal `admin-important-links` (belum commit). Review konvensi selesai: psalm bersih, unit 22 test, integration 4 test, vitest lolos.\nFile bersama: lang key ikut PR domain per aksi, route ikut PR infra + web per aksi, sidebar ikut C3. Target Q4: input Frappe 17 Des, cut-off 18 Des.\n[[06-admin-important-links]]",
-			"x": 570,
-			"y": 1600,
-			"width": 1000,
-			"height": 80,
-			"color": "3"
 		},
 		{
 			"id": "legend",
@@ -519,6 +389,106 @@
 			"y": -370,
 			"width": 295,
 			"height": 74
+		},
+		{
+			"id": "ilC1",
+			"type": "text",
+			"text": "**1. C1: Create domain** (7 commit)\n`important-link-creation-domain`\nBase master\n- Lang key create\n- Enum `ImportantLinkDocType`, VO `ImportantLinkContent`\n- `ImportantLinkCreation` + `ImportantLinkWasCreated` + unit test\n- Gateway stub `getNextOrder`, `createLink` + repository",
+			"x": 570,
+			"y": 500,
+			"width": 320,
+			"height": 230,
+			"color": "3"
+		},
+		{
+			"id": "ilC2",
+			"type": "text",
+			"text": "**2. C2: Create infra + web** (8 commit)\n`important-link-creation`\nStack di C1\n- Migration tabel `important_links`\n- Isi gateway, `ImportantLinkCreationSpecification`\n- `ImportantLinkVM`, `IndexAction`, `StoreAction`\n- Route index + store, integration test Store",
+			"x": 910,
+			"y": 500,
+			"width": 320,
+			"height": 230,
+			"color": "3"
+		},
+		{
+			"id": "ilU1",
+			"type": "text",
+			"text": "**3. U1: Update domain** (5 commit)\n`important-link-update-domain`\nStack di C2\n- Lang key, `ImportantLinkWasUpdated`\n- `ImportantLinkUpdate` + unit test\n- Gateway stub `findLinkByIdAndProgramCode`, `updateLink` + repository",
+			"x": 570,
+			"y": 780,
+			"width": 320,
+			"height": 230,
+			"color": "3"
+		},
+		{
+			"id": "ilU2",
+			"type": "text",
+			"text": "**4. U2: Update infra + web** (5 commit)\n`important-link-update`\nStack di U1\n- Isi gateway, Specification\n- `UpdateAction` + route\n- Integration test Update",
+			"x": 910,
+			"y": 780,
+			"width": 320,
+			"height": 230,
+			"color": "3"
+		},
+		{
+			"id": "ilD1",
+			"type": "text",
+			"text": "**5. D1: Delete domain** (5 commit)\n`important-link-deletion-domain`\nStack di U2\n- Lang key, `ImportantLinkWasDeleted`\n- `ImportantLinkDeletion` + unit test\n- Gateway stub `softDeleteLink` + repository",
+			"x": 570,
+			"y": 1060,
+			"width": 320,
+			"height": 230,
+			"color": "3"
+		},
+		{
+			"id": "ilD2",
+			"type": "text",
+			"text": "**6. D2: Delete infra + web** (5 commit)\n`important-link-deletion`\nStack di D1\n- Isi gateway (soft delete), Specification\n- `DestroyAction` + route\n- Integration test Destroy",
+			"x": 910,
+			"y": 1060,
+			"width": 320,
+			"height": 230,
+			"color": "3"
+		},
+		{
+			"id": "ilR1",
+			"type": "text",
+			"text": "**7. R1: Reorder domain** (5 commit)\n`important-links-reordering-domain`\nStack di D2\n- Lang key, `ImportantLinksWereReordered`\n- `ImportantLinksReordering` + unit test\n- Gateway stub `getLinkIds`, `reorderLinks` + repository",
+			"x": 570,
+			"y": 1340,
+			"width": 320,
+			"height": 230,
+			"color": "3"
+		},
+		{
+			"id": "ilR2",
+			"type": "text",
+			"text": "**8. R2: Reorder infra + web** (5 commit)\n`important-links-reordering`\nStack di R1\n- Isi gateway, Specification\n- `ReorderAction` + route\n- Integration test Reorder",
+			"x": 910,
+			"y": 1340,
+			"width": 320,
+			"height": 230,
+			"color": "3"
+		},
+		{
+			"id": "ilUI",
+			"type": "text",
+			"text": "**9. UI: Admin page** (9 commit)\n`admin-important-links`\nStack di R2\n- Halaman Inertia, daftar, dialog, creatable combobox\n- Create, edit, hapus, urutkan (panah atas/bawah + Save order)\n- Menu sidebar, vitest helpers + page\n- Rebuild bundle frontend",
+			"x": 1250,
+			"y": 1340,
+			"width": 320,
+			"height": 230,
+			"color": "3"
+		},
+		{
+			"id": "ilNote",
+			"type": "text",
+			"text": "**Status 2026-12-09:** dipecah jadi 9 branch lokal, satu stack linear, belum di-push. Ujung tiap branch lolos psalm, unit, paratest (kecuali 3 test yang juga gagal di master), vitest. Index, VM, dan route index ikut C2 karena semua action redirect ke index. AC `@dnd-kit/sortable` untuk reorder masih perlu diputuskan. Target Q4: input Frappe 17 Des, cut-off 18 Des.\n[[06-admin-important-links]]",
+			"x": 570,
+			"y": 1600,
+			"width": 1000,
+			"height": 80,
+			"color": "3"
 		}
 	],
 	"edges": [
@@ -579,59 +549,59 @@
 			"toSide": "top"
 		},
 		{
-			"id": "e20",
+			"id": "eil1",
 			"fromNode": "ilC1",
 			"fromSide": "right",
 			"toNode": "ilC2",
 			"toSide": "left"
 		},
 		{
-			"id": "e21",
+			"id": "eil2",
 			"fromNode": "ilC2",
-			"fromSide": "right",
-			"toNode": "ilC3",
-			"toSide": "left"
+			"fromSide": "bottom",
+			"toNode": "ilU1",
+			"toSide": "top"
 		},
 		{
-			"id": "e23",
+			"id": "eil3",
 			"fromNode": "ilU1",
 			"fromSide": "right",
 			"toNode": "ilU2",
 			"toSide": "left"
 		},
 		{
-			"id": "e26",
+			"id": "eil4",
 			"fromNode": "ilU2",
-			"fromSide": "right",
-			"toNode": "ilU3",
-			"toSide": "left"
+			"fromSide": "bottom",
+			"toNode": "ilD1",
+			"toSide": "top"
 		},
 		{
-			"id": "e28",
+			"id": "eil5",
 			"fromNode": "ilD1",
 			"fromSide": "right",
 			"toNode": "ilD2",
 			"toSide": "left"
 		},
 		{
-			"id": "e30",
+			"id": "eil6",
 			"fromNode": "ilD2",
-			"fromSide": "right",
-			"toNode": "ilD3",
-			"toSide": "left"
+			"fromSide": "bottom",
+			"toNode": "ilR1",
+			"toSide": "top"
 		},
 		{
-			"id": "e33",
+			"id": "eil7",
 			"fromNode": "ilR1",
 			"fromSide": "right",
 			"toNode": "ilR2",
 			"toSide": "left"
 		},
 		{
-			"id": "e34",
+			"id": "eil8",
 			"fromNode": "ilR2",
 			"fromSide": "right",
-			"toNode": "ilR3",
+			"toNode": "ilUI",
 			"toSide": "left"
 		}
 	]

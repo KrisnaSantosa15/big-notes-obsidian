@@ -1,6 +1,6 @@
 ---
 date: 2026-11-17
-updated: 2026-12-08
+updated: 2026-12-09
 type: plan
 tags:
   - plan
@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257862
 sp: "4"
-status: Prioritas #1 Q4 (mandiri, 1 tabel + combobox + target Fasilitator)
+status: Prioritas #1 Q4, kode selesai dan dipecah jadi 9 branch lokal (belum push)
 pr: []
 depends-on: []
 index: "[[Projects/APD Revamp/Cycle 2/index]]"
@@ -140,3 +140,24 @@ Sumber: komentar Krisna di card, 2026-11-19 04:16 sampai 09:07 (dibawa ke meetin
 - **Konfirmasi Hasbi (2026-12-03, komentar Basecamp):** tambah target kategori Fasilitator (`studentType` = kategori + facilitator; Facilitator Portal menampilkan link `student_portal` yang ditandai facilitator).
 - **Kesiapan teknis:** `@dnd-kit/sortable` belum terpasang di `frontend/package.json`.
 - **Prioritas Q4:** Card ini mandiri (tanpa blocker) dan menjadi prioritas utama APD untuk target KPI Q4 (bobot 15%, input Frappe 17 Des, cut-off 18 Des) bersama penyelesaian review/konflik PR Cycle 2 yang sudah terbuka.
+
+## Pembaruan 2026-12-09: pecah jadi 9 PR
+
+Kode selesai dan sudah direview terhadap konvensi codebase. Pekerjaan dipecah menjadi 9 branch lokal dalam satu stack linear (base `master` `6d3dac6`), belum di-push. Peta: [[Cycle 2 & 3 Stack Map.canvas]].
+
+| # | Branch (`feature/apd/...`) | Stack di | Commit | Isi |
+| --- | --- | --- | --- | --- |
+| 1 | `important-link-creation-domain` | `master` | 7 | Lang key, enum `ImportantLinkDocType`, VO `ImportantLinkContent`, `ImportantLinkCreation` + event + unit test, stub gateway `getNextOrder`/`createLink`, repository |
+| 2 | `important-link-creation` | 1 | 8 | Migration, isi gateway, `ImportantLinkCreationSpecification`, `ImportantLinkVM`, `IndexAction`, `StoreAction`, route index + store, integration test Store |
+| 3 | `important-link-update-domain` | 2 | 5 | Lang key, event, `ImportantLinkUpdate` + unit test, stub `findLinkByIdAndProgramCode`/`updateLink`, repository |
+| 4 | `important-link-update` | 3 | 5 | Isi gateway, Specification, `UpdateAction`, route, integration test |
+| 5 | `important-link-deletion-domain` | 4 | 5 | Lang key, event, `ImportantLinkDeletion` + unit test, stub `softDeleteLink`, repository |
+| 6 | `important-link-deletion` | 5 | 5 | Isi gateway (soft delete), Specification, `DestroyAction`, route, integration test |
+| 7 | `important-links-reordering-domain` | 6 | 5 | Lang key, event, `ImportantLinksReordering` + unit test, stub `getLinkIds`/`reorderLinks`, repository |
+| 8 | `important-links-reordering` | 7 | 5 | Isi gateway, Specification, `ReorderAction`, route, integration test |
+| 9 | `admin-important-links` | 8 | 9 | Halaman Inertia, daftar, dialog, creatable combobox, menu sidebar, vitest, rebuild bundle frontend |
+
+- **Kenapa linear:** semua action redirect ke route index, jadi `IndexAction`, `ImportantLinkVM`, dan route index ikut PR 2 (bukan PR UI). Tiap PR infra + web juga butuh migration dari PR 2.
+- **Konsekuensi:** kalau PR 2 merge sebelum PR 9, URL halaman sudah ada tapi komponen halamannya belum. Menu sidebar baru muncul di PR 9.
+- **Verifikasi (ujung tiap branch):** psalm bersih, unit lolos, integration test tiap aksi lolos, paratest hanya gagal di 3 test yang juga gagal di `master` (`CreateUserFeatureOnboardingStatus`, `OAuthCurrentUserAction::userWithoutCreationTime...`, `DevCertPluginApiFilter::success_call_end_api_even_it_expired`). PR 9: vitest, typecheck, eslint bersih.
+- **Masih terbuka:** reorder di UI memakai tombol panah atas/bawah + Save order, belum `@dnd-kit/sortable` seperti AC (P12). Perlu diputuskan sebelum PR 9 dibuka.
