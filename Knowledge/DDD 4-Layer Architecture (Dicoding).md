@@ -80,3 +80,11 @@ Pengerjaan fitur biasanya dipecah jadi 2 PR:
 ## Contoh Referensi
 
 Fitur **Mentoring**, diimplementasikan awal 2022 (sebelum era development yang banyak dibantu AI di 2025), disebut sebagai contoh yang sudah mengikuti struktur DDD ini dengan benar. (confidence: stated - penilaian Krisna sendiri, belum diverifikasi ulang langsung terhadap kode per tanggal catatan ini)
+
+
+## Domain Event Problem
+
+Ada studi kasus yang menarik terkait domain event ini di mana ketika kita menggunakan captureDomainEvents di aggreate/spec yang lain agar bisa di-raise maka pending events dari captured object itu menumpuk.
+
+Doksli: https://github.com/dicoding-dev/dicoding/pull/6636
+
