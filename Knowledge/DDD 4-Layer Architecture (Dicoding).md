@@ -84,7 +84,60 @@ Fitur **Mentoring**, diimplementasikan awal 2022 (sebelum era development yang b
 
 ## Domain Event Problem
 
-Ada studi kasus yang menarik terkait domain event ini di mana ketika kita menggunakan captureDomainEvents di aggreate/spec yang lain agar bisa di-raise maka pending events dari captured object itu menumpuk.
+Ada studi kasus yang menarik terkait domain event ini di mana ketika kita menggunakan captureDomainEvents di aggreate/spec yang lain agar bisa di-raise maka pending events dari captured objet itu akan menumpuk.
 
 Doksli: https://github.com/dicoding-dev/dicoding/pull/6636
 
+Misalkan ada code spec seperti ini:
+```php
+
+public function runSpecification(array $useCaseData = []): PayloadInterface
+    {
+        try {
+            $aggregate = $this->finishRepository->create(
+                $useCaseData['course_id'],
+                $useCaseData['tutorial_id'],
+                $useCaseData['examinee_id']
+            );
+
+            $aggregate->finish();
+            $this->finishRepository->save($aggregate);
+
+            if ($this->featureUsersGateway->isEnabled('gamification_core_learning_xp')) {
+                $this->xpService->awardExamXPIfEligible(
+                    (int) $useCaseData['examinee_id'],
+                    (int) $useCaseData['course_id'],
+                    $aggregate->getExamModuleId(),
+                    $aggregate->getExamResult()->hasExamBeingPassed()
+                );
+                $aggregate->captureDomainEvents($this->xpService);
+            }
+
+            return $this->payload->withSuccessfulDomainPayload($aggregate, $useCaseData);
+        } catch (InvariantException $exception) {
+            return $this->payload->withInvariantExceptionPayload($exception, $useCaseData);
+        } catch (Exception $exception) {
+            return $this->payload->withExceptionPayload($exception, $useCaseData);
+        }
+    }
+
+```
+
+di kode tersebut, kita meraise event  **CoreLearningXPWasAwarded**, event tersebut baru di-raise aja belum direlease agar bisa dipake oleh listener, maka dari itu kita membutuhkan **captureDomainEvents** agar event tersebut di-dispatch oleh UseCase dan siap digunakan oleh listener.
+
+Tapi masalahnya adalah, captureDomainEvents ini tidak mengosongkan array pending events di objek yang di-capture yaitu xpService, maka dari itu event yang ada di xpService terus menumpuk. 
+
+Jadi, ada 2 tempat pending events:
+- Object di xpservice
+- Aggregate yang menggunakan captureDomainEvents
+
+Yang dari Aggregate, array pending events sudah kosong karena di-dispatch oleh UseCase, sedangkan pending events di xpService terus menumpuk. Ini akan menjadi masalah untuk listener yang membutuhkan event yang di raise oleh xpService seperti CoreLearningXPWasAwarded karena listener akan mendapatkan event yang sama berkali kali, seperti ini ilustrasinya
+- let pending_events_xpService = []
+- let pending_events_aggregate = []
+- Transaksi pertama:
+	- pending_events_xpService = [userA]
+	- pending_events_aggregate = [userA] -> dispatch -> release -> pending_events_aggregate = []
+- Transaksi kedua:
+	- pending_events_xpService = [userA, userB]
+	- pending_events_aggregate = [userB] -> dispatch -> release -> pending_events_aggregate = []
+- dan seterusnya
