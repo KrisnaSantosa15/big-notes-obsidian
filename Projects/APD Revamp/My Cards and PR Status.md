@@ -80,3 +80,9 @@ Peta lengkap: [[Cycle 2 & 3 Stack Map.canvas]].
 - **Pushed belum PR (1):** Cat-2 `registration-category-mapping` (stack di Cat-1).
 - **Lokal (9):** stack card 06 Important Links, belum berubah.
 - **Belum diimplementasi (2):** 07 Students important links, 08 Facilitator progress (menunggu 04 / #6573).
+
+## Update 2026-12-10: kolom card Basecamp disesuaikan
+
+- Ke **Confirmation** (semua PR merged): Map Lecturers, Ops edits a campaign participant, Ops withdraws or terminates participants in bulk, Course progress (#6571 dan #6572 merged 12-09 dan 12-10).
+- Ke **In progress**: Admin manages important links (stack lokal 9 branch).
+- Tetap: Ops manages progress status (In progress, #6573 draft DIRTY), Auto-enrolled category (In progress, #6737 review, Cat-2 belum PR), Students see important links (Exploring).

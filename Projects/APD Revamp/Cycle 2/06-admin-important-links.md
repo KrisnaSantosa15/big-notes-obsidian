@@ -147,17 +147,28 @@ Kode selesai dan sudah direview terhadap konvensi codebase. Pekerjaan dipecah me
 
 | # | Branch (`feature/apd/...`) | Stack di | Commit | Isi |
 | --- | --- | --- | --- | --- |
-| 1 | `important-link-creation-domain` | `master` | 7 | Lang key, enum `ImportantLinkDocType`, VO `ImportantLinkContent`, `ImportantLinkCreation` + event + unit test, stub gateway `getNextOrder`/`createLink`, repository |
-| 2 | `important-link-creation` | 1 | 8 | Migration, isi gateway, `ImportantLinkCreationSpecification`, `ImportantLinkVM`, `IndexAction`, `StoreAction`, route index + store, integration test Store |
+| 1 | `important-link-creation-domain` | `master` | 6 | Lang key, VO `ImportantLinkContent`, `ImportantLinkCreation` + event + unit test, stub gateway `getNextOrder`/`createLink`, repository |
+| 2 | `important-link-creation` | 1 | 9 | Migration tabel link + pivot kategori, isi gateway, `ImportantLinkCreationSpecification`, `ImportantLinkVM`, `IndexAction`, `StoreAction`, route index + store, integration test Store |
 | 3 | `important-link-update-domain` | 2 | 5 | Lang key, event, `ImportantLinkUpdate` + unit test, stub `findLinkByIdAndProgramCode`/`updateLink`, repository |
 | 4 | `important-link-update` | 3 | 5 | Isi gateway, Specification, `UpdateAction`, route, integration test |
 | 5 | `important-link-deletion-domain` | 4 | 5 | Lang key, event, `ImportantLinkDeletion` + unit test, stub `softDeleteLink`, repository |
 | 6 | `important-link-deletion` | 5 | 5 | Isi gateway (soft delete), Specification, `DestroyAction`, route, integration test |
 | 7 | `important-links-reordering-domain` | 6 | 5 | Lang key, event, `ImportantLinksReordering` + unit test, stub `getLinkIds`/`reorderLinks`, repository |
 | 8 | `important-links-reordering` | 7 | 5 | Isi gateway, Specification, `ReorderAction`, route, integration test |
-| 9 | `admin-important-links` | 8 | 9 | Halaman Inertia, daftar, dialog, creatable combobox, menu sidebar, vitest, rebuild bundle frontend |
+| 9 | `admin-important-links` | 8 | 8 | Halaman Inertia, daftar, dialog, creatable combobox, menu sidebar, vitest, rebuild bundle frontend |
 
 - **Kenapa linear:** semua action redirect ke route index, jadi `IndexAction`, `ImportantLinkVM`, dan route index ikut PR 2 (bukan PR UI). Tiap PR infra + web juga butuh migration dari PR 2.
 - **Konsekuensi:** kalau PR 2 merge sebelum PR 9, URL halaman sudah ada tapi komponen halamannya belum. Menu sidebar baru muncul di PR 9.
 - **Verifikasi (ujung tiap branch):** psalm bersih, unit lolos, integration test tiap aksi lolos, paratest hanya gagal di 3 test yang juga gagal di `master` (`CreateUserFeatureOnboardingStatus`, `OAuthCurrentUserAction::userWithoutCreationTime...`, `DevCertPluginApiFilter::success_call_end_api_even_it_expired`). PR 9: vitest, typecheck, eslint bersih.
 - **Masih terbuka:** reorder di UI memakai tombol panah atas/bawah + Save order, belum `@dnd-kit/sortable` seperti AC (P12). Perlu diputuskan sebelum PR 9 dibuka.
+
+## Keputusan 2026-12-09: samakan dengan announcements
+
+Krisna: important link mengikuti skema announcements.
+
+- **Kolom:** `role`, `topic`, `label`, `url`, `description` (opsional), `order`, plus audit. `doc_type` dan `is_for_facilitator` dihapus.
+- **Role:** enum `ParticipantRole`, hanya `STUDENT` atau `FACILITATOR`. Student wajib punya minimal satu kategori, Facilitator tanpa kategori.
+- **Kategori:** tabel pivot `academic_program_dashboard_important_link_categories` (`important_link_id`, `category_id`, FK cascade), sama seperti `academic_program_dashboard_announcement_categories`.
+- **Urutan:** dihitung per campaign + role (menggantikan per `doc_type`).
+- **UI admin:** filter Role dan Category, kolom Topic, Label (+ deskripsi), URL, Role, Categories. Field kategori di dialog hanya muncul untuk role Student.
+- Konsekuensi: link untuk Student dan Facilitator sekaligus harus dibuat dua kali. Link Capstone (F4) tidak lagi dibedakan.
