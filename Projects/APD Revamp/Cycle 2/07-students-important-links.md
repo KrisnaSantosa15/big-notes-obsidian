@@ -1,6 +1,6 @@
 ---
 date: 2026-11-17
-updated: 2026-12-09
+updated: 2026-12-10
 type: plan
 tags:
   - plan
@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257869
 sp: "2"
-status: Digeser ke Cycle 3 (komentar Hasbi 2026-12-03, terblokir kerangka Student)
+status: In progress (6 commit lokal di `feature/apd/students-important-links`, belum di-push)
 pr: []
 depends-on:
   - 06-admin-important-links
@@ -92,3 +92,11 @@ Urutan: Admin important links, lalu TODO kategori [6], lalu tunggu kerangka Hasb
 - **Bisa mulai dikerjakan.** Kerangka role Student/Fasilitator sudah ada di `master`: `participantRole` di sidebar, cek role access list di `MyScheduleShowAction`, `comingSoonItem('important-links')`, dan pembaca saklar `isFeatureEnabled`. Blocker 1 dan 4 di tabel ketergantungan tidak lagi menghalangi.
 - **Komponen admin tidak bisa dipakai ulang.** Halaman admin (PR 9 di [06](06-admin-important-links.md)) adalah editor (dialog, combobox, reorder). Student dan Fasilitator butuh daftar read-only baru (G3) plus query baca yang menyaring kategori user atau `is_for_facilitator` (G1).
 - **Stack:** PR card ini menumpuk di PR 2 `important-link-creation` (tabel, gateway, `ImportantLinkVM`) atau di PR 9 kalau ingin memakai ulang enum/tipe frontend. Belum dimulai (Krisna: "nanti aja dulu").
+
+## Pembaruan 2026-12-10
+
+- **Dikerjakan.** Branch `feature/apd/students-important-links`, stack di PR 9 `admin-important-links` (node 10 di canvas). 6 commit, belum di-push.
+- **Keputusan Krisna:** Lecturer tidak punya akses sama sekali dan diarahkan ke home. Kalau saklar `importantLinks` campaign mati, Student dan Fasilitator juga diarahkan ke home. Grid 2 kolom, kartu topik terakhir lebar penuh kalau jumlahnya ganjil, tinggi kartu disamakan per baris.
+- **G1 dan G2 diganti skema baru:** tidak ada tabel grup dan `doc_type`. Link dikelompokkan per `topic` sesuai urutan `order`. Student melihat link kategori miliknya, Fasilitator melihat link dengan `role = FACILITATOR`.
+- **Tampilan** mengikuti Figma node 348:26127. Ada sedikit beda: radius kartu dan tile memakai token proyek, dan ikon memakai lucide.
+- Card Basecamp dipindah ke **In progress** (2026-12-10). Deskripsi card masih menyebut grup dan tipe dokumen, belum diubah.

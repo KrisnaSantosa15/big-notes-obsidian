@@ -86,3 +86,11 @@ Peta lengkap: [[Cycle 2 & 3 Stack Map.canvas]].
 - Ke **Confirmation** (semua PR merged): Map Lecturers, Ops edits a campaign participant, Ops withdraws or terminates participants in bulk, Course progress (#6571 dan #6572 merged 12-09 dan 12-10).
 - Ke **In progress**: Admin manages important links (stack lokal 9 branch).
 - Tetap: Ops manages progress status (In progress, #6573 draft DIRTY), Auto-enrolled category (In progress, #6737 review, Cat-2 belum PR), Students see important links (Exploring).
+
+## Update 2026-12-10 (sore)
+
+- **#6573** (progress status web): ready, `risk: low`, semua check pass. Tinggal centang kotak terakhir ownership checklist.
+- **#6737** Cat-1: `risk: medium`, menunggu review + approval.
+- **#6772** important link creation domain (C1): draft, `risk: conflict`.
+- Stack lokal Important Links C2 sampai UI sudah di-restack ke C1 `09429ac`, belum di-push.
+- Catatan Cycle 4 (learning path dan target week per category): [[Cycle 4/index]].
