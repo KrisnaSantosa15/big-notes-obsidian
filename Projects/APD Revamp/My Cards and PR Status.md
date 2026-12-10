@@ -94,3 +94,8 @@ Peta lengkap: [[Cycle 2 & 3 Stack Map.canvas]].
 - **#6772** important link creation domain (C1): draft, `risk: conflict`.
 - Stack lokal Important Links C2 sampai UI sudah di-restack ke C1 `09429ac`, belum di-push.
 - Catatan Cycle 4 (learning path dan target week per category): [[Cycle 4/index]].
+
+## Update 2026-12-10 (malam)
+
+- **#6573**: review Alex (2 komentar). Dikerjakan: status `NSY` (Not started yet) non-null menggantikan null, dan metrik dialog dipecah per item dengan label "Current week". Branch lokal di-reset ke remote (backup `backup/pre-reset-campaign-progress-status-view`). PR masih DIRTY terhadap master.
+- Card Fasilitator dan Students see their learning progress dipegang Hasbi.

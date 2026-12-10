@@ -213,3 +213,9 @@ DELETE FROM scholarship_participants WHERE id IN (166, 167, 168, 169);
 ```
 
 **Berikutnya:** ack dan push setelah PR 5 dan PR 6. AC card Basecamp masih menyebut input manual dan CSV, perlu ditulis ulang Krisna.
+
+## Review #6573 (2026-12-10)
+
+- **Status sebelum campaign dibuka:** `ProgressStatus::NOT_STARTED_YET` (`NSY`, label "Not started yet", badge outline), menggantikan `null`. `getStatus()` jadi non-null, mengikuti saran Alex. Kode mengikuti pola singkatan label (AS, IS, LB, NSA, NSY).
+- **Dialog progress:** metrik dipecah per item (opsi C): `Current week N`, `Target T`, `Passed P` dengan angka tebal, menggantikan "Week N · Target T · Passed P". Label "Current week" membedakan minggu berjalan campaign dari "Week N" target kelas di daftar. Metrik disembunyikan saat NSY.
+- Halaman yang menampilkan status ke Fasilitator dan Student adalah card milik Hasbi ([[08-facilitator-progress]], Students see their learning progress). `LearningPathProgress` dipakai ulang di sana.

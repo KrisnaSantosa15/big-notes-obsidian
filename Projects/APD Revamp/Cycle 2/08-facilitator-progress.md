@@ -88,3 +88,7 @@ Pembaruan 2026-11-17: status di kolom ringkasan sekarang dihitung otomatis ([bag
 - P17: detail dimulai dari data milik Krisna (course + NEED RENEW + status). Bagian lain menyusul setelah card tampilan Student jadi.
 - P18: satu Student per halaman detail.
 - P19: card "Students see their learning progress" sebaiknya diambil Krisna, karena isi utamanya data course dan status.
+
+## Update 2026-12-10
+
+Assignee card ini sekarang **Hasbi** (In progress di Basecamp), bukan Krisna. Card "Students see their learning progress in APD" juga dipegang Hasbi (In progress, PR #6704 baru course progress, belum progress status). Kalkulator status: `LearningPathProgress` dari #6573, status sebelum campaign dibuka adalah `NSY` (Not started yet).

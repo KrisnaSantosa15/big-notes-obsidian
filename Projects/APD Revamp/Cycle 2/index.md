@@ -234,3 +234,7 @@ Komentar terakhir di semua card adalah 2026-11-19. Yang mengubah catatan:
 | Course progress, Progress status | Course per learning path diambil dari MCT berdasarkan `program_id`, lalu Ops menentukan course per minggu | [05](05-course-progress.md#keputusan-2026-11-19-course-diambil-dari-mct-komentar-card-progress-status), [04](04-progress-status.md) |
 | Admin important links | Satu tabel, kategori/topik pakai combobox. Tabel grup gugur, SP perlu dicek ulang | [06](06-admin-important-links.md#keputusan-2026-11-19-satu-tabel-kategori-pakai-combobox) |
 | Email autocomplete, Map Facilitators, Facilitator progress, Students important links | Tidak ada komentar baru | - |
+
+### Perubahan assignee (2026-12-10)
+
+- Card [Facilitator see the progress of their supervised Students](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257765) dan [Students see their learning progress in APD](https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257746) sekarang dipegang **Hasbi** (keduanya In progress). Catatan 2026-11-17 bahwa card Fasilitator kembali ke Krisna sudah tidak berlaku.
