@@ -172,3 +172,13 @@ Krisna: important link mengikuti skema announcements.
 - **Urutan:** dihitung per campaign + role (menggantikan per `doc_type`).
 - **UI admin:** filter Role dan Category, kolom Topic, Label (+ deskripsi), URL, Role, Categories. Field kategori di dialog hanya muncul untuk role Student.
 - Konsekuensi: link untuk Student dan Facilitator sekaligus harus dibuat dua kali. Link Capstone (F4) tidak lagi dibedakan.
+
+## Keputusan 2026-12-11: satu link bisa untuk Facilitator dan Student sekaligus
+
+Krisna membalik sebagian keputusan 2026-12-09 setelah melihat APD lama (dialog Create Important Link: Categories multi-select berisi kategori Student dan "Facilitator").
+
+- **Audience multiple:** satu link bisa dilihat Facilitator sekaligus Student (sesuai kategorinya). Tidak perlu lagi membuat link dua kali.
+- **Order:** satu urutan per campaign, link Student dan Facilitator diurutkan bersama (seperti APD lama, `order` = jumlah link aktif, satu daftar).
+- **Cara memasukkan perubahan:** commit baru di C1 (#6772) dan C2 (#6793), lalu restack 8 branch lokal. Preflight baru untuk C1 dan C2.
+- **APD lama:** `studentType` adalah array campuran kunci kategori dan `"facilitator"` (`important-links-categories.ts`). Mentor membaca dengan `array-contains "facilitator"` (`ImportantLinks.vue:22`), student dengan kategorinya.
+- **Penyimpanan:** menunggu konfirmasi. Usulan: kolom `role` diganti `is_for_facilitator` (boolean), kategori Student tetap di pivot, minimal satu target. Di UI tetap satu multi-select (kategori campaign + Facilitator).

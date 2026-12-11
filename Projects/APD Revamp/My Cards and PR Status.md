@@ -97,5 +97,5 @@ Peta lengkap: [[Cycle 2 & 3 Stack Map.canvas]].
 
 ## Update 2026-12-10 (malam)
 
-- **#6573**: review Alex (2 komentar). Dikerjakan: status `NSY` (Not started yet) non-null menggantikan null, dan metrik dialog dipecah per item dengan label "Current week". Branch lokal di-reset ke remote (backup `backup/pre-reset-campaign-progress-status-view`). PR masih DIRTY terhadap master.
+- **#6573**: review Alex (2 komentar). Dikerjakan: status `CNSY` (Campaign not started yet) non-null menggantikan null, dan metrik dialog dipecah per item dengan label "Current week". Branch lokal di-reset ke remote (backup `backup/pre-reset-campaign-progress-status-view`). PR masih DIRTY terhadap master.
 - Card Fasilitator dan Students see their learning progress dipegang Hasbi.

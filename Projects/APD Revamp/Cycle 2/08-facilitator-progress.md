@@ -91,4 +91,4 @@ Pembaruan 2026-11-17: status di kolom ringkasan sekarang dihitung otomatis ([bag
 
 ## Update 2026-12-10
 
-Assignee card ini sekarang **Hasbi** (In progress di Basecamp), bukan Krisna. Card "Students see their learning progress in APD" juga dipegang Hasbi (In progress, PR #6704 baru course progress, belum progress status). Kalkulator status: `LearningPathProgress` dari #6573, status sebelum campaign dibuka adalah `NSY` (Not started yet).
+Assignee card ini sekarang **Hasbi** (In progress di Basecamp), bukan Krisna. Card "Students see their learning progress in APD" juga dipegang Hasbi (In progress, PR #6704 baru course progress, belum progress status). Kalkulator status: `LearningPathProgress` dari #6573, status sebelum campaign dibuka adalah `CNSY` (Campaign not started yet).

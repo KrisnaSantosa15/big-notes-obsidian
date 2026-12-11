@@ -216,6 +216,6 @@ DELETE FROM scholarship_participants WHERE id IN (166, 167, 168, 169);
 
 ## Review #6573 (2026-12-10)
 
-- **Status sebelum campaign dibuka:** `ProgressStatus::NOT_STARTED_YET` (`NSY`, label "Not started yet", badge outline), menggantikan `null`. `getStatus()` jadi non-null, mengikuti saran Alex. Kode mengikuti pola singkatan label (AS, IS, LB, NSA, NSY).
-- **Dialog progress:** metrik dipecah per item (opsi C): `Current week N`, `Target T`, `Passed P` dengan angka tebal, menggantikan "Week N · Target T · Passed P". Label "Current week" membedakan minggu berjalan campaign dari "Week N" target kelas di daftar. Metrik disembunyikan saat NSY.
+- **Status sebelum campaign dibuka:** `ProgressStatus::CAMPAIGN_NOT_STARTED_YET` (`CNSY`, label "Campaign not started yet", badge outline; awalnya NSY, diganti supaya tidak terbaca "peserta belum mulai"), menggantikan `null`. `getStatus()` jadi non-null, mengikuti saran Alex. Kode mengikuti pola singkatan label (AS, IS, LB, NSA, CNSY).
+- **Dialog progress:** metrik dipecah per item (opsi C): `Current week N`, `Target T`, `Passed P` dengan angka tebal, menggantikan "Week N · Target T · Passed P". Label "Current week" membedakan minggu berjalan campaign dari "Week N" target kelas di daftar. Metrik disembunyikan saat CNSY.
 - Halaman yang menampilkan status ke Fasilitator dan Student adalah card milik Hasbi ([[08-facilitator-progress]], Students see their learning progress). `LearningPathProgress` dipakai ulang di sana.

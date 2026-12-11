@@ -7,7 +7,7 @@
 			"y": 0,
 			"width": 980,
 			"height": 1300,
-			"label": "05. Course Progress (Selesai) & 04. Progress Status (In progress)"
+			"label": "05. Course Progress & 04. Progress Status (Selesai)"
 		},
 		{
 			"id": "sg_links",
@@ -16,7 +16,7 @@
 			"y": 460,
 			"width": 1040,
 			"height": 1410,
-			"label": "06. Admin Important Links, 4 SP (Prioritas Q4, 9 PR linear, lokal)"
+			"label": "Cycle 3: 06 Admin Important Links (4 SP) & 07 Students Important Links (2 SP)"
 		},
 		{
 			"id": "sg_done",
@@ -53,15 +53,6 @@
 			"width": 490,
 			"height": 360,
 			"label": "Auto-enroll Registration Category (Cat-1 PR open, Cat-2 pushed)"
-		},
-		{
-			"id": "sg_c3",
-			"type": "group",
-			"x": 0,
-			"y": 1050,
-			"width": 490,
-			"height": 190,
-			"label": "Cycle 3"
 		},
 		{
 			"id": "pr6450",
@@ -276,46 +267,37 @@
 		{
 			"id": "ps8",
 			"type": "text",
-			"text": "**8: PR #6573** (DRAFT, base master, tidak conflict)\n`campaign-progress-status-view`\nCard 04 verdict AS/IS/LB/NSA. Master di-merge + rebuild bundle 2026-12-10 (HEAD 1b4e271). Berikutnya: preflight lalu ready for review",
+			"text": "**8: PR #6573** (MERGED 2026-12-10)\n`campaign-progress-status-view`\nCard 04 verdict AS/IS/LB/NSA, status NSY untuk campaign yang belum dibuka, metrik per item dengan label \"Current week\". Card 04 dipindah ke Confirmation 2026-12-11",
 			"x": 2160,
 			"y": 880,
 			"width": 450,
 			"height": 130,
-			"color": "6"
+			"color": "4"
 		},
 		{
 			"id": "catDom",
 			"type": "text",
-			"text": "**Cat-1: PR #6737** (OPEN, risk medium)\n`registration-category-mapping-domain`\nBase master. Student auto-enroll memakai kategori campaign dari kategori registrasi (3 SP). Lookup masih stub sampai Cat-2",
+			"text": "**Cat-1: PR #6737** (MERGED 2026-12-11)\n`registration-category-mapping-domain`\nBase master. Student auto-enroll memakai kategori campaign dari kategori registrasi (3 SP). Lookup masih stub sampai Cat-2",
 			"x": 20,
 			"y": 640,
+			"width": 450,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "catWeb",
+			"type": "text",
+			"text": "**Cat-2: PR #6792** (OPEN, ready for review, base master, `risk: medium`)\n`registration-category-mapping`\nMapping kategori registrasi ke kategori campaign, auto-enroll membaca mapping, simpan setting mengisi student tanpa kategori. Di-restack ke master setelah #6737 merged dan force-push 2026-12-11 (HEAD `5cff750`)",
+			"x": 20,
+			"y": 810,
 			"width": 450,
 			"height": 140,
 			"color": "5"
 		},
 		{
-			"id": "catWeb",
-			"type": "text",
-			"text": "**Cat-2** (Pushed, belum PR)\n`registration-category-mapping`\nStack di Cat-1. Mapping kategori registrasi ke kategori campaign",
-			"x": 20,
-			"y": 810,
-			"width": 450,
-			"height": 140,
-			"color": "2"
-		},
-		{
-			"id": "studLinks",
-			"type": "text",
-			"text": "**07: Students important links** (2 SP)\nDikerjakan 2026-12-10, stack di PR 9 (node 10). Lecturer dan saklar `importantLinks` mati diarahkan ke home. Fasilitator melihat link bertarget Fasilitator\n[[07-students-important-links]]",
-			"x": 20,
-			"y": 1080,
-			"width": 450,
-			"height": 140
-		},
-		{
 			"id": "legend",
 			"type": "text",
-			"text": "## Peta Stack & Status Cycle 2 & 3 (2026-12-10, dicek ulang ke GitHub)\n- **Hijau**: Merged ke `master`\n- **Cyan**: PR Open\n- **Ungu**: PR Draft\n- **Oranye**: Branch sudah di-push, belum PR\n- **Kuning**: Lokal saja, belum di-push (rencana PR)\n- **Abu-abu**: Belum diimplementasi\n\nPanah hanya untuk stack langsung. Tanpa keterangan \"stack di\", base-nya `master`. Dependensi lain (tunggu merge) ditulis di teks kartu.\n\nNama branch tanpa prefix `feature/apd/`.",
+			"text": "## Peta Stack & Status Cycle 2 & 3 (2026-12-11, dicek ulang ke GitHub)\n- **Hijau**: Merged ke `master`\n- **Cyan**: PR Open\n- **Ungu**: PR Draft\n- **Oranye**: Branch sudah di-push, belum PR\n- **Kuning**: Lokal saja, belum di-push (rencana PR)\n- **Abu-abu**: Belum diimplementasi\n\nPanah hanya untuk stack langsung. Tanpa keterangan \"stack di\", base-nya `master`. Dependensi lain (tunggu merge) ditulis di teks kartu.\n\nNama branch tanpa prefix `feature/apd/`.\n\nCycle 3 berisi card 06 Admin manages important links dan card 07 Students see important links.",
 			"x": 1050,
 			"y": -900,
 			"width": 620,
@@ -384,22 +366,22 @@
 		{
 			"id": "ilC1",
 			"type": "text",
-			"text": "**1. C1: PR #6772** (DRAFT, base master, `risk: conflict`: author medium, AI low)\n`important-link-creation-domain`\nCreate domain: VO `ImportantLinkContent`, `ImportantLinkCreation` + `ImportantLinkWasCreated`, gateway stub `getNextOrder`/`createLink` + repository.\nPreflight 2026-12-10: fix R1/S1 (`09429ac`) menolak link yang role-nya beda dari role urutan (`ROLE_MISMATCH`). Master sudah di-merge. C2 sampai UI sudah di-restack ke C1 ini (2026-12-10)",
+			"text": "**1. C1: PR #6772** (OPEN, base master, tunggu review + approval, `risk: conflict`: author medium, AI low)\n`important-link-creation-domain`\nCreate domain: VO `ImportantLinkContent`, `ImportantLinkCreation` + `ImportantLinkWasCreated`, gateway stub `getNextOrder`/`createLink` + repository.\nPreflight 2026-12-10: fix R1/S1 (`09429ac`) menolak link yang role-nya beda dari role urutan (`ROLE_MISMATCH`). Master sudah di-merge. C2 sampai UI sudah di-restack ke C1 ini (2026-12-10)",
 			"x": 570,
 			"y": 500,
 			"width": 320,
 			"height": 230,
-			"color": "6"
+			"color": "5"
 		},
 		{
 			"id": "ilC2",
 			"type": "text",
-			"text": "**2. C2: Create infra + web** (7 commit)\n`important-link-creation`\nStack di C1\n- Migration tabel `important_links` + pivot `important_link_categories`\n- Isi gateway, `ImportantLinkCreationSpecification`\n- `StoreAction`\n- Route store + route index sementara ke placeholder `[page]` (gating role STUDENT/FACILITATOR/LECTURER), integration test Store",
+			"text": "**2. C2: PR #6793** (DRAFT, stack di #6772, `risk: low`)\n`important-link-creation`\nStack di C1\n- Migration tabel `important_links` + pivot `important_link_categories`\n- Isi gateway, `ImportantLinkCreationSpecification`\n- `StoreAction` (sukses: `redirector->back()`), route store + route index bernama (gating STUDENT/FACILITATOR/LECTURER)\n- Node 3 sampai 10 sudah di-restack lokal ke `4f470da` (2026-12-11); `getCampaignLinks` dan `getCategoryIdsByLinkIds` ditambahkan lagi di commit view model branch admin-important-links.",
 			"x": 910,
 			"y": 500,
 			"width": 320,
 			"height": 230,
-			"color": "3"
+			"color": "6"
 		},
 		{
 			"id": "ilU1",
@@ -479,7 +461,7 @@
 			"width": 320,
 			"height": 230,
 			"color": "3",
-			"text": "**10. Student/Fasilitator page** (6 commit, lokal)\n`students-important-links`\nStack di PR 9 UI\n- Gateway `getParticipantLinks` (Student per kategori, Fasilitator per role)\n- `ImportantLinkVM::getParticipantPage`, IndexAction redirect home untuk Lecturer dan saklar mati, integration test\n- Feed per topik (grid 2 kolom, kartu ganjil terakhir lebar penuh), vitest\n- Menu sidebar peserta, hapus dari Lecturer\n- Rebuild bundle"
+			"text": "**10. Card 07 Students important links: Student/Fasilitator page** (6 commit, lokal)\n`students-important-links`\nStack di PR 9 UI\n- Gateway `getParticipantLinks` (Student per kategori, Fasilitator per role)\n- `ImportantLinkVM::getParticipantPage`, IndexAction redirect home untuk Lecturer dan saklar mati, integration test\n- Feed per topik (grid 2 kolom, kartu ganjil terakhir lebar penuh), vitest\n- Menu sidebar peserta, hapus dari Lecturer\n- Rebuild bundle\n[[07-students-important-links]]"
 		}
 	],
 	"edges": [
