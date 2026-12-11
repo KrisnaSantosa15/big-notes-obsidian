@@ -1,574 +1,68 @@
 {
-	"nodes": [
-		{
-			"id": "sg_cp",
-			"type": "group",
-			"x": 1650,
-			"y": 0,
-			"width": 980,
-			"height": 1300,
-			"label": "05. Course Progress & 04. Progress Status (Selesai)"
-		},
-		{
-			"id": "sg_links",
-			"type": "group",
-			"x": 550,
-			"y": 460,
-			"width": 1040,
-			"height": 1410,
-			"label": "Cycle 3: 06 Admin Important Links (4 SP) & 07 Students Important Links (2 SP)"
-		},
-		{
-			"id": "sg_done",
-			"type": "group",
-			"x": 0,
-			"y": 0,
-			"width": 490,
-			"height": 530,
-			"label": "01. Email Autocomplete & 03. Map Facilitators (Selesai)"
-		},
-		{
-			"id": "sg_edit",
-			"type": "group",
-			"x": 550,
-			"y": 0,
-			"width": 490,
-			"height": 380,
-			"label": "02. Ops Edits Participant (Selesai)"
-		},
-		{
-			"id": "sg_dropout",
-			"type": "group",
-			"x": 1100,
-			"y": 0,
-			"width": 490,
-			"height": 380,
-			"label": "09. Ops Withdraws / Terminates Bulk (Selesai)"
-		},
-		{
-			"id": "sg_cat",
-			"type": "group",
-			"x": 0,
-			"y": 610,
-			"width": 490,
-			"height": 360,
-			"label": "Auto-enroll Registration Category (Cat-1 PR open, Cat-2 pushed)"
-		},
-		{
-			"id": "pr6450",
-			"type": "text",
-			"text": "**01: PR #6450** (MERGED)\n`participant-email-autocomplete`\nEmail autocomplete\n[[01-email-autocomplete]]",
-			"x": 20,
-			"y": 30,
-			"width": 450,
-			"height": 140,
-			"color": "4"
-		},
-		{
-			"id": "pr6457",
-			"type": "text",
-			"text": "**03: PR #6457** (MERGED)\n`facilitator-group-roster`\nFacilitator group roster\n[[03-map-facilitators]]",
-			"x": 20,
-			"y": 200,
-			"width": 450,
-			"height": 140,
-			"color": "4"
-		},
-		{
-			"id": "pr6458",
-			"type": "text",
-			"text": "**03: PR #6458** (MERGED)\n`facilitator-group-mapping-web`\nFacilitator group web. Mapping lanjutan oleh Alfian\n[[03-map-facilitators]]",
-			"x": 20,
-			"y": 370,
-			"width": 450,
-			"height": 140,
-			"color": "4"
-		},
-		{
-			"id": "editDom",
-			"type": "text",
-			"text": "**02: PR #6534** (MERGED)\n`participant-edit-domain`\nParticipant update domain\n[[02-ops-edits-participant]]",
-			"x": 570,
-			"y": 30,
-			"width": 450,
-			"height": 140,
-			"color": "4"
-		},
-		{
-			"id": "editWeb",
-			"type": "text",
-			"text": "**02: PR #6551** (MERGED 2026-12-03)\n`participant-edit`\nParticipant edit web\n[[02-ops-edits-participant]]",
-			"x": 570,
-			"y": 200,
-			"width": 450,
-			"height": 140,
-			"color": "4"
-		},
-		{
-			"id": "dropDom",
-			"type": "text",
-			"text": "**09: PR #6535** (MERGED)\n`participant-dropout-domain`\nParticipant dropout domain\n[[09-ops-withdraws-terminates-participants]]",
-			"x": 1120,
-			"y": 30,
-			"width": 450,
-			"height": 140,
-			"color": "4"
-		},
-		{
-			"id": "dropWeb",
-			"type": "text",
-			"text": "**09: PR #6552** (MERGED 2026-12-09)\n`participant-dropout`\nParticipant dropout web\n[[09-ops-withdraws-terminates-participants]]",
-			"x": 1120,
-			"y": 200,
-			"width": 450,
-			"height": 140,
-			"color": "4"
-		},
-		{
-			"id": "lp1a",
-			"type": "text",
-			"text": "**1a: PR #6494** (MERGED)\n`campaign-learning-path-domain`\nLP create domain\n[[05-course-progress]]",
-			"x": 1670,
-			"y": 30,
-			"width": 450,
-			"height": 110,
-			"color": "4"
-		},
-		{
-			"id": "lp1b",
-			"type": "text",
-			"text": "**1b: PR #6495** (MERGED)\n`campaign-learning-path-creation`\nLP create web + UI",
-			"x": 1670,
-			"y": 170,
-			"width": 450,
-			"height": 110,
-			"color": "4"
-		},
-		{
-			"id": "lp2a",
-			"type": "text",
-			"text": "**2a: PR #6501** (MERGED)\n`campaign-learning-path-update-domain`\nLP update domain",
-			"x": 1670,
-			"y": 310,
-			"width": 450,
-			"height": 110,
-			"color": "4"
-		},
-		{
-			"id": "lp2c",
-			"type": "text",
-			"text": "**2c: PR #6502** (MERGED)\n`campaign-learning-path-removal-domain`\nLP removal domain",
-			"x": 1670,
-			"y": 450,
-			"width": 450,
-			"height": 110,
-			"color": "4"
-		},
-		{
-			"id": "lp3a",
-			"type": "text",
-			"text": "**3a: PR #6500** (MERGED 2026-12-02)\n`participant-learning-path-auto-enroll`\nAuto-enroll LP domain",
-			"x": 1670,
-			"y": 590,
-			"width": 450,
-			"height": 110,
-			"color": "4"
-		},
-		{
-			"id": "lp4a",
-			"type": "text",
-			"text": "**4a: PR #6557** (MERGED 2026-12-03)\n`participant-learning-path-auto-enroll-storage`\nAuto-enroll LP storage + backfill",
-			"x": 1670,
-			"y": 730,
-			"width": 450,
-			"height": 110,
-			"color": "4"
-		},
-		{
-			"id": "lp3c",
-			"type": "text",
-			"text": "**3c: PR #6558** (MERGED 2026-12-04)\n`participant-learning-path-creation-domain`\nManual add LP domain",
-			"x": 1670,
-			"y": 870,
-			"width": 450,
-			"height": 110,
-			"color": "4"
-		},
-		{
-			"id": "lp4c",
-			"type": "text",
-			"text": "**4c: PR #6559** (MERGED 2026-12-08)\n`participant-learning-path-creation`\nManual add LP web",
-			"x": 1670,
-			"y": 1010,
-			"width": 450,
-			"height": 110,
-			"color": "4"
-		},
-		{
-			"id": "lp3d",
-			"type": "text",
-			"text": "**3d: PR #6560** (MERGED 2026-12-08)\n`participant-learning-path-import-domain`\nCSV import LP domain",
-			"x": 1670,
-			"y": 1150,
-			"width": 450,
-			"height": 110,
-			"color": "4"
-		},
-		{
-			"id": "lp2b",
-			"type": "text",
-			"text": "**2b: PR #6568** (MERGED 2026-12-09)\n`campaign-learning-path-update`\nLP update web + UI",
-			"x": 2160,
-			"y": 30,
-			"width": 450,
-			"height": 130,
-			"color": "4"
-		},
-		{
-			"id": "lp2d",
-			"type": "text",
-			"text": "**2d: PR #6569** (MERGED 2026-12-09)\n`campaign-learning-path-removal`\nLP removal web + UI",
-			"x": 2160,
-			"y": 190,
-			"width": 450,
-			"height": 130,
-			"color": "4"
-		},
-		{
-			"id": "lp4d",
-			"type": "text",
-			"text": "**4d: PR #6570** (MERGED 2026-12-09)\n`participant-learning-path-import`\nCSV import LP web. Di-merge hasbi-ashshidiq23 (merge 216a8ed)",
-			"x": 2160,
-			"y": 400,
-			"width": 450,
-			"height": 130,
-			"color": "4"
-		},
-		{
-			"id": "cp5",
-			"type": "text",
-			"text": "**5: PR #6571** (MERGED 2026-12-09)\n`campaign-course-progress`\nCourse progress gateway",
-			"x": 2160,
-			"y": 560,
-			"width": 450,
-			"height": 130,
-			"color": "4"
-		},
-		{
-			"id": "cp6",
-			"type": "text",
-			"text": "**6: PR #6572** (MERGED 2026-12-10)\n`campaign-course-progress-view`\nCourse progress view",
-			"x": 2160,
-			"y": 720,
-			"width": 450,
-			"height": 130,
-			"color": "4"
-		},
-		{
-			"id": "ps8",
-			"type": "text",
-			"text": "**8: PR #6573** (MERGED 2026-12-10)\n`campaign-progress-status-view`\nCard 04 verdict AS/IS/LB/NSA, status NSY untuk campaign yang belum dibuka, metrik per item dengan label \"Current week\". Card 04 dipindah ke Confirmation 2026-12-11",
-			"x": 2160,
-			"y": 880,
-			"width": 450,
-			"height": 130,
-			"color": "4"
-		},
-		{
-			"id": "catDom",
-			"type": "text",
-			"text": "**Cat-1: PR #6737** (MERGED 2026-12-11)\n`registration-category-mapping-domain`\nBase master. Student auto-enroll memakai kategori campaign dari kategori registrasi (3 SP). Lookup masih stub sampai Cat-2",
-			"x": 20,
-			"y": 640,
-			"width": 450,
-			"height": 140,
-			"color": "4"
-		},
-		{
-			"id": "catWeb",
-			"type": "text",
-			"text": "**Cat-2: PR #6792** (OPEN, ready for review, base master, `risk: medium`)\n`registration-category-mapping`\nMapping kategori registrasi ke kategori campaign, auto-enroll membaca mapping, simpan setting mengisi student tanpa kategori. Di-restack ke master setelah #6737 merged dan force-push 2026-12-11 (HEAD `5cff750`)",
-			"x": 20,
-			"y": 810,
-			"width": 450,
-			"height": 140,
-			"color": "5"
-		},
-		{
-			"id": "legend",
-			"type": "text",
-			"text": "## Peta Stack & Status Cycle 2 & 3 (2026-12-11, dicek ulang ke GitHub)\n- **Hijau**: Merged ke `master`\n- **Cyan**: PR Open\n- **Ungu**: PR Draft\n- **Oranye**: Branch sudah di-push, belum PR\n- **Kuning**: Lokal saja, belum di-push (rencana PR)\n- **Abu-abu**: Belum diimplementasi\n\nPanah hanya untuk stack langsung. Tanpa keterangan \"stack di\", base-nya `master`. Dependensi lain (tunggu merge) ditulis di teks kartu.\n\nNama branch tanpa prefix `feature/apd/`.\n\nCycle 3 berisi card 06 Admin manages important links dan card 07 Students see important links.",
-			"x": 1050,
-			"y": -900,
-			"width": 620,
-			"height": 360,
-			"color": "1"
-		},
-		{
-			"id": "lgMerged",
-			"type": "text",
-			"text": "# Merged to Master",
-			"x": 813,
-			"y": -480,
-			"width": 295,
-			"height": 74,
-			"color": "4"
-		},
-		{
-			"id": "lgOpen",
-			"type": "text",
-			"text": "# Open PR",
-			"x": 1163,
-			"y": -480,
-			"width": 295,
-			"height": 74,
-			"color": "5"
-		},
-		{
-			"id": "lgDraft",
-			"type": "text",
-			"text": "# Draft PR",
-			"x": 1498,
-			"y": -480,
-			"width": 295,
-			"height": 74,
-			"color": "6"
-		},
-		{
-			"id": "lgPushed",
-			"type": "text",
-			"text": "# Pushed but Not in PR",
-			"x": 813,
-			"y": -370,
-			"width": 295,
-			"height": 74,
-			"color": "2"
-		},
-		{
-			"id": "lgLocal",
-			"type": "text",
-			"text": "# Still in Local Branch",
-			"x": 1163,
-			"y": -370,
-			"width": 295,
-			"height": 74,
-			"color": "3"
-		},
-		{
-			"id": "lgTodo",
-			"type": "text",
-			"text": "# Not Implemented Yet",
-			"x": 1498,
-			"y": -370,
-			"width": 295,
-			"height": 74
-		},
-		{
-			"id": "ilC1",
-			"type": "text",
-			"text": "**1. C1: PR #6772** (OPEN, base master, tunggu review + approval, `risk: conflict`: author medium, AI low)\n`important-link-creation-domain`\nCreate domain: VO `ImportantLinkContent`, `ImportantLinkCreation` + `ImportantLinkWasCreated`, gateway stub `getNextOrder`/`createLink` + repository.\nPreflight 2026-12-10: fix R1/S1 (`09429ac`) menolak link yang role-nya beda dari role urutan (`ROLE_MISMATCH`). Master sudah di-merge. C2 sampai UI sudah di-restack ke C1 ini (2026-12-10)",
-			"x": 570,
-			"y": 500,
-			"width": 320,
-			"height": 230,
-			"color": "5"
-		},
-		{
-			"id": "ilC2",
-			"type": "text",
-			"text": "**2. C2: PR #6793** (DRAFT, stack di #6772, `risk: low`)\n`important-link-creation`\nStack di C1\n- Migration tabel `important_links` + pivot `important_link_categories`\n- Isi gateway, `ImportantLinkCreationSpecification`\n- `StoreAction` (sukses: `redirector->back()`), route store + route index bernama (gating STUDENT/FACILITATOR/LECTURER)\n- Node 3 sampai 10 sudah di-restack lokal ke `4f470da` (2026-12-11); `getCampaignLinks` dan `getCategoryIdsByLinkIds` ditambahkan lagi di commit view model branch admin-important-links.",
-			"x": 910,
-			"y": 500,
-			"width": 320,
-			"height": 230,
-			"color": "6"
-		},
-		{
-			"id": "ilU1",
-			"type": "text",
-			"text": "**3. U1: Update domain** (5 commit)\n`important-link-update-domain`\nStack di C2\n- Lang key, `ImportantLinkWasUpdated`\n- `ImportantLinkUpdate` + unit test\n- Gateway stub `findLinkByIdAndProgramCode`, `updateLink` + repository",
-			"x": 570,
-			"y": 780,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilU2",
-			"type": "text",
-			"text": "**4. U2: Update infra + web** (5 commit)\n`important-link-update`\nStack di U1\n- Isi gateway, Specification\n- `UpdateAction` + route\n- Integration test Update",
-			"x": 910,
-			"y": 780,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilD1",
-			"type": "text",
-			"text": "**5. D1: Delete domain** (5 commit)\n`important-link-deletion-domain`\nStack di U2\n- Lang key, `ImportantLinkWasDeleted`\n- `ImportantLinkDeletion` + unit test\n- Gateway stub `softDeleteLink` + repository",
-			"x": 570,
-			"y": 1060,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilD2",
-			"type": "text",
-			"text": "**6. D2: Delete infra + web** (5 commit)\n`important-link-deletion`\nStack di D1\n- Isi gateway (soft delete), Specification\n- `DestroyAction` + route\n- Integration test Destroy",
-			"x": 910,
-			"y": 1060,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilR1",
-			"type": "text",
-			"text": "**7. R1: Reorder domain** (5 commit)\n`important-links-reordering-domain`\nStack di D2\n- Lang key, `ImportantLinksWereReordered`\n- `ImportantLinksReordering` + unit test\n- Gateway stub `getLinkIds`, `reorderLinks` + repository",
-			"x": 570,
-			"y": 1340,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilR2",
-			"type": "text",
-			"text": "**8. R2: Reorder infra + web** (5 commit)\n`important-links-reordering`\nStack di R1\n- Isi gateway, Specification\n- `ReorderAction` + route\n- Integration test Reorder",
-			"x": 910,
-			"y": 1340,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilUI",
-			"type": "text",
-			"text": "**9. UI: Admin page** (11 commit)\n`admin-important-links`\nStack di R2\n- `ImportantLinkVM`, `IndexAction`, route index ke `IndexAction` (admin: management, participant: cek access list seperti announcements)\n- Halaman Inertia, daftar, dialog, creatable combobox\n- Create, edit, hapus, urutkan (panah atas/bawah + Save order)\n- Menu sidebar, vitest helpers + page\n- Rebuild bundle frontend",
-			"x": 1250,
-			"y": 1340,
-			"width": 320,
-			"height": 230,
-			"color": "3"
-		},
-		{
-			"id": "ilST",
-			"type": "text",
-			"x": 1250,
-			"y": 1620,
-			"width": 320,
-			"height": 230,
-			"color": "3",
-			"text": "**10. Card 07 Students important links: Student/Fasilitator page** (6 commit, lokal)\n`students-important-links`\nStack di PR 9 UI\n- Gateway `getParticipantLinks` (Student per kategori, Fasilitator per role)\n- `ImportantLinkVM::getParticipantPage`, IndexAction redirect home untuk Lecturer dan saklar mati, integration test\n- Feed per topik (grid 2 kolom, kartu ganjil terakhir lebar penuh), vitest\n- Menu sidebar peserta, hapus dari Lecturer\n- Rebuild bundle\n[[07-students-important-links]]"
-		}
+	"nodes":[
+		{"id":"sg_cp","type":"group","x":1650,"y":0,"width":980,"height":1300,"label":"05. Course Progress & 04. Progress Status (Selesai)"},
+		{"id":"sg_links","type":"group","x":550,"y":460,"width":1040,"height":1410,"label":"Cycle 3: 06 Admin Important Links (4 SP) & 07 Students Important Links (2 SP)"},
+		{"id":"sg_done","type":"group","x":0,"y":0,"width":490,"height":530,"label":"01. Email Autocomplete & 03. Map Facilitators (Selesai)"},
+		{"id":"sg_edit","type":"group","x":550,"y":0,"width":490,"height":380,"label":"02. Ops Edits Participant (Selesai)"},
+		{"id":"sg_dropout","type":"group","x":1100,"y":0,"width":490,"height":380,"label":"09. Ops Withdraws / Terminates Bulk (Selesai)"},
+		{"id":"sg_cat","type":"group","x":0,"y":610,"width":490,"height":360,"label":"Auto-enroll Registration Category (Cat-1 PR open, Cat-2 pushed)"},
+		{"id":"pr6450","type":"text","text":"**01: PR #6450** (MERGED)\n`participant-email-autocomplete`\nEmail autocomplete\n[[01-email-autocomplete]]","x":20,"y":30,"width":450,"height":140,"color":"4"},
+		{"id":"pr6457","type":"text","text":"**03: PR #6457** (MERGED)\n`facilitator-group-roster`\nFacilitator group roster\n[[03-map-facilitators]]","x":20,"y":200,"width":450,"height":140,"color":"4"},
+		{"id":"pr6458","type":"text","text":"**03: PR #6458** (MERGED)\n`facilitator-group-mapping-web`\nFacilitator group web. Mapping lanjutan oleh Alfian\n[[03-map-facilitators]]","x":20,"y":370,"width":450,"height":140,"color":"4"},
+		{"id":"editDom","type":"text","text":"**02: PR #6534** (MERGED)\n`participant-edit-domain`\nParticipant update domain\n[[02-ops-edits-participant]]","x":570,"y":30,"width":450,"height":140,"color":"4"},
+		{"id":"editWeb","type":"text","text":"**02: PR #6551** (MERGED 2026-12-03)\n`participant-edit`\nParticipant edit web\n[[02-ops-edits-participant]]","x":570,"y":200,"width":450,"height":140,"color":"4"},
+		{"id":"dropDom","type":"text","text":"**09: PR #6535** (MERGED)\n`participant-dropout-domain`\nParticipant dropout domain\n[[09-ops-withdraws-terminates-participants]]","x":1120,"y":30,"width":450,"height":140,"color":"4"},
+		{"id":"dropWeb","type":"text","text":"**09: PR #6552** (MERGED 2026-12-09)\n`participant-dropout`\nParticipant dropout web\n[[09-ops-withdraws-terminates-participants]]","x":1120,"y":200,"width":450,"height":140,"color":"4"},
+		{"id":"lp1a","type":"text","text":"**1a: PR #6494** (MERGED)\n`campaign-learning-path-domain`\nLP create domain\n[[05-course-progress]]","x":1670,"y":30,"width":450,"height":110,"color":"4"},
+		{"id":"lp1b","type":"text","text":"**1b: PR #6495** (MERGED)\n`campaign-learning-path-creation`\nLP create web + UI","x":1670,"y":170,"width":450,"height":110,"color":"4"},
+		{"id":"lp2a","type":"text","text":"**2a: PR #6501** (MERGED)\n`campaign-learning-path-update-domain`\nLP update domain","x":1670,"y":310,"width":450,"height":110,"color":"4"},
+		{"id":"lp2c","type":"text","text":"**2c: PR #6502** (MERGED)\n`campaign-learning-path-removal-domain`\nLP removal domain","x":1670,"y":450,"width":450,"height":110,"color":"4"},
+		{"id":"lp3a","type":"text","text":"**3a: PR #6500** (MERGED 2026-12-02)\n`participant-learning-path-auto-enroll`\nAuto-enroll LP domain","x":1670,"y":590,"width":450,"height":110,"color":"4"},
+		{"id":"lp4a","type":"text","text":"**4a: PR #6557** (MERGED 2026-12-03)\n`participant-learning-path-auto-enroll-storage`\nAuto-enroll LP storage + backfill","x":1670,"y":730,"width":450,"height":110,"color":"4"},
+		{"id":"lp3c","type":"text","text":"**3c: PR #6558** (MERGED 2026-12-04)\n`participant-learning-path-creation-domain`\nManual add LP domain","x":1670,"y":870,"width":450,"height":110,"color":"4"},
+		{"id":"lp4c","type":"text","text":"**4c: PR #6559** (MERGED 2026-12-08)\n`participant-learning-path-creation`\nManual add LP web","x":1670,"y":1010,"width":450,"height":110,"color":"4"},
+		{"id":"lp3d","type":"text","text":"**3d: PR #6560** (MERGED 2026-12-08)\n`participant-learning-path-import-domain`\nCSV import LP domain","x":1670,"y":1150,"width":450,"height":110,"color":"4"},
+		{"id":"lp2b","type":"text","text":"**2b: PR #6568** (MERGED 2026-12-09)\n`campaign-learning-path-update`\nLP update web + UI","x":2160,"y":30,"width":450,"height":130,"color":"4"},
+		{"id":"lp2d","type":"text","text":"**2d: PR #6569** (MERGED 2026-12-09)\n`campaign-learning-path-removal`\nLP removal web + UI","x":2160,"y":190,"width":450,"height":130,"color":"4"},
+		{"id":"lp4d","type":"text","text":"**4d: PR #6570** (MERGED 2026-12-09)\n`participant-learning-path-import`\nCSV import LP web. Di-merge hasbi-ashshidiq23 (merge 216a8ed)","x":2160,"y":400,"width":450,"height":130,"color":"4"},
+		{"id":"cp5","type":"text","text":"**5: PR #6571** (MERGED 2026-12-09)\n`campaign-course-progress`\nCourse progress gateway","x":2160,"y":560,"width":450,"height":130,"color":"4"},
+		{"id":"cp6","type":"text","text":"**6: PR #6572** (MERGED 2026-12-10)\n`campaign-course-progress-view`\nCourse progress view","x":2160,"y":720,"width":450,"height":130,"color":"4"},
+		{"id":"ps8","type":"text","text":"**8: PR #6573** (MERGED 2026-12-10)\n`campaign-progress-status-view`\nCard 04 verdict AS/IS/LB/NSA, status NSY untuk campaign yang belum dibuka, metrik per item dengan label \"Current week\". Card 04 dipindah ke Confirmation 2026-12-11","x":2160,"y":880,"width":450,"height":130,"color":"4"},
+		{"id":"catDom","type":"text","text":"**Cat-1: PR #6737** (MERGED 2026-12-11)\n`registration-category-mapping-domain`\nBase master. Student auto-enroll memakai kategori campaign dari kategori registrasi (3 SP). Lookup masih stub sampai Cat-2","x":20,"y":640,"width":450,"height":140,"color":"4"},
+		{"id":"catWeb","type":"text","text":"**Cat-2: PR #6792** (OPEN, ready for review, base master, `risk: medium`)\n`registration-category-mapping`\nMapping kategori registrasi ke kategori campaign, auto-enroll membaca mapping, simpan setting mengisi student tanpa kategori. Di-restack ke master setelah #6737 merged dan force-push 2026-12-11 (HEAD `5cff750`)","x":20,"y":810,"width":450,"height":140,"color":"5"},
+		{"id":"legend","type":"text","text":"## Peta Stack & Status Cycle 2 & 3 (2026-12-11, dicek ulang ke GitHub)\n- **Hijau**: Merged ke `master`\n- **Cyan**: PR Open\n- **Ungu**: PR Draft\n- **Oranye**: Branch sudah di-push, belum PR\n- **Kuning**: Lokal saja, belum di-push (rencana PR)\n- **Abu-abu**: Belum diimplementasi\n\nPanah hanya untuk stack langsung. Tanpa keterangan \"stack di\", base-nya `master`. Dependensi lain (tunggu merge) ditulis di teks kartu.\n\nNama branch tanpa prefix `feature/apd/`.\n\nCycle 3 berisi card 06 Admin manages important links dan card 07 Students see important links.","x":1050,"y":-900,"width":620,"height":360,"color":"1"},
+		{"id":"lgMerged","type":"text","text":"# Merged to Master","x":813,"y":-480,"width":295,"height":74,"color":"4"},
+		{"id":"lgOpen","type":"text","text":"# Open PR","x":1163,"y":-480,"width":295,"height":74,"color":"5"},
+		{"id":"lgDraft","type":"text","text":"# Draft PR","x":1498,"y":-480,"width":295,"height":74,"color":"6"},
+		{"id":"lgPushed","type":"text","text":"# Pushed but Not in PR","x":813,"y":-370,"width":295,"height":74,"color":"2"},
+		{"id":"lgLocal","type":"text","text":"# Still in Local Branch","x":1163,"y":-370,"width":295,"height":74,"color":"3"},
+		{"id":"lgTodo","type":"text","text":"# Not Implemented Yet","x":1498,"y":-370,"width":295,"height":74},
+		{"id":"ilC1","type":"text","text":"**1. C1: PR #6772** (OPEN, base master, tunggu review + approval, `risk: conflict`: author medium, AI low)\n`important-link-creation-domain`\nCreate domain: VO `ImportantLinkContent`, `ImportantLinkCreation` + `ImportantLinkWasCreated`, gateway stub `getNextOrder`/`createLink` + repository.\nPreflight 2026-12-10: fix R1/S1 (`09429ac`) menolak link yang role-nya beda dari role urutan (`ROLE_MISMATCH`). Master sudah di-merge. C2 sampai UI sudah di-restack ke C1 ini (2026-12-10)","x":570,"y":500,"width":320,"height":230,"color":"5"},
+		{"id":"ilC2","type":"text","text":"**2. C2: PR #6793** (DRAFT, stack di #6772, `risk: low`)\n`important-link-creation`\nStack di C1\n- Migration tabel `important_links` + pivot `important_link_categories`\n- Isi gateway, `ImportantLinkCreationSpecification`\n- `StoreAction` (sukses: `redirector->back()`), route store + route index bernama (gating STUDENT/FACILITATOR/LECTURER)\n- Node 3 sampai 10 sudah di-restack lokal ke `4f470da` (2026-12-11); `getCampaignLinks` dan `getCategoryIdsByLinkIds` ditambahkan lagi di commit view model branch admin-important-links.","x":910,"y":500,"width":320,"height":230,"color":"6"},
+		{"id":"ilU1","type":"text","text":"**3. U1: Update domain** (5 commit)\n`important-link-update-domain`\nStack di C2\n- Lang key, `ImportantLinkWasUpdated`\n- `ImportantLinkUpdate` + unit test\n- Gateway stub `findLinkByIdAndProgramCode`, `updateLink` + repository","x":570,"y":780,"width":320,"height":230,"color":"3"},
+		{"id":"ilU2","type":"text","text":"**4. U2: Update infra + web** (5 commit)\n`important-link-update`\nStack di U1\n- Isi gateway, Specification\n- `UpdateAction` + route\n- Integration test Update","x":910,"y":780,"width":320,"height":230,"color":"3"},
+		{"id":"ilD1","type":"text","text":"**5. D1: Delete domain** (5 commit)\n`important-link-deletion-domain`\nStack di U2\n- Lang key, `ImportantLinkWasDeleted`\n- `ImportantLinkDeletion` + unit test\n- Gateway stub `softDeleteLink` + repository","x":570,"y":1060,"width":320,"height":230,"color":"3"},
+		{"id":"ilD2","type":"text","text":"**6. D2: Delete infra + web** (5 commit)\n`important-link-deletion`\nStack di D1\n- Isi gateway (soft delete), Specification\n- `DestroyAction` + route\n- Integration test Destroy","x":910,"y":1060,"width":320,"height":230,"color":"3"},
+		{"id":"ilR1","type":"text","text":"**7. R1: Reorder domain** (5 commit)\n`important-links-reordering-domain`\nStack di D2\n- Lang key, `ImportantLinksWereReordered`\n- `ImportantLinksReordering` + unit test\n- Gateway stub `getLinkIds`, `reorderLinks` + repository","x":570,"y":1340,"width":320,"height":230,"color":"3"},
+		{"id":"ilR2","type":"text","text":"**8. R2: Reorder infra + web** (5 commit)\n`important-links-reordering`\nStack di R1\n- Isi gateway, Specification\n- `ReorderAction` + route\n- Integration test Reorder","x":910,"y":1340,"width":320,"height":230,"color":"3"},
+		{"id":"ilUI","type":"text","text":"**9. UI: Admin page** (11 commit)\n`admin-important-links`\nStack di R2\n- `ImportantLinkVM`, `IndexAction`, route index ke `IndexAction` (admin: management, participant: cek access list seperti announcements)\n- Halaman Inertia, daftar, dialog, creatable combobox\n- Create, edit, hapus, urutkan (panah atas/bawah + Save order)\n- Menu sidebar, vitest helpers + page\n- Rebuild bundle frontend","x":1250,"y":1340,"width":320,"height":230,"color":"3"},
+		{"id":"ilST","type":"text","x":1250,"y":1620,"width":320,"height":230,"color":"3","text":"**10. Card 07 Students important links: Student/Fasilitator page** (6 commit, lokal)\n`students-important-links`\nStack di PR 9 UI\n- Gateway `getParticipantLinks` (Student per kategori, Fasilitator per role)\n- `ImportantLinkVM::getParticipantPage`, IndexAction redirect home untuk Lecturer dan saklar mati, integration test\n- Feed per topik (grid 2 kolom, kartu ganjil terakhir lebar penuh), vitest\n- Menu sidebar peserta, hapus dari Lecturer\n- Rebuild bundle\n[[07-students-important-links]]"}
 	],
-	"edges": [
-		{
-			"id": "e3",
-			"fromNode": "pr6457",
-			"fromSide": "bottom",
-			"toNode": "pr6458",
-			"toSide": "top"
-		},
-		{
-			"id": "e5",
-			"fromNode": "editDom",
-			"fromSide": "bottom",
-			"toNode": "editWeb",
-			"toSide": "top"
-		},
-		{
-			"id": "e7",
-			"fromNode": "dropDom",
-			"fromSide": "bottom",
-			"toNode": "dropWeb",
-			"toSide": "top"
-		},
-		{
-			"id": "e13",
-			"fromNode": "cp5",
-			"fromSide": "bottom",
-			"toNode": "cp6",
-			"toSide": "top"
-		},
-		{
-			"id": "e14",
-			"fromNode": "cp6",
-			"fromSide": "bottom",
-			"toNode": "ps8",
-			"toSide": "top"
-		},
-		{
-			"id": "e16",
-			"fromNode": "catDom",
-			"fromSide": "bottom",
-			"toNode": "catWeb",
-			"toSide": "top"
-		},
-		{
-			"id": "eil1",
-			"fromNode": "ilC1",
-			"fromSide": "right",
-			"toNode": "ilC2",
-			"toSide": "left"
-		},
-		{
-			"id": "eil2",
-			"fromNode": "ilC2",
-			"fromSide": "bottom",
-			"toNode": "ilU1",
-			"toSide": "top"
-		},
-		{
-			"id": "eil3",
-			"fromNode": "ilU1",
-			"fromSide": "right",
-			"toNode": "ilU2",
-			"toSide": "left"
-		},
-		{
-			"id": "eil4",
-			"fromNode": "ilU2",
-			"fromSide": "bottom",
-			"toNode": "ilD1",
-			"toSide": "top"
-		},
-		{
-			"id": "eil5",
-			"fromNode": "ilD1",
-			"fromSide": "right",
-			"toNode": "ilD2",
-			"toSide": "left"
-		},
-		{
-			"id": "eil6",
-			"fromNode": "ilD2",
-			"fromSide": "bottom",
-			"toNode": "ilR1",
-			"toSide": "top"
-		},
-		{
-			"id": "eil7",
-			"fromNode": "ilR1",
-			"fromSide": "right",
-			"toNode": "ilR2",
-			"toSide": "left"
-		},
-		{
-			"id": "eil8",
-			"fromNode": "ilR2",
-			"fromSide": "right",
-			"toNode": "ilUI",
-			"toSide": "left"
-		},
-		{
-			"id": "eil9",
-			"fromNode": "ilUI",
-			"fromSide": "bottom",
-			"toNode": "ilST",
-			"toSide": "top"
-		}
+	"edges":[
+		{"id":"e3","fromNode":"pr6457","fromSide":"bottom","toNode":"pr6458","toSide":"top"},
+		{"id":"e5","fromNode":"editDom","fromSide":"bottom","toNode":"editWeb","toSide":"top"},
+		{"id":"e7","fromNode":"dropDom","fromSide":"bottom","toNode":"dropWeb","toSide":"top"},
+		{"id":"e13","fromNode":"cp5","fromSide":"bottom","toNode":"cp6","toSide":"top"},
+		{"id":"e14","fromNode":"cp6","fromSide":"bottom","toNode":"ps8","toSide":"top"},
+		{"id":"e16","fromNode":"catDom","fromSide":"bottom","toNode":"catWeb","toSide":"top"},
+		{"id":"eil1","fromNode":"ilC1","fromSide":"right","toNode":"ilC2","toSide":"left"},
+		{"id":"eil2","fromNode":"ilC2","fromSide":"bottom","toNode":"ilU1","toSide":"top"},
+		{"id":"eil3","fromNode":"ilU1","fromSide":"right","toNode":"ilU2","toSide":"left"},
+		{"id":"eil4","fromNode":"ilU2","fromSide":"bottom","toNode":"ilD1","toSide":"top"},
+		{"id":"eil5","fromNode":"ilD1","fromSide":"right","toNode":"ilD2","toSide":"left"},
+		{"id":"eil6","fromNode":"ilD2","fromSide":"bottom","toNode":"ilR1","toSide":"top"},
+		{"id":"eil7","fromNode":"ilR1","fromSide":"right","toNode":"ilR2","toSide":"left"},
+		{"id":"eil8","fromNode":"ilR2","fromSide":"right","toNode":"ilUI","toSide":"left"},
+		{"id":"eil9","fromNode":"ilUI","fromSide":"bottom","toNode":"ilST","toSide":"top"}
 	]
 }

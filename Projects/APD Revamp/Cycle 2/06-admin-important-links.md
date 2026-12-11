@@ -50,7 +50,57 @@ related-people:
 | F9 | Grup juga di-soft delete, hanya boleh kalau tidak punya link aktif | Usulan | 2026-11-17 |
 | F10 | UI: tab "Important Links" di admin campaign, sub-tab Student Portal dan Capstone, daftar grup beserta link, dialog tambah/edit link dan grup, konfirmasi hapus | Usulan | 2026-11-17 |
 
-## Desain tabel
+## Desain tabel final (2026-12-11)
+
+Sumber: migration di C2 (`important-link-creation`, `ae3951b`): `app/database/migrations/2026_12_08_100000_create_academic_program_dashboard_important_links_table.php` dan `2026_12_08_100001_create_academic_program_dashboard_important_link_audiences_table.php`.
+
+`academic_program_dashboard_important_links`
+
+| Kolom | Tipe | Keterangan |
+| --- | --- | --- |
+| `id` | increments | |
+| `campaign_id` | unsignedInteger, FK ke `academic_program_dashboard_campaigns` (cascade) | |
+| `topic` | string | Heading di daftar. Input combobox: pilih topic yang ada atau ketik baru |
+| `label` | string | Teks link |
+| `url` | string(2048) | Wajib, http(s) |
+| `description` | text nullable | Opsional |
+| `order` | unsignedSmallInteger | Satu urutan per campaign untuk semua audience. Link baru = urutan terakhir |
+| `created_by`, `updated_by` | unsignedInteger, FK ke `users` | |
+| `deleted_by` | unsignedInteger nullable, FK ke `users` | Diisi saat soft delete |
+| `created_at`, `updated_at` | dateTime | |
+| `deleted_at` | dateTime nullable | Soft delete |
+
+Index `apd_important_links_campaign_order_idx` `(campaign_id, order)`.
+
+`academic_program_dashboard_important_link_audiences`
+
+| Kolom | Tipe | Keterangan |
+| --- | --- | --- |
+| `id` | increments | |
+| `important_link_id` | unsignedInteger, FK ke `academic_program_dashboard_important_links` (cascade) | |
+| `role` | string(32) | `ParticipantRole`: `STUDENT` atau `FACILITATOR` |
+| `category_id` | unsignedInteger nullable, FK ke `academic_program_dashboard_campaign_categories` (cascade) | Diisi untuk `STUDENT`, `NULL` untuk `FACILITATOR` |
+
+Tidak ada index tambahan selain FK (`important_link_id`, `category_id`). Jumlah baris kecil: satu baris per kategori Student yang dipilih, ditambah satu baris kalau link untuk Fasilitator.
+
+Contoh: link "Panduan Capstone" untuk Fasilitator dan kategori SMK.
+
+| `important_link_id` | `role` | `category_id` |
+| --- | --- | --- |
+| 1 | `STUDENT` | 3 (SMK) |
+| 1 | `FACILITATOR` | `NULL` |
+
+Aturan dan query:
+- Minimal satu audience (kategori Student atau Fasilitator). Pesan: "Choose at least one Student category or Facilitator."
+- Update link: hapus semua baris audience link itu lalu insert ulang dari pilihan baru, dalam satu transaksi bersama update kolom link.
+- Hapus link: soft delete (`deleted_at`, `deleted_by`), baris audience tetap.
+- Reorder: kirim seluruh id link aktif campaign dalam urutan baru, hanya dari filter All. UI memakai tombol panah atas/bawah + Save order.
+- Query Student: link aktif campaign yang punya audience `role = STUDENT` dan `category_id` = kategori peserta (`whereExists`). Query Fasilitator: audience `role = FACILITATOR`. Urut `order`, `id`.
+- UI admin: satu dropdown multi-select Audience (Facilitator + kategori campaign) dengan chip.
+
+## Desain tabel awal (2026-11-17, gugur)
+
+Desain di bawah ini sudah tidak dipakai: tabel grup gugur (keputusan 2026-11-19), `category_ids` json + `is_for_facilitator` diganti tabel audience (keputusan 2026-12-11).
 
 `academic_program_dashboard_important_link_groups`
 
