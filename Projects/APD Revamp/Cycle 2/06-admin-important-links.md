@@ -110,7 +110,7 @@ Alasan:
 
 Semua terjawab 2026-11-17:
 
-- ~~P12. Drag-and-drop.~~ **Pakai library** `@dnd-kit/sortable` sesuai AC (Krisna). SP card dinaikkan menjadi 4 (Krisna).
+- ~~P12. Drag-and-drop.~~ **Pakai library** `@dnd-kit/sortable` sesuai AC (Krisna). SP card dinaikkan menjadi 4 (Krisna). **Dibatalkan 2026-12-11 (Krisna):** reorder memakai tombol panah atas/bawah + Save order, bukan drag-and-drop.
 - ~~P13. Link untuk semua kategori.~~ **Keputusan (Krisna): ikuti skema APD lama.** Form menampilkan satu daftar checkbox "Terlihat oleh" (semua kategori campaign ditambah Fasilitator), minimal satu dicentang. Tidak ada pilihan "all", flag, atau enum.
   - Opsi yang ditolak: kategori palsu "all" di tabel kategori (mencampur data dengan aturan), flag `is_for_all_categories` (membingungkan: "semua kategori" sudah dicentang tapi link tidak muncul di Fasilitator), enum `student_scope` ALL/SELECTED/NONE (terlalu rumit dan berbeda dari APD lama).
   - Penyimpanan opsi a: `category_ids` (json) + `is_for_facilitator` (boolean). Di UI tetap satu daftar. Opsi b (`audiences` json campuran id kategori dan "facilitator", paling mirip `studentType`) ditolak supaya tipe data rapi.
@@ -160,7 +160,7 @@ Kode selesai dan sudah direview terhadap konvensi codebase. Pekerjaan dipecah me
 - **Kenapa linear:** semua action redirect ke route index, jadi `IndexAction`, `ImportantLinkVM`, dan route index ikut PR 2 (bukan PR UI). Tiap PR infra + web juga butuh migration dari PR 2.
 - **Konsekuensi:** kalau PR 2 merge sebelum PR 9, URL halaman sudah ada tapi komponen halamannya belum. Menu sidebar baru muncul di PR 9.
 - **Verifikasi (ujung tiap branch):** psalm bersih, unit lolos, integration test tiap aksi lolos, paratest hanya gagal di 3 test yang juga gagal di `master` (`CreateUserFeatureOnboardingStatus`, `OAuthCurrentUserAction::userWithoutCreationTime...`, `DevCertPluginApiFilter::success_call_end_api_even_it_expired`). PR 9: vitest, typecheck, eslint bersih.
-- **Masih terbuka:** reorder di UI memakai tombol panah atas/bawah + Save order, belum `@dnd-kit/sortable` seperti AC (P12). Perlu diputuskan sebelum PR 9 dibuka.
+- ~~**Masih terbuka:** reorder di UI memakai tombol panah atas/bawah + Save order, belum `@dnd-kit/sortable` seperti AC (P12).~~ **Keputusan (Krisna, 2026-12-11): tetap tombol panah atas/bawah + Save order, tanpa drag-and-drop.** `@dnd-kit/sortable` tidak dipasang.
 
 ## Keputusan 2026-12-09: samakan dengan announcements
 
@@ -181,4 +181,13 @@ Krisna membalik sebagian keputusan 2026-12-09 setelah melihat APD lama (dialog C
 - **Order:** satu urutan per campaign, link Student dan Facilitator diurutkan bersama (seperti APD lama, `order` = jumlah link aktif, satu daftar).
 - **Cara memasukkan perubahan:** commit baru di C1 (#6772) dan C2 (#6793), lalu restack 8 branch lokal. Preflight baru untuk C1 dan C2.
 - **APD lama:** `studentType` adalah array campuran kunci kategori dan `"facilitator"` (`important-links-categories.ts`). Mentor membaca dengan `array-contains "facilitator"` (`ImportantLinks.vue:22`), student dengan kategorinya.
-- **Penyimpanan:** menunggu konfirmasi. Usulan: kolom `role` diganti `is_for_facilitator` (boolean), kategori Student tetap di pivot, minimal satu target. Di UI tetap satu multi-select (kategori campaign + Facilitator).
+- **Penyimpanan (diputuskan):** satu tabel `academic_program_dashboard_important_link_audiences` (`important_link_id`, `role`, `category_id` nullable, FK cascade). Baris `(STUDENT, category_id)` per kategori Student, baris `(FACILITATOR, NULL)` untuk Fasilitator. Kolom `role` di tabel link dihapus. Minimal satu audience. Tanpa index tambahan selain FK `important_link_id`.
+- **UI admin:** field Audience berupa dropdown multi-select (`ComboboxField multiple`, chip) berisi Facilitator dan kategori campaign, bukan checklist. Filter tunggal Audience, kolom Audience di tabel. Reorder hanya aktif saat filter All.
+
+## Pembaruan 2026-12-11: C1 dan C2 di-push, stack lokal di-restack
+
+- **C1 #6772** (`important-link-creation-domain`, `24655a9`): ready, `risk: low` (author direvisi ke low, AI low), BLOCKED menunggu check/ownership checklist.
+- **C2 #6793** (`important-link-creation`, `ae3951b`, base C1): draft, `risk: low`, CLEAN.
+- **Stack lokal 3-9 + students** di-restack ke C2 `ae3951b` dan disesuaikan ke skema audience (update, deletion, reordering tanpa role; action redirect `back()`). Tip: update-domain `c54c823`, update `5acfa61`, deletion-domain `bab6c71`, deletion `5bbfddf`, reordering-domain `deab89a`, reordering `5b2c935`, admin `468d222`, students `841fb43`. Backup posisi lama di tag `backup-pre-audience/*`. Belum di-push, belum PR.
+- **Cek browser admin (2026-12-11):** create, edit, validasi audience berjalan; tidak ada error console. Bug ditemukan dan diperbaiki: error "Choose at least one Student category or Facilitator." tidak hilang setelah memilih kategori (urutan `onChange` categories sebelum roles), plus regression test (vitest important-links 21 lolos).
+- **Catatan:** tabel kosong menampilkan "Page 1 of 0" (sudah ada sebelumnya). Di layar sempit tombol edit/delete perlu scroll horizontal.

@@ -10,7 +10,7 @@ tags:
   - apd
 card: https://app.basecamp.com/5135326/buckets/44666023/card_tables/cards/10493257765
 sp: 2 (draft)
-status: Di-hold sampai dependensi selesai (P16-P19)
+status: Diambil Hasbi (2026-12-11), bukan card Krisna
 pr: []
 depends-on:
   - 03-map-facilitators
@@ -92,3 +92,7 @@ Pembaruan 2026-11-17: status di kolom ringkasan sekarang dihitung otomatis ([bag
 ## Update 2026-12-10
 
 Assignee card ini sekarang **Hasbi** (In progress di Basecamp), bukan Krisna. Card "Students see their learning progress in APD" juga dipegang Hasbi (In progress, PR #6704 baru course progress, belum progress status). Kalkulator status: `LearningPathProgress` dari #6573, status sebelum campaign dibuka adalah `CNSY` (Campaign not started yet).
+
+## Pembaruan 2026-12-11
+
+- Card ini tidak dikerjakan Krisna. Sudah diambil Hasbi. Catatan di atas tinggal sebagai referensi.

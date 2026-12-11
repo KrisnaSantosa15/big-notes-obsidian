@@ -99,3 +99,13 @@ Peta lengkap: [[Cycle 2 & 3 Stack Map.canvas]].
 
 - **#6573**: review Alex (2 komentar). Dikerjakan: status `CNSY` (Campaign not started yet) non-null menggantikan null, dan metrik dialog dipecah per item dengan label "Current week". Branch lokal di-reset ke remote (backup `backup/pre-reset-campaign-progress-status-view`). PR masih DIRTY terhadap master.
 - Card Fasilitator dan Students see their learning progress dipegang Hasbi.
+
+## Update 2026-12-11
+
+- **#6772** C1 important link creation domain: ready, `risk: low` (author dan AI low), HEAD `24655a9`, BLOCKED: tunggu check hijau lalu centang kotak terakhir ownership checklist.
+- **#6793** C2 important link creation (base C1): draft, `risk: low`, HEAD `ae3951b`, CLEAN.
+- **Lokal (8):** important link update, deletion, reordering (domain + web), admin UI (`468d222`), students (`841fb43`), sudah di-restack ke C2 dengan skema audience dan dropdown multi-select. Belum di-push, jangan buka PR dulu. Detail: [[Cycle 2/06-admin-important-links]].
+- **#6737** Cat-1 MERGED 2026-12-11. **#6792** Cat-2 `[Feature][APD] Map registration categories to campaign categories`: ready, base master, `risk: medium`, menunggu review + approval.
+- **Keputusan:** reorder important links tetap tombol panah + Save order (tanpa drag-and-drop). Card Facilitator see progress (08) diambil Hasbi, bukan card Krisna.
+- **Sisa APD Krisna:** hanya menunggu (review #6792, check + ownership checklist #6772, lalu C2 ready dan PR stack lokal satu per satu). Cycle 4 menunggu tabel category dari Hasbi.
+
